@@ -1,252 +1,62 @@
-# Agent Instructions
+# Agent instructions — Trio + Punch
 
-This project uses **bd** (beads) for issue tracking. Run `bd prime` for full workflow context.
+Trio + Punch is an original, portable design system: warm cream paper, plum ink, one coral accent, periwinkle and mint supports, Bricolage Grotesque + Inter, and a punch-by-default voice with a quiet opt-in. Current release: **v1.3.0** (first public release).
 
-> **Architecture in one line:** Issues live in a local Dolt database
-> (`.beads/dolt/`); cross-machine sync uses `bd dolt push/pull` (a
-> git-compatible protocol), stored under `refs/dolt/data` on your git
-> remote — separate from `refs/heads/*` where your code lives.
-> `.beads/issues.jsonl` is a passive export, not the wire protocol.
->
-> See [SYNC_CONCEPTS.md](https://github.com/gastownhall/beads/blob/main/docs/SYNC_CONCEPTS.md)
-> for the one-screen overview and anti-patterns (don't treat JSONL as the
-> source of truth; don't `bd import` during normal operation; don't
-> reach for third-party Dolt hosting before trying the default).
+## Read first
 
-## Quick Reference
+1. `AGENT_PLAYBOOK.md` — workflow, component chooser, hard rules, forbidden AI tells, done checklist.
+2. `DESIGN.md` — the human contract: tokens, components, layout, motion, voice, verification history.
+3. `docs/principles.md`, `docs/accessibility.md`, `docs/content-voice.md`.
+4. `docs/governance.md` — SemVer, maturity/deprecation, change proposals, local exceptions.
+5. `docs/definition-of-done.md` — automated gates, manual accessibility and visual checklists, AI audit loop.
+6. `tokens/tokens.json` — DTCG source of truth; `dist/tokens.css` is generated and never hand-edited.
+7. `components.json` and `docs/components/<name>.md` — machine-readable catalog and agent cards; guides live in `docs/`.
+8. `docs/browser-tests.md` — zero-dependency Chrome DevTools Protocol harness, portable recipe.
 
-```bash
-bd ready              # Find available work
-bd show <id>          # View issue details
-bd update <id> --claim  # Claim work atomically
-bd close <id>         # Complete work
-bd dolt push          # Push beads data to remote
+## Copy-in set
+
+- Tokens and tooling: `tokens/tokens.json`, `dist/tokens.css`, `sd.config.js`, `astro.config.mjs`, `scripts/assemble-tokens.mjs`, `scripts/contrast.mjs`, `scripts/audit.mjs`.
+- Theme and shell: `src/styles/theme.css`, `src/layouts/Base.astro`, and the 9 local brand assets in `public/`.
+- Components: 27 UI primitives in `src/components/ui/`, 7 patterns in `src/components/patterns/`, and 10 section recipes in `src/sections/`.
+- Pages and templates: homepage, design lab, section showcase, and 5 page templates (marketing, content, form, data-list, 404).
+- Docs and contract: `README.md`, `AGENT_PLAYBOOK.md`, `DESIGN.md`, `docs/` guides and cards, `components.json`, `docs/definition-of-done.md`, `docs/governance.md`.
+- Starter: `starter/` is the synced copy-in kit — 138 files (50 single, 27 UI, 7 patterns, 10 sections, 44 catalog cards). After editing canonical files, run `npm run starter:sync`; never hand-edit synced copies in `starter/`.
+- Repo-only: `scripts/browser-test.mjs`, `tests/browser/`, `benchmarks/`, and local `.tgo/` decision mockups are not part of the starter; see `docs/browser-tests.md` for adapting browser tests to a generated project.
+
+## Commands
+
+```sh
+npm install
+npm run dev
+npm run build
+npm run tokens:build      # rebuild dist/tokens.css from tokens/tokens.json
+npm run contrast          # 80/80 AA colour pairs (48 text + 32 chart), light + dark
+npm run audit             # source audit, root (53 files)
+npm run audit:starter     # source audit, starter (54 files)
+npm run smoke             # 190 theme/doc/contract checks
+npm run catalog:check     # components.json + docs/components cards in sync (44 components, 45 files)
+npm run starter:check     # starter sync check (138 files)
+npm run test:browser      # build, then 23 Chrome/CDP tests (Node 22+, Chrome/Chromium)
+npm run test:browser:update  # regenerate visual baselines from the built site
+npm run doctor            # impeccable drift check when available
 ```
 
-## Non-Interactive Shell Commands
+The browser harness is zero-dependency and drives installed Chrome/Chromium over CDP (`CHROME_PATH` overrides discovery). No Playwright or Puppeteer dependency. Visual baselines are platform/Chrome-major specific (`tests/browser/snapshots/*-<platform>-chrome<major>.png`); update them deliberately and review the image diffs.
 
-**ALWAYS use non-interactive flags** with file operations to avoid hanging on confirmation prompts.
+## Rules that are not optional
 
-Shell commands like `cp`, `mv`, and `rm` may be aliased to include `-i` (interactive) mode on some systems, causing the agent to hang indefinitely waiting for y/n input.
+- **Tokens only:** use semantic roles, never primitives (`paper-50`, `accent-300`). No hard-coded hex/rgb/hsl or arbitrary Tailwind values. Edit `tokens/tokens.json`, then rebuild with `npm run tokens:build` and verify `npm run contrast`.
+- **Typography:** Bricolage Grotesque (display) + Inter (body) only; use type-role tokens/classes and measure tokens; one h1 per page; no raw font-size/line-height/letter-spacing declarations.
+- **Voice:** punch is default; calm regions opt into `data-voice="quiet"` (one wrapper, inherits, no un-quiet reset). Fields, overlays, tables, nav, and Breadcrumbs stay hairline in both voices; Toast and the skip link are fixed punch.
+- **Motion:** durations and easings come from tokens; every transition/transform needs a `prefers-reduced-motion: reduce` fallback; no auto-looping or scroll-triggered motion.
+- **Colour meaning:** coral is scarce and reserved for brand/primary action; status roles are semantic only and always pair an icon plus a visible word. `danger` (outline) is the destructive default; `danger-solid` only at final confirmation.
+- **Accessibility:** `Base.astro` renders the first skip link; pages render `<main id="main-content" tabindex="-1">`; focus is always visible and returns from overlays/menus; targets aim 44px (24px AA floor); forms keep visible labels and linked inline errors; WCAG AA in light and dark; never color-only meaning.
+- **Copy:** plain, direct, unhurried, sentence case; no exclamation marks, emoji, hype, or filler. Follow `docs/content-voice.md`.
+- **Generated and synced files:** never hand-edit `dist/tokens.css`, `components.json`, `docs/components/*.md`, or synced copies under `starter/`. Edit canonical sources, then run the matching build/sync script.
+- **Changes:** update docs, lab, catalog (if public API), smoke checks, starter sync, and verification records in the same change. Run `docs/definition-of-done.md` gates and name any unrun check explicitly.
+- **Governance:** SemVer per `docs/governance.md`; Stable is the default shipped state, Deprecated requires a replacement and a future MAJOR removal, Proposed stays in the backlog. Legacy motion aliases `--motion-duration` and `--motion-ease` stay deprecated through v1.x with removal no earlier than v2.0.0. Local exceptions are recorded in the consuming project's `docs/local-exceptions.md` with an owner and expiry.
+- **Browser tests:** 23 checks complement static smoke; they do not replace manual screen-reader, 200% zoom, touch, or hardware-keyboard checks. Never edit baselines or assertions to hide a regression.
 
-**Use these forms instead:**
-```bash
-# Force overwrite without prompting
-cp -f source dest           # NOT: cp source dest
-mv -f source dest           # NOT: mv source dest
-rm -f file                  # NOT: rm file
+## Working in this repo
 
-# For recursive operations
-rm -rf directory            # NOT: rm -r directory
-cp -rf source dest          # NOT: cp -r source dest
-```
-
-**Other commands that may prompt:**
-- `scp` - use `-o BatchMode=yes` for non-interactive
-- `ssh` - use `-o BatchMode=yes` to fail instead of prompting
-- `apt-get` - use `-y` flag
-- `brew` - use `HOMEBREW_NO_AUTO_UPDATE=1` env var
-
-<!-- BEGIN BEADS INTEGRATION v:1 profile:full hash:f2c52d34 -->
-## Issue Tracking with bd (beads)
-
-**IMPORTANT**: This project uses **bd (beads)** for ALL issue tracking. Do NOT use markdown TODOs, task lists, or other tracking methods.
-
-### Why bd?
-
-- Dependency-aware: Track blockers and relationships between issues
-- Git-friendly: Dolt-powered version control with native sync
-- Agent-optimized: JSON output, ready work detection, discovered-from links
-- Prevents duplicate tracking systems and confusion
-
-### Quick Start
-
-**Check for ready work:**
-
-```bash
-bd ready --json
-```
-
-**Create new issues:**
-
-```bash
-bd create "Issue title" --description="Detailed context" -t bug|feature|task -p 0-4 --json
-bd create "Issue title" --description="What this issue is about" -p 1 --deps discovered-from:bd-123 --json
-```
-
-**Claim and update:**
-
-```bash
-bd update <id> --claim --json
-bd update bd-42 --priority 1 --json
-```
-
-**Complete work:**
-
-```bash
-bd close bd-42 --reason "Completed" --json
-```
-
-### Issue Types
-
-- `bug` - Something broken
-- `feature` - New functionality
-- `task` - Work item (tests, docs, refactoring)
-- `epic` - Large feature with subtasks
-- `chore` - Maintenance (dependencies, tooling)
-
-### Priorities
-
-- `0` - Critical (security, data loss, broken builds)
-- `1` - High (major features, important bugs)
-- `2` - Medium (default, nice-to-have)
-- `3` - Low (polish, optimization)
-- `4` - Backlog (future ideas)
-
-### Workflow for AI Agents
-
-1. **Check ready work**: `bd ready` shows unblocked issues
-2. **Claim your task atomically**: `bd update <id> --claim`
-3. **Work on it**: Implement, test, document
-4. **Discover new work?** Create linked issue:
-   - `bd create "Found bug" --description="Details about what was found" -p 1 --deps discovered-from:<parent-id>`
-5. **Complete**: `bd close <id> --reason "Done"`
-
-### Quality
-- Use `--acceptance` and `--design` fields when creating issues
-- Use `--validate` to check description completeness
-
-### Lifecycle
-- `bd defer <id>` / `bd supersede <id>` for issue management
-- `bd stale` / `bd orphans` / `bd lint` for hygiene
-- `bd human <id>` to flag for human decisions
-- `bd formula list` / `bd mol pour <name>` for structured workflows
-
-### Sync
-
-bd stores issue history in Dolt:
-
-- Each write auto-commits to Dolt history
-- Do not treat `.beads/issues.jsonl` as the sync protocol
-
-**Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/SYNC_CONCEPTS.md for details and anti-patterns.
-
-### Important Rules
-
-- ✅ Use bd for ALL task tracking
-- ✅ Always use `--json` flag for programmatic use
-- ✅ Link discovered work with `discovered-from` dependencies
-- ✅ Check `bd ready` before asking "what should I work on?"
-- ❌ Do NOT create markdown TODO lists
-- ❌ Do NOT use external issue trackers
-- ❌ Do NOT duplicate tracking systems
-
-For more details, see README.md and docs/QUICKSTART.md.
-
-## Agent Context Profiles
-
-The managed Beads block is task-tracking guidance, not permission to override repository, user, or orchestrator instructions.
-
-- **Conservative (default)**: Use `bd` for task tracking. Do not run git commits, git pushes, or Dolt remote sync unless explicitly asked. At handoff, report changed files, validation, and suggested next commands.
-- **Minimal**: Keep tool instruction files as pointers to `bd prime`; use the same conservative git policy unless active instructions say otherwise.
-- **Team-maintainer**: Only when the repository explicitly opts in, agents may close beads, run quality gates, commit, and push as part of session close. A current "do not commit" or "do not push" instruction still wins.
-
-## Session Completion
-
-This protocol applies when ending a Beads implementation workflow. It is subordinate to explicit user, repository, and orchestrator instructions.
-
-1. **File issues for remaining work** - Create beads for anything that needs follow-up
-2. **Run quality gates** (if code changed) - Tests, linters, builds
-3. **Update issue status** - Close finished work, update in-progress items
-4. **Handle git/sync by active profile**:
-   ```bash
-   # Conservative/minimal/default: report status and proposed commands; wait for approval.
-   git status
-
-   # Team-maintainer opt-in only, unless current instructions forbid it:
-   git pull --rebase
-   git push
-   git status
-   ```
-5. **Hand off** - Summarize changes, validation, issue status, and any blocked sync/commit/push step
-
-**Critical rules:**
-- Explicit user or orchestrator instructions override this Beads block.
-- Do not commit or push without clear authority from the active profile or the current user request.
-- If a required sync or push is blocked, stop and report the exact command and error.
-
-<!-- END BEADS INTEGRATION -->
-
-<!-- BEGIN BEADS CODEX SETUP: generated by bd setup codex -->
-## Beads Issue Tracker
-
-Use Beads (`bd`) for durable task tracking in repositories that include it. Use the `beads` skill at `.agents/skills/beads/SKILL.md` (project install) or `~/.agents/skills/beads/SKILL.md` (global install) for Beads workflow guidance, then use the `bd` CLI for issue operations.
-
-### Quick Reference
-
-```bash
-bd ready                # Find available work
-bd show <id>            # View issue details
-bd update <id> --claim  # Claim work
-bd close <id>           # Complete work
-bd prime                # Refresh Beads context
-```
-
-### Rules
-
-- Use `bd` for all task tracking; do not create markdown TODO lists.
-- Run `bd prime` when Beads context is missing or stale. Codex 0.129.0+ can load Beads context automatically through native hooks; use `/hooks` to inspect or toggle them.
-- Keep persistent project memory in Beads via `bd remember`; do not create ad hoc memory files.
-
-**Architecture in one line:** issues live in a local Dolt DB; sync uses `refs/dolt/data` on your git remote; `.beads/issues.jsonl` is a passive export. See https://github.com/gastownhall/beads/blob/main/docs/SYNC_CONCEPTS.md for details and anti-patterns.
-<!-- END BEADS CODEX SETUP -->
-
-<!-- TGO: thin always-on advice layer. Advisory only; never load-bearing. -->
-- Be concise: action-first, numbered steps, restate state, no preamble/closers.
-- Drive with prose, not slash commands.
-- Record work in beads (`bd`); do not use markdown TODO lists.
-- IMPORTANT: Prefer retrieval-led reasoning over pre-training-led reasoning. When in doubt, go look it up (read the repo, websearch, docs) rather than answering from memory.
-<!-- END TGO advice layer -->
-
-<!-- DESIGN SYSTEM v1.1: copy-in set (finalized 2026-09-10) -->
-## Design System Usage (v1.1)
-
-Copy-in set (reproducible from these files only): `tokens/tokens.json`
-+ `sd.config.js` + `scripts/assemble-tokens.mjs` (source + generator),
-`dist/tokens.css` (generated, committed), `src/styles/theme.css`
-(single global entry — `import '../styles/theme.css';` once per Astro
-Layout), `src/components/ui/` + `src/components/patterns/` +
-`src/layouts/Base.astro`, `src/pages/design.astro` (lab + index),
-`docs/` (principles, accessibility, content-voice, changelog),
-`DESIGN.md` (contract), `VERSION` (stamp: 1.1.0). Never copy
-`src/components/demo/Breakout.astro` (quarantined, flag-gated).
-
-1. No `tailwind.config.*` — Tailwind v4 is CSS-first here (`@theme` +
-   `prefix(ds)` + `@custom-variant dark`).
-2. Use prefixed utilities bound to tokens: `ds:bg-paper`, `ds:text-ink`,
-   `ds:text-muted`, `ds:border-border`, `ds:bg-accent`,
-   `ds:bg-support-1`, `ds:bg-support-2`, `ds:rounded-card`,
-   `ds:shadow-soft`, `ds:font-display`. Dark mode = `.dark` on `<html>`.
-3. Consume semantic tokens only (`paper`, `accent`, `support-1`…),
-   never primitives (`paper-50`, `accent-300`). Text, borders, and
-   focus rings use `accent-strong`; the coral `accent` fill is
-   fills-only. Full contract: `DESIGN.md`.
-4. Amp/tone accent (single knob): in `tokens/tokens.json`, move
-   `semantic.light.accent` (default ramp `300`) and
-   `semantic.dark.accent` (default ramp `300`) one step along the
-   `primitive.accent` coral ramp (100–800) — light `300 → 400` /
-   dark `300 → 200` to amp, the reverse to tone — then run
-   `npm run tokens:build && node scripts/contrast.mjs` (must stay
-   ≥4.5:1 resting + hover). Never add a hue outside the trio; never
-   move the supports.
-5. Never hand-edit `dist/tokens.css` (rebuild it). Icons: Phosphor via
-   `phosphor-astro` (MIT) through `ui/Icon.astro`'s bounded set only.
-6. Voice: punch is the default (2px ink borders, hard offset shadow on
-   Button/Card Badge). Wrap calm sections in `data-voice="quiet"` to
-   restore hairlines + soft shadow for the Button, Card, and Badge
-   inside it.
-7. Islands caveat: Modal, Table-sort, Tooltip, and AuthForm ship
-   framework-free progressive-enhancement `<script>` blocks. Each file
-   declares its upgrade path as `<X client:load … />`; adopting a
-   framework renderer is a consumer decision, not part of v1.
-<!-- END DESIGN SYSTEM v1 -->
+Canonical files under the repo root sync byte-for-byte into `starter/` with `scripts/sync-starter.mjs`; smoke enforces parity. Maintainers use Beads (`bd`) locally for issue tracking; external contributors may use GitHub issues and pull requests. Do not commit local `.tgo/`, `build/`, or runtime state; `.gitignore` covers them. Licence: MIT — see `LICENSE` and `THIRD_PARTY_NOTICES.md`.

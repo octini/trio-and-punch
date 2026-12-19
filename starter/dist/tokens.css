@@ -1,0 +1,171 @@
+/**
+ * DO NOT EDIT. Generated from tokens/tokens.json via Style Dictionary v4.
+ * Rebuild with: npm run tokens:build
+ * Source of truth: tokens/tokens.json (DTCG format).
+ */
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --accent-100: #ffdbe4; /** Softest tint. Light-mode accent-soft background. */
+  --accent-200: #ffb3c6; /** Pale pink. Dark-mode accent-strong (hover fill and text); passes AA on dark paper. */
+  --accent-300: #ff708f; /** Coral core. Primary accent fill both modes; plum text on top passes AA. */
+  --accent-400: #f06085; /** Deep coral. Amp step for the accent knob; plum text on top still passes AA. */
+  --accent-500: #b81f4d; /** Mid berry. Text-safe on light paper and on accent-soft. */
+  --accent-600: #9c1743; /** Deep berry. Text-safe on light paper and on accent-soft. */
+  --accent-700: #7a0e35; /** Darkest berry. Light-mode accent-strong: hover fill (cream text on top) and text on paper or soft. */
+  --accent-800: #57233a; /** Deep plum-rose. Dark-mode accent-soft background. */
+  --data-deep-periwinkle: #3f57b8; /** Deep periwinkle. Light-mode data-2 value; categorical series 2 at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
+  --data-light-periwinkle: #a9bbff; /** Light periwinkle. Dark-mode data-2 value; categorical series 2 at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
+  --data-deep-mint: #0e6a55; /** Deep mint. Light-mode data-3 value; categorical series 3 at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
+  --data-light-mint: #7fe6cb; /** Light mint. Dark-mode data-3 value; categorical series 3 at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
+  --border-hairline: 1px; /** Quiet borders, fields, overlays, table chrome. */
+  --border-punch: 2px; /** Default voice borders (Button, Card, Badge). */
+  --font-body: Inter, ui-sans-serif, system-ui, sans-serif; /** Body text and UI. */
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; /** Headlines and display text. */
+  --ink-50: #fbf8f5; /** Dark-mode primary text. */
+  --ink-300: #c4b3cc; /** Dark-mode secondary (muted) text. */
+  --ink-500: #6b5a78; /** Light-mode secondary (muted) text. Passes AA on cream paper. */
+  --ink-900: #30203a; /** Light-mode primary text. Plum ink. */
+  --line: #e3d2cc; /** Quiet border on cream paper. */
+  --motion-duration-fast: 100ms; /** Micro transitions: color, border-color, background-color, focus feedback. */
+  --motion-duration-base: 150ms; /** Lift/press transitions: transform and box-shadow. */
+  --motion-duration-slow: 250ms; /** Reveals: tooltip opacity/transform and similar entrances. */
+  --motion-ease-out: cubic-bezier(0.2, 0, 0, 1); /** Ease-out curve for entrances and interactive feedback. */
+  --motion-ease-in: cubic-bezier(0.3, 0, 1, 1); /** Ease-in curve reserved for exits and dismissals (future v1.2 components). */
+  --paper-50: #fbf8f5; /** Light-mode page background. Warm cream. */
+  --paper-100: #ffffff; /** Light-mode raised surface (cards, slabs). */
+  --paper-800: #332539; /** Dark-mode raised surface (cards, slabs). */
+  --paper-900: #241a2e; /** Dark-mode page background. Deep plum. */
+  --radius-card: 8px; /** Cards and default interactive surfaces. Quiet voice. */
+  --radius-pill: 100px; /** Pills, badges, toggle tracks. Effectively fully round. */
+  --radius-punch: 12px; /** Punch-voice card radius. */
+  --radius-slab: 16px; /** Large panels and feature slabs. */
+  --radius-sm: 4px; /** Small controls, chips, focus details. */
+  --shadow-soft: 0px 8px 24px -8px #1c140ccc; /** Lifted quiet surfaces, modal panels, popovers. */
+  --support-1-soft: #dde5fd; /** Periwinkle tint. Plum text on top passes AA both modes. */
+  --support-1-solid: #7894ed; /** Periwinkle fill. Plum text on top passes AA both modes. */
+  --support-2-soft: #d3f5e8; /** Mint tint. Plum text on top passes AA both modes. */
+  --support-2-solid: #66dfbf; /** Mint fill. Plum text on top passes AA both modes. */
+  --status-error-soft-light: #fbe4e0; /** Light-mode error tint. status-error-strong text on top passes AA. */
+  --status-error-strong-light: #9f2a24; /** Light-mode error text/border. Passes AA on paper, paper-raised, and status-error-soft. */
+  --status-error-fill-light: #c0392b; /** Light-mode solid error fill. Reserved for the final confirmation step; paper text on top passes AA. */
+  --status-warning-soft-light: #fbf0d2; /** Light-mode warning tint. status-warning-strong text on top passes AA. */
+  --status-warning-strong-light: #7a5200; /** Light-mode warning text/border. Passes AA on paper, paper-raised, and status-warning-soft. */
+  --status-error-soft-dark: #4b2524; /** Dark-mode error tint. status-error-strong text on top passes AA. */
+  --status-error-strong-dark: #ffb4a8; /** Dark-mode error text/border. Passes AA on paper, paper-raised, and status-error-soft. */
+  --status-error-fill-dark: #ff8a7a; /** Dark-mode solid error fill. Reserved for the final confirmation step; paper text on top passes AA. */
+  --status-warning-soft-dark: #46351a; /** Dark-mode warning tint. status-warning-strong text on top passes AA. */
+  --status-warning-strong-dark: #f2c96d; /** Dark-mode warning text/border. Passes AA on paper, paper-raised, and status-warning-soft. */
+  --type-display-size: clamp(2.5rem, 1.95rem + 2.7vw, 4rem);
+  --type-display-weight: 700;
+  --type-display-leading: 1.05;
+  --type-display-tracking: -0.02em;
+  --type-h1-size: clamp(1.75rem, 1.55rem + 0.95vw, 2.25rem);
+  --type-h1-weight: 700;
+  --type-h1-leading: 1.15;
+  --type-h1-tracking: -0.015em;
+  --type-h2-size: clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem);
+  --type-h2-weight: 700;
+  --type-h2-leading: 1.2;
+  --type-h2-tracking: -0.01em;
+  --type-h3-size: 1.125rem;
+  --type-h3-weight: 700;
+  --type-h3-leading: 1.3;
+  --type-h3-tracking: -0.005em;
+  --type-body-size: 1rem;
+  --type-body-weight: 400;
+  --type-body-leading: 1.6;
+  --type-body-tracking: 0;
+  --type-body-sm-size: 0.875rem;
+  --type-body-sm-weight: 400;
+  --type-body-sm-leading: 1.55;
+  --type-body-sm-tracking: 0;
+  --type-caption-size: 0.75rem;
+  --type-caption-weight: 400;
+  --type-caption-leading: 1.4;
+  --type-caption-tracking: 0;
+  --type-eyebrow-size: 0.75rem;
+  --type-eyebrow-weight: 600;
+  --type-eyebrow-leading: 1.4;
+  --type-eyebrow-tracking: 0.06em;
+  --measure-prose: 65ch;
+  --measure-lede: 55ch;
+  --layout-breakpoint-sm: 40rem;
+  --layout-breakpoint-md: 56rem;
+  --layout-breakpoint-lg: 72rem;
+  --layout-container-page: 72rem;
+  --layout-container-narrow: 44rem;
+  --layout-container-form: 28rem;
+  --layout-gutter: clamp(1rem, 3vw, 2rem);
+  --layout-section: clamp(2.5rem, 6vw, 4rem);
+  --layout-section-compact: clamp(1.5rem, 3vw, 2.5rem);
+  --data-1: var(--accent-700); /** Categorical series 1 (berry) for charts. Use in fixed order with data-2 and data-3, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 10.22:1 and paper-raised 10.82:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-2: var(--data-deep-periwinkle); /** Categorical series 2 (deep periwinkle) for charts. Use in fixed order with data-1 and data-3, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 6.08:1 and paper-raised 6.43:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-3: var(--data-deep-mint); /** Categorical series 3 (deep mint) for charts. Use in fixed order with data-1 and data-2, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 6.18:1 and paper-raised 6.54:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-neutral: var(--ink-500); /** Neutral series for Other, totals, and unclassified values in charts. On paper 5.91:1 and paper-raised 6.25:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-1: var(--accent-500); /** Sequential coral step 1 (low) for ordered values. Light mode: higher values are darker. On paper 5.94:1 and paper-raised 6.29:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-2: var(--accent-600); /** Sequential coral step 2 for ordered values. Light mode: higher values are darker. On paper 7.58:1 and paper-raised 8.02:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-3: var(--accent-700); /** Sequential coral step 3 for ordered values. Light mode: higher values are darker. On paper 10.22:1 and paper-raised 10.82:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-4: var(--accent-800); /** Sequential coral step 4 (high) for ordered values. Light mode: higher values are darker. On paper 11.63:1 and paper-raised 12.30:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --motion-duration: var(--motion-duration-base); /** Deprecated legacy alias for motion-duration-base. Kept through v1.x; new code uses the explicit scale. */
+  --motion-ease: var(--motion-ease-out); /** Deprecated legacy alias for motion-ease-out. Kept through v1.x; new code uses the explicit scale. */
+  --accent: var(--accent-300); /** Accent fills. ACCENT KNOB: point at accent 400 to amp, accent 200 to tone. */
+  --accent-ink: var(--ink-900); /** Text on solid accent fills. */
+  --accent-soft: var(--accent-100); /** Tinted accent background with accent-strong text on top. */
+  --accent-strong: var(--accent-700); /** Accent hover fill (cream text on top) and accent text on paper. Darker than the Wave 4 preview value so resting and hover both pass AA. */
+  --border: var(--line); /** Quiet borders and dividers. */
+  --ink: var(--ink-900); /** Primary text. */
+  --muted: var(--ink-500); /** Secondary text. */
+  --paper: var(--paper-50); /** Page background. */
+  --paper-raised: var(--paper-100); /** Raised surfaces (cards, slabs). */
+  --support-1: var(--support-1-solid); /** Periwinkle fill. Pair with accent-ink text. */
+  --support-1-soft: var(--support-1-soft); /** Periwinkle tint. Pair with accent-ink text. */
+  --support-2: var(--support-2-solid); /** Mint fill. Pair with accent-ink text. */
+  --support-2-soft: var(--support-2-soft); /** Mint tint. Pair with accent-ink text. */
+  --status-error-soft: var(--status-error-soft-light); /** Light-mode error tint background; pair with status-error-strong text/title. */
+  --status-error-strong: var(--status-error-strong-light); /** Light-mode error text/border (fields, summaries, danger outline, menu danger). */
+  --status-error: var(--status-error-fill-light); /** Light-mode solid error fill; final confirmation steps only, paper text on top. */
+  --status-warning-soft: var(--status-warning-soft-light); /** Light-mode warning tint background; pair with status-warning-strong text. */
+  --status-warning-strong: var(--status-warning-strong-light); /** Light-mode warning text/border; warning is never used for errors. */
+  --status-success-soft: var(--support-2-soft); /** Success tint aliasing primitive support-2-soft (mint). Pair with accent-ink text + icon + status word. */
+  --status-info-soft: var(--support-1-soft); /** Info tint aliasing primitive support-1-soft (periwinkle). Pair with accent-ink text + icon + status word. */
+}
+
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+.dark {
+  --line: #4a3a56; /** Quiet border on dark plum paper. */
+  --data-1: var(--accent-200); /** Categorical series 1 (berry) for charts. Use in fixed order with data-2 and data-3, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 9.92:1 and paper-raised 8.55:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-2: var(--data-light-periwinkle); /** Categorical series 2 (light periwinkle) for charts. Use in fixed order with data-1 and data-3, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 8.90:1 and paper-raised 7.67:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-3: var(--data-light-mint); /** Categorical series 3 (light mint) for charts. Use in fixed order with data-1 and data-2, max 3 series plus Other (data-neutral); never cycle or invent colors. On paper 11.16:1 and paper-raised 9.62:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-neutral: var(--ink-300); /** Neutral series for Other, totals, and unclassified values in charts. On paper 8.45:1 and paper-raised 7.28:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-1: var(--accent-400); /** Sequential coral step 1 (low) for ordered values. Dark mode: higher values are lighter. On paper 5.32:1 and paper-raised 4.59:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-2: var(--accent-300); /** Sequential coral step 2 for ordered values. Dark mode: higher values are lighter. On paper 6.31:1 and paper-raised 5.44:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-3: var(--accent-200); /** Sequential coral step 3 for ordered values. Dark mode: higher values are lighter. On paper 9.92:1 and paper-raised 8.55:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --data-seq-4: var(--accent-100); /** Sequential coral step 4 (high) for ordered values. Dark mode: higher values are lighter. On paper 13.08:1 and paper-raised 11.27:1. Chart marks only; pair with direct labels and a secondary encoding so color is never alone. All data roles meet at least 3:1 on paper and paper-raised in their mode. Status colors are reserved for meaning and never used as data series. */
+  --accent: var(--accent-300); /** Accent fills. ACCENT KNOB: point at accent 200 to amp, accent 400 to tone. */
+  --accent-ink: var(--paper-900); /** Text on solid accent fills. */
+  --accent-soft: var(--accent-800); /** Tinted accent background with accent-strong text on top. */
+  --accent-strong: var(--accent-200); /** Accent hover fill (dark-plum text on top) and accent text on paper. */
+  --border: var(--line); /** Quiet borders and dividers. */
+  --ink: var(--ink-50); /** Primary text. */
+  --muted: var(--ink-300); /** Secondary text. */
+  --paper: var(--paper-900); /** Page background. */
+  --paper-raised: var(--paper-800); /** Raised surfaces (cards, slabs). */
+  --support-1: var(--support-1-solid); /** Periwinkle fill. Pair with accent-ink text. */
+  --support-1-soft: var(--support-1-soft); /** Periwinkle tint. Pair with accent-ink text. */
+  --support-2: var(--support-2-solid); /** Mint fill. Pair with accent-ink text. */
+  --support-2-soft: var(--support-2-soft); /** Mint tint. Pair with accent-ink text. */
+  --status-error-soft: var(--status-error-soft-dark); /** Dark-mode error tint background; pair with status-error-strong text/title. */
+  --status-error-strong: var(--status-error-strong-dark); /** Dark-mode error text/border (fields, summaries, danger outline, menu danger). */
+  --status-error: var(--status-error-fill-dark); /** Dark-mode solid error fill; final confirmation steps only, paper text on top. */
+  --status-warning-soft: var(--status-warning-soft-dark); /** Dark-mode warning tint background; pair with status-warning-strong text. */
+  --status-warning-strong: var(--status-warning-strong-dark); /** Dark-mode warning text/border; warning is never used for errors. */
+  --status-success-soft: var(--support-2-soft); /** Success tint aliasing primitive support-2-soft (mint). Pair with accent-ink text + icon + status word. */
+  --status-info-soft: var(--support-1-soft); /** Info tint aliasing primitive support-1-soft (periwinkle). Pair with accent-ink text + icon + status word. */
+}
