@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Generated-site quality scorecard (design_system-0o6): new `docs/site-quality.md` (Nielsen heuristics /40, detector triage + deliberate Trio + Punch flags, recording template), benchmark rubric Section F (Impeccable evidence recorded separately), playbook/definition-of-done/README wiring; starter sync 139 files (51 single).
+
 ## v1.3.1 — 2026-12-19
 
 PATCH release collecting the post-v1.3.0 fixes on `main`; no new components or layout/token contract changes beyond the Fontsource family-name token correction.

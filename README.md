@@ -136,8 +136,8 @@ Progress) and the alerts guide (`docs/alerts.md`, covering Alert
 persistent inline status) and the theming guide (`docs/theming.md`
 — Base blocking inline pre-paint script + `meta[name="color-scheme"]`
 + CSS mapping with no flash, ThemeToggle System/Light/Dark
-persistence, and pages/images dark setup) and the icons guide (`docs/icons.md`, covering the 60 curated Phosphor names) and the mobile navigation guide (`docs/navigation.md` — responsive site header mobile navigation: 56rem breakpoint, quiet hairline Menu/Close toggle, aria-expanded/aria-controls, in-flow panel, actions move into the panel on narrow, no-JS fallback, Escape/outside/focusout/link/breakpoint close, no focus trap/scroll lock/role=menu/animations, site nav vs action Menu) and the tables guide (`docs/table.md` — Tables: labelled focusable scroll region, Column align/tabular, sorting announcements, native selection with selectable checkboxes + indeterminate + `ds:table-select`, row actions quiet Menu + `ds:table-action`, state composition with Skeleton/EmptyState/ErrorState, no card reflow/no sticky default) and the imagery guide (`docs/imagery.md` — Imagery: evidence over decoration, real photos/screenshots/flat diagrams, quiet hairline frames, ratios 16:9/2:1/3:2/4:3/1:1, alt/captions, performance/dark mode) and the data visualization guide (`docs/data-viz.md` — Data visualization: chart chooser and rules, `data-1`/`data-2`/`data-3`/`data-neutral`/sequential roles at 3:1, max 3 series + Other, direct labels, accessible data table) and the content primitives guide (`docs/content-primitives.md` — Avatar quiet hairline circle/square with initials/photo/fallback, Divider hairline `<hr>`/vertical separator decorative, `.ds-link` always underlined, Figure/`.ds-media` quiet frame ratios/alt/caption/credit/lazy/async) and the governance guide (`docs/governance.md` — Governance: SemVer change classes, release cadence and gate checklist, Stable/Deprecated/Proposed maturity, deprecation including legacy motion aliases, proposal checklist and ownership, local exceptions register) and the browser tests guide (`docs/browser-tests.md` — zero-dependency Chrome DevTools Protocol harness, root-only `scripts/browser-test.mjs` + `tests/browser/`, 23/23 = 15 interactions + 8 visual baselines, Node 22+ and Chrome/Chromium, `CHROME_PATH` override, portable recipe for generated sites; the starter ships the guide only) — 138 synced files in
-total (50 single files; 27 UI components; 7 patterns; 10 sections; 44 catalog cards). It has no
+persistence, and pages/images dark setup) and the icons guide (`docs/icons.md`, covering the 60 curated Phosphor names) and the mobile navigation guide (`docs/navigation.md` — responsive site header mobile navigation: 56rem breakpoint, quiet hairline Menu/Close toggle, aria-expanded/aria-controls, in-flow panel, actions move into the panel on narrow, no-JS fallback, Escape/outside/focusout/link/breakpoint close, no focus trap/scroll lock/role=menu/animations, site nav vs action Menu) and the tables guide (`docs/table.md` — Tables: labelled focusable scroll region, Column align/tabular, sorting announcements, native selection with selectable checkboxes + indeterminate + `ds:table-select`, row actions quiet Menu + `ds:table-action`, state composition with Skeleton/EmptyState/ErrorState, no card reflow/no sticky default) and the imagery guide (`docs/imagery.md` — Imagery: evidence over decoration, real photos/screenshots/flat diagrams, quiet hairline frames, ratios 16:9/2:1/3:2/4:3/1:1, alt/captions, performance/dark mode) and the data visualization guide (`docs/data-viz.md` — Data visualization: chart chooser and rules, `data-1`/`data-2`/`data-3`/`data-neutral`/sequential roles at 3:1, max 3 series + Other, direct labels, accessible data table) and the content primitives guide (`docs/content-primitives.md` — Avatar quiet hairline circle/square with initials/photo/fallback, Divider hairline `<hr>`/vertical separator decorative, `.ds-link` always underlined, Figure/`.ds-media` quiet frame ratios/alt/caption/credit/lazy/async) and the governance guide (`docs/governance.md` — Governance: SemVer change classes, release cadence and gate checklist, Stable/Deprecated/Proposed maturity, deprecation including legacy motion aliases, proposal checklist and ownership, local exceptions register) and the browser tests guide (`docs/browser-tests.md` — zero-dependency Chrome DevTools Protocol harness, root-only `scripts/browser-test.mjs` + `tests/browser/`, 23/23 = 15 interactions + 8 visual baselines, Node 22+ and Chrome/Chromium, `CHROME_PATH` override, portable recipe for generated sites; the starter ships the guide only) and the generated-site quality guide (`docs/site-quality.md` — Nielsen heuristics /40 scorecard, detector triage, recording template) — 139 synced files in
+total (51 single files; 27 UI components; 7 patterns; 10 sections; 44 catalog cards). It has no
 runtime dependency on this repo.
 
 ## Updating the starter from this repo
@@ -161,9 +161,9 @@ project edits its own `tokens/tokens.json` and rebuilds there.
 ## Fresh-project benchmark
 
 `benchmarks/` is a repo-only acceptance suite — it is **not** copied into
-the starter. The starter copy-in set stays 138 files (50 single) and includes
-`scripts/audit.mjs` plus `docs/definition-of-done.md`, but no benchmark
-files.
+the starter. The starter copy-in set stays 139 files (51 single) and includes
+`scripts/audit.mjs` plus `docs/definition-of-done.md` and
+`docs/site-quality.md`, but no benchmark files.
 
 - `benchmarks/README.md` — protocol + rubric + 4 briefs overview
 - `benchmarks/rubric.md` — scoring rubric (hard gates, rule adherence,
@@ -192,6 +192,9 @@ Copy-in set (the portable core):
   `npm run audit` in any copied project)
 - `docs/definition-of-done.md` — automated gates, manual
   accessibility + visual checklists, and the AI audit loop
+- `docs/site-quality.md` — generated-site quality scorecard: Nielsen
+  10 heuristics /40, Impeccable detect + critique workflow, detector
+  triage with deliberate Trio + Punch exemptions, recording template
 - `dist/tokens.css` — generated token sheet (rebuild, never hand-edit)
 - `src/styles/theme.css` — single global theme entry (incl. the
   `.ds-prose` prose styles)
@@ -338,6 +341,8 @@ Repo map:
   starter; `npm run audit` / `npm run audit:starter`)
 - `docs/definition-of-done.md` — automated gate sequence, manual
   accessibility + visual checklists, AI audit loop (also synced)
+- `docs/site-quality.md` — generated-site quality scorecard synced into
+  the starter (Nielsen heuristics /40, detector triage, recording template)
 - `docs/browser-tests.md` — browser tests guide synced into the starter (guide only; the `scripts/browser-test.mjs` harness and `tests/browser/` are root-only, not synced; portable recipe inside the guide)
 - `scripts/browser-test.mjs` + `tests/browser/` — root-only browser test harness and tests (`npm run test:browser`, 23/23); never synced to the starter
 - `catalog/components.meta.json` — curated catalog source (summaries,

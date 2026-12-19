@@ -225,7 +225,7 @@ bytes changed between runs.
 Static gates at the same revision:
 
 - smoke: 190 checks, all passing, including the four browser checks
-- starter sync: 138 files (50 single files, 27 UI, 7 patterns, 10
+- starter sync: 139 files (51 single files, 27 UI, 7 patterns, 10
   sections, 44 cards), `starter:check` in sync
 - catalog: 44 components / 45 files, in sync
 - audit: 53 root files and 54 starter files, 0 errors / 0 warnings
@@ -235,6 +235,6 @@ Static gates at the same revision:
   build, homepage facts unchanged (27 primitives, 7 patterns, 80
   contrast checks)
 - doctor: clean
-- versions: 1.2.0 everywhere (`VERSION`, root `package.json`,
+- versions: 1.3.1 everywhere (`VERSION`, root `package.json`,
   `DESIGN.md` frontmatter, `components.json` `systemVersion`)
 

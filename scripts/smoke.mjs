@@ -117,7 +117,7 @@ const noRawType = componentFiles.every((f) => {
 });
 
 // Starter kit: canonical copies in starter/ must match byte-for-byte.
-// Manifest mirrors scripts/sync-starter.mjs (50 single files + every
+// Manifest mirrors scripts/sync-starter.mjs (51 single files + every
 // file under src/components/ui, src/components/patterns, and
 // src/sections plus the generated docs/components agent cards).
 const repoRootUrl = new URL('../', import.meta.url);
@@ -179,6 +179,7 @@ const starterSingleFiles = [
   'src/pages/templates/404.astro',
   'docs/templates/404-guide.md',
   'docs/content-primitives.md',
+  'docs/site-quality.md',
 ];
 const starterComponentFiles = [];
 function collectStarterComponents(dirRel) {
@@ -278,6 +279,7 @@ const starterRequiredFiles = [
   'src/components/ui/Avatar.astro',
   'src/components/ui/Divider.astro',
   'src/components/ui/Figure.astro',
+  'docs/site-quality.md',
 ];
 const starterFilesOk = starterRequiredFiles.every((rel) => existsSync(new URL(rel, starterRootUrl)));
 const starterPageSrcs = ['src/pages/index.astro', 'src/pages/guide.astro', 'src/pages/contact.astro'].map((rel) =>
@@ -750,7 +752,7 @@ const benchmarkScriptSrc = readRepoTextOr('scripts/benchmark.mjs');
 const benchmarkSuiteOk =
   rootPkg.scripts?.benchmark === 'node scripts/benchmark.mjs' &&
   ['scripts/benchmark.mjs', 'prepare', 'check', '--json', 'benchmarks/rubric.md', 'tweak count', 'Rule adherence', 'visual issues', 'accessibility', '01-marketing-landing', '02-content-guide', '03-settings-form', '04-data-table', 'BENCHMARK_BRIEF.md', 'AGENT_PLAYBOOK.md', 'DESIGN.md', 'docs/definition-of-done.md', 'npm run audit', 'npm run build', 'npm run contrast', 'gaps', '2026-12-18-baseline', 'DONE-1', 'Gaps fed back'].every((s) => benchmarkReadmeSrc.includes(s)) &&
-  ['Hard gates', 'Rule adherence', 'accessibility', 'Visual issues', 'tweak count', 'DONE', 'DONE-1', 'NEEDS WORK', 'gaps'].every((s) => benchmarkRubricSrc.includes(s)) &&
+  ['Hard gates', 'Rule adherence', 'Accessibility', 'Visual issues', 'tweak count', 'DONE', 'DONE-1', 'NEEDS WORK', 'gaps'].every((s) => benchmarkRubricSrc.includes(s)) &&
   benchmarkBriefFiles.every(([id, allowed]) => { const src = benchmarkBriefSrcs[id]; return src.includes('**Scenario ID:**') && src.includes('**Allowed edit file:**') && src.includes('**Task:**') && src.includes(id) && src.includes(allowed); }) &&
   ['export function prepare', 'export function checkRun', 'export function diffStarter', 'BENCHMARK_BRIEF.md', '--json', '--help', 'prepare', 'check', 'node:fs', 'node:path'].every((s) => benchmarkScriptSrc.includes(s)) &&
   rootReadmeSrc.includes('benchmarks/') && rootReadmeSrc.includes('npm run benchmark') && rootReadmeSrc.includes('scripts/benchmark.mjs') &&
@@ -905,8 +907,8 @@ const formControlsCatalogOk =
   }) &&
   ['Checkbox', 'RadioGroup', 'Switch'].every((n) => (formControlsCatalogMeta.components || []).some((c) => c.name === n)) &&
   ['src/components/ui/Checkbox.astro', 'src/components/ui/RadioGroup.astro', 'src/components/ui/Switch.astro', 'docs/forms.md', 'docs/components/checkbox.md', 'docs/components/radio-group.md', 'docs/components/switch.md'].every((rel) => existsSync(new URL(rel, starterRootUrl))) &&
-  starterParityOk && starterSingleFiles.length === 50 && starterSingleFiles.includes('docs/forms.md') &&
-  starterManifest.length === 138 &&
+  starterParityOk && starterSingleFiles.length === 51 && starterSingleFiles.includes('docs/forms.md') &&
+  starterManifest.length === 139 &&
   starterComponentFiles.filter((rel) => rel.startsWith('src/components/ui/')).length === 27 &&
   starterComponentFiles.filter((rel) => rel.startsWith('docs/components/')).length === 44;
 // Loading states: Button loading plus Spinner / Skeleton / Progress
@@ -952,7 +954,7 @@ const loadingCatalogOk =
   }) &&
   ['Spinner', 'Skeleton', 'Progress'].every((n) => (loadingCatalogMeta.components || []).some((c) => c.name === n)) &&
   ['src/components/ui/Spinner.astro', 'src/components/ui/Skeleton.astro', 'src/components/ui/Progress.astro', 'docs/loading.md', 'docs/components/spinner.md', 'docs/components/skeleton.md', 'docs/components/progress.md'].every((rel) => existsSync(new URL(rel, starterRootUrl))) &&
-  starterParityOk && starterManifest.includes('docs/loading.md') && starterSingleFiles.length === 50 && starterManifest.length === 138;
+  starterParityOk && starterManifest.includes('docs/loading.md') && starterSingleFiles.length === 51 && starterManifest.length === 139;
 // Alert: persistent inline status (four tones, punch paper frame,
 // status chip, actions slot, opt-in dismissible + live role).
 const alertSrc = readRepo('src/components/ui/Alert.astro').toString('utf8');
@@ -990,7 +992,7 @@ const alertCatalogStarterOk =
   ['tone', 'title', 'dismissible', 'role', 'body', 'ds:alert-dismiss', '## Accessibility'].every((s) => alertCardSrc.includes(s)) &&
   (alertCatalogMeta.components || []).some((c) => c.name === 'Alert') &&
   ['src/components/ui/Alert.astro', 'docs/components/alert.md', 'docs/alerts.md'].every((rel) => existsSync(new URL(rel, starterRootUrl))) &&
-  starterParityOk && starterSingleFiles.includes('docs/alerts.md') && starterSingleFiles.length === 50 && starterManifest.length === 138 &&
+  starterParityOk && starterSingleFiles.includes('docs/alerts.md') && starterSingleFiles.length === 51 && starterManifest.length === 139 &&
   css.includes('[data-voice="quiet"] .ds-alert');
 // Theming: ThemeToggle (three-state System/Light/Dark quiet hairline
 // segmented group), the Base no-FOUC pre-paint script + meta
@@ -1040,7 +1042,7 @@ const themingCatalogStarterOk =
   readStarter('src/layouts/Base.astro').toString('utf8').includes('<script is:inline>') &&
   readStarter('src/layouts/Base.astro').toString('utf8').includes("window.localStorage.getItem('ds-theme')") &&
   readStarter('src/styles/theme.css').toString('utf8').includes(':root:has(> head > meta[name="color-scheme"][content="dark"])') &&
-  starterParityOk && starterManifest.includes('docs/theming.md') && starterSingleFiles.length === 50 && starterManifest.length === 138;
+  starterParityOk && starterManifest.includes('docs/theming.md') && starterSingleFiles.length === 51 && starterManifest.length === 139;
 // Icons: curated 60-name Phosphor Regular set (explicit static imports +
 // fixed map), the docs/icons.md + catalog accessibility contract, the
 // lab #lab-icons gallery and docs wiring, and the catalog/starter sync.
@@ -1097,7 +1099,7 @@ const iconsCatalogStarterOk =
   iconCardSrc.includes('60') && iconCardSrc.includes('six groups') && iconCardSrc.includes('currentColor') &&
   existsSync(new URL('docs/components/icon.md', repoRootUrl)) &&
   ['docs/icons.md', 'src/components/ui/Icon.astro', 'docs/components/icon.md'].every((rel) => existsSync(new URL(rel, starterRootUrl))) &&
-  starterParityOk && starterManifest.includes('docs/icons.md') && starterSingleFiles.length === 50 && starterManifest.length === 138 &&
+  starterParityOk && starterManifest.includes('docs/icons.md') && starterSingleFiles.length === 51 && starterManifest.length === 139 &&
   (starterIconSrc.match(/from 'phosphor-astro\//g) || []).length === 60 &&
   starterIconSrc.includes("'home': House") && starterIconSrc.includes("aria-hidden={label ? undefined : 'true'}");
 const navigationDocSrc = readRepo('docs/navigation.md').toString('utf8');
@@ -1134,7 +1136,7 @@ const mobileNavCatalogOk =
   Boolean(headerEntryCatalog) && headerEntryCatalog.category === 'pattern' &&
   ['56rem', 'disclosure', 'aria-expanded', 'aria-controls', 'Escape', 'no focus trap', '2.75rem'].every((s) => headerCatalogText.includes(s)) &&
   ['56rem', 'disclosure', 'aria-expanded', 'aria-controls', 'Escape', 'no focus trap', '2.75rem'].every((s) => headerCardSrc.includes(s)) &&
-  starterParityOk && starterManifest.includes('docs/navigation.md') && starterSingleFiles.length === 50 && starterManifest.length === 138 &&
+  starterParityOk && starterManifest.includes('docs/navigation.md') && starterSingleFiles.length === 51 && starterManifest.length === 139 &&
   ['docs/navigation.md', 'docs/components/header.md', 'src/components/patterns/Header.astro'].every((rel) => existsSync(new URL(rel, starterRootUrl))) &&
   ['data-ds-sitehead', 'aria-expanded="false"', '55.99rem', '56rem'].every((s) => starterHeaderSrc.includes(s));
 // Table enhancements: labelled focusable scroll region + Column
@@ -1168,9 +1170,9 @@ const tableDocsCatalogOk =
   ['# Tables', 'role="region"', 'tabindex="0"', 'aria-labelledby', '40rem', 'selectable', 'rowIdKey', 'selected', 'Select all rows', 'Select row', 'indeterminate', 'ds:table-select', 'aria-live="polite"', 'rowActions', 'rowActionsLabel', 'ds:table-action', 'align', 'end', 'tabular', 'tabular-nums', 'aria-sort', 'ascending', 'descending', 'Sorted by', 'role="status"', 'sticky', 'card reflow', 'Skeleton', 'EmptyState', 'ErrorState', 'loading', 'empty', 'error', 'Menu', '2.75rem', '44px', 'quiet', 'aria-busy', 'focus-visible', 'docs/table.md'].every((s) => tableDocsSrc.includes(s)) &&
   !tableDocsSrc.includes('TODO') && !tableDocsSrc.includes('TBD') && !/lorem/i.test(tableDocsSrc) &&
   ['data-lab="table"', 'id="lab-table"', 'labTableColumns', 'labTableRows', 'labTableActions', 'selectable', 'rowIdKey="reference"', "selected={['AA-1042']}", 'rowActions', 'rowActionsLabel="Request actions"', "align: 'end'", 'tabular', '#lab-table'].every((s) => designSrc.includes(s)) &&
-  ['docs/table.md', 'Tables', 'selection', 'row actions', '138', '190'].every((s) => rootReadmeSrc.includes(s)) &&
+  ['docs/table.md', 'Tables', 'selection', 'row actions', '139', '190'].every((s) => rootReadmeSrc.includes(s)) &&
   ['docs/table.md', 'Table', 'selectable', 'rowActions'].every((s) => playbookSrc.includes(s)) &&
-  ['docs/table.md', 'Tables', '138'].every((s) => starterReadmeSrc.includes(s)) &&
+  ['docs/table.md', 'Tables', '139'].every((s) => starterReadmeSrc.includes(s)) &&
   ['## Table enhancements', 'docs/table.md', '190'].every((s) => designDocSrc.includes(s)) &&
   ['## Table enhancements', 'aria-sort', 'indeterminate', 'ds:table-select', '2.75rem'].every((s) => accessibilityDocSrc.includes(s)) &&
   ['Table', 'ds:table-select', 'ds:table-action'].every((s) => tableChangelogSrc.includes(s)) &&
@@ -1178,7 +1180,7 @@ const tableDocsCatalogOk =
   ['ds:table-select', 'ds:table-action'].every((s) => tableCatalogText.includes(s)) &&
   ['40rem', 'role=region', 'indeterminate', 'Menu', '2.75rem'].every((s) => tableCatalogText.includes(s)) &&
   ['40rem', 'role=region', 'indeterminate', 'Menu', '2.75rem', 'ds:table-select', 'ds:table-action'].every((s) => tableCardSrc.includes(s)) &&
-  starterParityOk && starterManifest.includes('docs/table.md') && starterSingleFiles.length === 50 && starterManifest.length === 138 &&
+  starterParityOk && starterManifest.includes('docs/table.md') && starterSingleFiles.length === 51 && starterManifest.length === 139 &&
   ['docs/table.md', 'docs/components/table.md', 'src/components/ui/Table.astro'].every((rel) => existsSync(new URL(rel, starterRootUrl))) &&
   ["align?: 'start' | 'end'", 'selectable?: boolean', 'rowActions?: MenuItem[]', 'data-table-region', 'data-table-select-all', 'ds:table-select', 'ds:table-action'].every((s) => starterTableSrc.includes(s)) &&
   existsSync(new URL('docs/table.md', starterRootUrl));
@@ -1257,14 +1259,14 @@ const brandGuideLabOk =
   !brandGuideSrc.includes('TODO') && !brandGuideSrc.includes('TBD') && !/lorem/i.test(brandGuideSrc) &&
   ['data-lab="brand"', 'id="lab-brand"', 'src="/favicon.svg"', 'src="/apple-touch-icon.png"', 'src="/icon-512.png"', 'src="/og-card.png"', 'width="600"', 'height="315"', 'href="#lab-brand"'].every((s) => designSrc.includes(s)) &&
   designSrc.includes('alt="Trio + Punch share card') &&
-  ['docs/brand.md', 'Brand', '138', '190', 'favicon', 'og-card'].every((s) => rootReadmeSrc.includes(s)) &&
+  ['docs/brand.md', 'Brand', '139', '190', 'favicon', 'og-card'].every((s) => rootReadmeSrc.includes(s)) &&
   ['docs/brand.md', 'Brand', 'Base', 'canonical', 'OG'].every((s) => playbookSrc.includes(s)) &&
-  ['docs/brand.md', '138', '50', 'brand'].every((s) => starterReadmeSrc.includes(s)) &&
-  ['## Brand assets and Base metadata', 'docs/brand.md', '138', '190'].every((s) => designDocSrc.includes(s)) &&
+  ['docs/brand.md', '139', '51', 'brand'].every((s) => starterReadmeSrc.includes(s)) &&
+  ['## Brand assets and Base metadata', 'docs/brand.md', '139', '190'].every((s) => designDocSrc.includes(s)) &&
   ['## Brand assets and metadata', 'og:image', 'alt', 'lang', 'theme-color', 'docs/brand.md'].every((s) => accessibilityDocSrc.includes(s)) &&
   ['Brand', 'og-card', 'Base metadata'].every((s) => readRepoTextOr('docs/changelog.md').includes(s));
 const brandStarterSyncOk =
-  starterSingleFiles.length === 50 && starterManifest.length === 138 &&
+  starterSingleFiles.length === 51 && starterManifest.length === 139 &&
   ['docs/brand.md', ...brandPublicFiles].every((rel) => starterSingleFiles.includes(rel) && starterManifest.includes(rel)) &&
   ['docs/brand.md', ...brandPublicFiles].every((rel) => { try { return readRepo(rel).equals(readStarter(rel)); } catch { return false; } }) &&
   ['description =', 'canonicalUrl', 'theme-color', 'og:site_name', 'twitter:card', 'favicon.svg'].every((s) => starterBaseBrandSrc.includes(s)) &&
@@ -1293,7 +1295,7 @@ const contentBlocklistCopyBankOk =
   (contentVoiceSrc.match(/^- \[ \]/gm) || []).length >= 10;
 const playbookLines = playbookSrc.endsWith('\n') ? playbookSrc.slice(0, -1).split('\n').length : playbookSrc.split('\n').length;
 const contentVoiceStarterSyncOk =
-  starterSingleFiles.length === 50 && starterManifest.length === 138 && starterSingleFiles.includes('docs/content-voice.md') && starterManifest.includes('docs/content-voice.md') &&
+  starterSingleFiles.length === 51 && starterManifest.length === 139 && starterSingleFiles.includes('docs/content-voice.md') && starterManifest.includes('docs/content-voice.md') &&
   (() => { try { return readRepo('docs/content-voice.md').equals(readStarter('docs/content-voice.md')); } catch { return false; } })() &&
   ['docs/content-voice.md', 'Content voice', 'copy bank', '190'].every((s) => rootReadmeSrc.includes(s)) &&
   ['docs/content-voice.md', 'copy bank', 'sentence case', 'no exclamation', 'Loading [thing]…'].every((s) => playbookSrc.includes(s)) && playbookLines <= 240 &&
@@ -1306,7 +1308,7 @@ const contentVoiceStarterSyncOk =
 // performance + dark mode), the semantic data roles (8 roles x light/dark
 // resolved from tokens.json, gated at 3:1 in contrast.mjs), the chart
 // accessibility contract + data-table alternative, and the docs/starter
-// sync at 138 files (50 single) with smoke at 190 checks.
+// sync at 139 files (51 single) with smoke at 190 checks.
 const imageryDocSrc = readRepoTextOr('docs/imagery.md');
 const dataVizDocSrc = readRepoTextOr('docs/data-viz.md');
 const imageryLines = imageryDocSrc.endsWith('\n') ? imageryDocSrc.slice(0, -1).split('\n').length : imageryDocSrc.split('\n').length;
@@ -1340,14 +1342,14 @@ const chartAccessibilityOk =
   !dataVizDocSrc.includes('TODO') && !dataVizDocSrc.includes('TBD') && !/lorem/i.test(dataVizDocSrc) &&
   ['data-lab="imagery"', 'id="lab-imagery"', 'data-lab="data-viz"', 'id="lab-data-viz"', 'href="#lab-imagery"', 'href="#lab-data-viz"', 'New 12', 'Quoted 8', 'Won 6', 'Closed 4'].every((s) => designSrc.includes(s));
 const imageryAndDataVizDocsSyncOk =
-  starterManifest.length === 138 && starterSingleFiles.length === 50 &&
+  starterManifest.length === 139 && starterSingleFiles.length === 51 &&
   starterSingleFiles.includes('docs/imagery.md') && starterSingleFiles.includes('docs/data-viz.md') &&
   starterManifest.includes('docs/imagery.md') && starterManifest.includes('docs/data-viz.md') &&
   (() => { try { return readRepo('docs/imagery.md').equals(readStarter('docs/imagery.md')) && readRepo('docs/data-viz.md').equals(readStarter('docs/data-viz.md')); } catch { return false; } })() &&
-  ['docs/imagery.md', 'docs/data-viz.md', 'Imagery', 'Data visualization', '80', '190', '138', '50', 'data-1'].every((s) => rootReadmeSrc.includes(s)) &&
+  ['docs/imagery.md', 'docs/data-viz.md', 'Imagery', 'Data visualization', '80', '190', '139', '51', 'data-1'].every((s) => rootReadmeSrc.includes(s)) &&
   ['docs/imagery.md', 'docs/data-viz.md', 'Imagery', 'Data visualization', 'data-1', 'data table', 'Evidence', '16:9', 'alt=""', 'loading="lazy"', '500 KB'].every((s) => playbookSrc.includes(s)) &&
-  ['docs/imagery.md', 'docs/data-viz.md', '138', '50', 'Imagery', 'Data visualization'].every((s) => starterReadmeSrc.includes(s)) &&
-  ['## Imagery and data visualization', 'docs/imagery.md', 'docs/data-viz.md', '190', '138', '80', 'imagery policy and ratios', 'data-viz tokens and contrast', 'chart accessibility and table alternative', 'imagery and data-viz docs and starter sync', 'Verification \u2014 imagery + data visualization'].every((s) => designDocSrc.includes(s)) &&
+  ['docs/imagery.md', 'docs/data-viz.md', '139', '51', 'Imagery', 'Data visualization'].every((s) => starterReadmeSrc.includes(s)) &&
+  ['## Imagery and data visualization', 'docs/imagery.md', 'docs/data-viz.md', '190', '139', '80', 'imagery policy and ratios', 'data-viz tokens and contrast', 'chart accessibility and table alternative', 'imagery and data-viz docs and starter sync', 'Verification \u2014 imagery + data visualization'].every((s) => designDocSrc.includes(s)) &&
   ['## Imagery and data visualization', '80/80', 'data-1', 'docs/imagery.md', 'docs/data-viz.md'].every((s) => accessibilityDocSrc.includes(s)) &&
   ['Imagery', 'Data visualization', '190', '80', '138'].every((s) => readRepoTextOr('docs/changelog.md').includes(s)) &&
   playbookLines <= 240 && starterParityOk;
@@ -1379,15 +1381,15 @@ const contentPrimitivesLabDocsOk =
 const contentPrimitivesCatalogSyncOk =
   catalog.schemaVersion === 1 && catalogEntries.length === 44 && ['Avatar', 'Divider', 'Figure'].every((n) => catalogNames.has(n)) &&
   ['docs/components/avatar.md', 'docs/components/divider.md', 'docs/components/figure.md'].every((rel) => existsSync(new URL(rel, repoRootUrl))) &&
-  starterManifest.length === 138 && starterSingleFiles.length === 50 &&
+  starterManifest.length === 139 && starterSingleFiles.length === 51 &&
   starterComponentFiles.filter((rel) => rel.startsWith('src/components/ui/')).length === 27 &&
   starterComponentFiles.filter((rel) => rel.startsWith('docs/components/')).length === 44 &&
   ['src/components/ui/Avatar.astro', 'src/components/ui/Divider.astro', 'src/components/ui/Figure.astro', 'docs/content-primitives.md', 'docs/components/avatar.md', 'docs/components/divider.md', 'docs/components/figure.md'].every((rel) => existsSync(new URL(rel, starterRootUrl))) &&
   ['docs/content-primitives.md', 'src/components/ui/Avatar.astro', 'src/components/ui/Divider.astro', 'src/components/ui/Figure.astro'].every((rel) => { try { return readRepo(rel).equals(readStarter(rel)); } catch { return false; } }) &&
-  ['docs/content-primitives.md', 'Avatar', 'Divider', 'Figure', '138', '50', '27', '190', '44', '45'].every((s) => rootReadmeSrc.includes(s)) &&
+  ['docs/content-primitives.md', 'Avatar', 'Divider', 'Figure', '139', '51', '27', '190', '44', '45'].every((s) => rootReadmeSrc.includes(s)) &&
   ['docs/content-primitives.md', 'Avatar', 'Divider', 'Figure', '.ds-link', 'decorative', 'initials', 'caption', 'alt=""', 'loading="lazy"', 'decoding="async"', 'width', 'height', 'ratio', 'Photo:', 'figcaption'].every((s) => playbookSrc.includes(s)) && playbookLines <= 240 &&
-  ['docs/content-primitives.md', '138', '50', '27', '44', 'Avatar', 'Figure'].every((s) => starterReadmeSrc.includes(s)) &&
-  ['## Content primitives', 'docs/content-primitives.md', '190', '138', '44', 'avatar and divider contract', 'link and figure styles', 'content primitives lab and docs', 'content primitives catalog and starter sync', 'Verification \u2014 content primitives'].every((s) => designDocSrc.includes(s)) &&
+  ['docs/content-primitives.md', '139', '51', '27', '44', 'Avatar', 'Figure'].every((s) => starterReadmeSrc.includes(s)) &&
+  ['## Content primitives', 'docs/content-primitives.md', '190', '139', '44', 'avatar and divider contract', 'link and figure styles', 'content primitives lab and docs', 'content primitives catalog and starter sync', 'Verification \u2014 content primitives'].every((s) => designDocSrc.includes(s)) &&
   ['Content primitives', 'Avatar', 'Divider', 'Figure', '190', '138', '44'].every((s) => readRepoTextOr('docs/changelog.md').includes(s)) &&
   starterParityOk;
 // Governance and lifecycle: SemVer versioning + release
@@ -1399,10 +1401,10 @@ const governanceLines = governanceDocSrc.endsWith('\n') ? governanceDocSrc.slice
 const governanceVersioningOk =
   governanceLines >= 200 && governanceLines <= 260 &&
   ['# Governance', '## Versioning', '## Release cadence', '## Component maturity', '## Deprecation', '## Change proposals', '## Ownership and decisions', '## Local exceptions', '## Do and do not', '## Verification'].every((s) => governanceDocSrc.includes(s)) &&
-  ['SemVer', 'Semantic Versioning', 'MAJOR.MINOR.PATCH', 'MAJOR', 'MINOR', 'PATCH', '1.3.0', '1.3.1', 'VERSION', 'package.json', 'DESIGN.md', 'docs/changelog.md', 'components.json', 'systemVersion', 'Unreleased', 'migration note', 'ships when the change is useful', '80/80', '190/190', '23/23', '44 components / 45 files', '138 files', '50 single', '53', '54', '8 pages', '27 primitives \u00b7 7 patterns \u00b7 80 contrast checks pass AA'].every((s) => governanceDocSrc.includes(s)) &&
+  ['SemVer', 'Semantic Versioning', 'MAJOR.MINOR.PATCH', 'MAJOR', 'MINOR', 'PATCH', '1.3.0', '1.3.1', 'VERSION', 'package.json', 'DESIGN.md', 'docs/changelog.md', 'components.json', 'systemVersion', 'Unreleased', 'migration note', 'ships when the change is useful', '80/80', '190/190', '23/23', '44 components / 45 files', '139 files', '51 single', '53', '54', '8 pages', '27 primitives \u00b7 7 patterns \u00b7 80 contrast checks pass AA'].every((s) => governanceDocSrc.includes(s)) &&
   !governanceDocSrc.includes('TODO') && !governanceDocSrc.includes('TBD') && !/lorem/i.test(governanceDocSrc) && !governanceDocSrc.includes('!') &&
-  ['docs/governance.md', 'SemVer', '138', '190', '50'].every((s) => rootReadmeSrc.includes(s)) &&
-  ['## Governance and lifecycle', 'SemVer', '1.3.1', '190', '138'].every((s) => designDocSrc.includes(s));
+  ['docs/governance.md', 'SemVer', '139', '190', '51'].every((s) => rootReadmeSrc.includes(s)) &&
+  ['## Governance and lifecycle', 'SemVer', '1.3.1', '190', '139'].every((s) => designDocSrc.includes(s));
 const governanceMaturityOk =
   ['Stable', 'Deprecated', 'Proposed', 'docs/definition-of-done.md', 'definition of done', 'alias', 'v1.x', 'v2.0.0', '--motion-duration', '--motion-duration-base', '--motion-ease', '--motion-ease-out', 'no earlier than `v2.0.0`', 'only in the next `MAJOR`', 'at least one `MINOR`', 'Marked in docs, the catalog card', 'no experimental or beta package channels', 'deprecated through `v1.x`'].every((s) => governanceDocSrc.includes(s)) &&
   ['docs/governance.md', 'SemVer', 'MAJOR', 'MINOR', 'PATCH', 'Stable', 'Deprecated', 'Proposed', 'docs/local-exceptions.md', '1.3.1', 'v2.0.0', 'definition-of-done.md'].every((s) => playbookSrc.includes(s)) && playbookLines <= 240;
@@ -1411,8 +1413,16 @@ const governanceProposalOk =
   ['## Governance and lifecycle', 'docs/local-exceptions.md', 'WCAG AA', 'mockup'].every((s) => designDocSrc.includes(s)) &&
   ['local exceptions', 'docs/governance.md'].every((s) => rootReadmeSrc.includes(s)) &&
   ['local exceptions', 'docs/governance.md', 'Governance'].every((s) => starterReadmeSrc.includes(s));
+const siteQualityDocSrc = readRepoTextOr('docs/site-quality.md');
+const siteQualityLines = siteQualityDocSrc.endsWith('\n') ? siteQualityDocSrc.slice(0, -1).split('\n').length : siteQualityDocSrc.split('\n').length;
+const siteQualityRubricSrc = readRepoTextOr('benchmarks/rubric.md');
+const siteQualityDodSrc = readRepoTextOr('docs/definition-of-done.md');
+const siteQualityBenchmarkReadmeSrc = readRepoTextOr('benchmarks/README.md');
+const siteQualityBrowserDocSrc = readRepoTextOr('docs/browser-tests.md');
+const siteQualityDesignStart = designDocSrc.indexOf('## Generated-site quality');
+const siteQualityDesignSlice = siteQualityDesignStart >= 0 ? designDocSrc.slice(siteQualityDesignStart, (() => { const next = designDocSrc.indexOf('\n## ', siteQualityDesignStart + 1); return next >= 0 ? next : undefined; })()) : '';
 const governanceDocsSyncOk =
-  starterManifest.length === 138 && starterSingleFiles.length === 50 &&
+  starterManifest.length === 139 && starterSingleFiles.length === 51 &&
   starterComponentFiles.filter((rel) => rel.startsWith('src/components/ui/')).length === 27 &&
   starterComponentFiles.filter((rel) => rel.startsWith('src/components/patterns/')).length === 7 &&
   starterComponentFiles.filter((rel) => rel.startsWith('src/sections/')).length === 10 &&
@@ -1420,11 +1430,25 @@ const governanceDocsSyncOk =
   starterSingleFiles.includes('docs/governance.md') && starterManifest.includes('docs/governance.md') && starterRequiredFiles.includes('docs/governance.md') &&
   (() => { try { return readRepo('docs/governance.md').equals(readStarter('docs/governance.md')); } catch { return false; } })() &&
   catalogEntries.length === 44 &&
-  ['190', '138', '50', 'docs/governance.md', 'Governance', 'SemVer', 'Stable', 'Deprecated'].every((s) => rootReadmeSrc.includes(s)) &&
-  ['138', '50', 'docs/governance.md', 'Governance', 'SemVer', 'Stable', 'Deprecated'].every((s) => starterReadmeSrc.includes(s)) &&
-  ['## Verification \u2014 governance and lifecycle', '190', '138', '50 single', '44 components / 45 files', '80/80', '1.3.0'].every((s) => designDocSrc.includes(s)) &&
+  ['190', '139', '51', 'docs/governance.md', 'Governance', 'SemVer', 'Stable', 'Deprecated'].every((s) => rootReadmeSrc.includes(s)) &&
+  ['139', '51', 'docs/governance.md', 'Governance', 'SemVer', 'Stable', 'Deprecated'].every((s) => starterReadmeSrc.includes(s)) &&
+  ['## Verification \u2014 governance and lifecycle', '190', '139', '51 single', '44 components / 45 files', '80/80', '1.3.0'].every((s) => designDocSrc.includes(s)) &&
   ['Governance', '190', '138', '50', 'governance versioning and semver', 'governance maturity and deprecation', 'governance proposal and exceptions', 'governance docs and starter sync'].every((s) => readRepoTextOr('docs/changelog.md').includes(s)) &&
   ['docs/governance.md', 'SemVer', 'Stable', 'Deprecated', 'Proposed', 'docs/local-exceptions.md', '1.3.1', 'v2.0.0', 'definition-of-done.md'].every((s) => playbookSrc.includes(s)) && playbookLines <= 240 &&
+  siteQualityLines >= 135 && siteQualityLines <= 210 &&
+  ['# Generated-site quality', '## Scoring', '## Review workflow', '## Heuristic checks', '### Cognitive load check', '## Detector triage', '### Deliberate Trio + Punch flags', '## Recording template', 'Generated-site', 'Nielsen', '10 heuristics', '/40', 'n/a', 'Impeccable', 'Section F', 'cream-palette', 'overused-font', 'tight-leading', 'kicker-above-heading', 'line-length', 'Progress', 'Owner', 'Review date', 'local-exceptions.md', 'unrun', 'unavailable', 'npx impeccable --version'].every((s) => siteQualityDocSrc.includes(s)) &&
+  !siteQualityDocSrc.includes('../benchmarks') && !siteQualityDocSrc.includes('--list-rules') && !siteQualityDocSrc.includes('fixed in 1.4.x') &&
+  siteQualityRubricSrc.includes('## F. Impeccable evidence') && siteQualityRubricSrc.includes('80/80') && !siteQualityRubricSrc.includes('48/48') && !siteQualityRubricSrc.includes('dist/') &&
+  siteQualityDodSrc.includes('docs/site-quality.md') && siteQualityDodSrc.includes('Impeccable') &&
+  siteQualityBenchmarkReadmeSrc.includes('docs/site-quality.md') && siteQualityBenchmarkReadmeSrc.includes('Section F') &&
+  !siteQualityBrowserDocSrc.includes('versions: 1.2.0 everywhere') && !siteQualityBrowserDocSrc.includes('starter sync: 138 files') &&
+  !designDocSrc.includes('versions are `1.3.0`') &&
+  siteQualityDesignSlice.length > 0 &&
+  ['Nielsen', '/40', '90%+', 'cream-palette', 'overused-font', 'tight-leading', 'kicker-above-heading', 'Progress', 'illustrative', 'Section F'].every((s) => siteQualityDesignSlice.includes(s)) &&
+  designDocSrc.includes('Verification \u2014 generated-site quality scorecard') &&
+  starterSingleFiles.includes('docs/site-quality.md') && starterManifest.includes('docs/site-quality.md') && starterRequiredFiles.includes('docs/site-quality.md') &&
+  (() => { try { return readRepo('docs/site-quality.md').equals(readStarter('docs/site-quality.md')); } catch { return false; } })() &&
+  rootReadmeSrc.includes('docs/site-quality.md') && starterReadmeSrc.includes('docs/site-quality.md') && playbookSrc.includes('docs/site-quality.md') &&
   starterParityOk;
 // Browser tests: zero-dependency Chrome/CDP harness contract,
 // interaction + visual coverage, and docs/starter sync wiring
@@ -1474,14 +1498,14 @@ const browserDocsSyncOk =
   ['# Browser tests', '## Coverage', '## Run it', '## Harness', '## Visual snapshots', '## Known limitations', '## Portable recipe for generated sites', '## Do and do not', '## Verification'].every((s) => browserDocSrc.includes(s)) &&
   ['scripts/browser-test.mjs', 'tests/browser/interactions.test.mjs', 'tests/browser/visual.test.mjs', 'tests/browser/snapshots/', 'Chrome DevTools Protocol', 'CHROME_PATH', 'Node 22+', 'npm run test:browser', 'npm run test:browser:update', 'Target.createBrowserContext', 'home-light', 'home-dark', 'home-mobile-light', 'lab-tabs-light', 'lab-tabs-dark', 'lab-table-light', 'form-template-light', 'form-template-dark', 'darwin-chrome159', '23/23', '15 interactions', '8 visual', 'Playwright', 'prefers-reduced-motion: reduce', 'ds:menu-select', 'ds:table-select', 'ds:table-action', 'ds:toast', 'There is a problem', 'Enter an email address in the format name@example.com.', 'Skip to main content', 'main-content', '--headless=new', '--remote-debugging-port=0', 'WebSocket', 'CDP', 'Google Chrome', 'Chromium', '1.3.1'].every((s) => browserDocSrc.includes(s)) &&
   !browserDocSrc.includes('TODO') && !browserDocSrc.includes('TBD') && !/lorem/i.test(browserDocSrc) &&
-  starterManifest.length === 138 && starterSingleFiles.length === 50 &&
+  starterManifest.length === 139 && starterSingleFiles.length === 51 &&
   starterSingleFiles.includes('docs/browser-tests.md') && starterManifest.includes('docs/browser-tests.md') && starterRequiredFiles.includes('docs/browser-tests.md') &&
   (() => { try { return readRepo('docs/browser-tests.md').equals(readStarter('docs/browser-tests.md')); } catch { return false; } })() &&
-  ['docs/browser-tests.md', 'test:browser', '23/23', '190', '138', '50', 'Chrome DevTools Protocol'].every((s) => rootReadmeSrc.includes(s)) &&
-  ['docs/browser-tests.md', '138', '50'].every((s) => starterReadmeSrc.includes(s)) &&
-  ['## Browser tests', 'docs/browser-tests.md', '190', '138', '50', '23/23', 'browser harness contract', 'browser interaction coverage', 'browser visual snapshots', 'browser docs and starter sync', 'Verification \u2014 browser tests'].every((s) => designDocSrc.includes(s)) &&
+  ['docs/browser-tests.md', 'test:browser', '23/23', '190', '139', '51', 'Chrome DevTools Protocol'].every((s) => rootReadmeSrc.includes(s)) &&
+  ['docs/browser-tests.md', '139', '51'].every((s) => starterReadmeSrc.includes(s)) &&
+  ['## Browser tests', 'docs/browser-tests.md', '190', '139', '51', '23/23', 'browser harness contract', 'browser interaction coverage', 'browser visual snapshots', 'browser docs and starter sync', 'Verification \u2014 browser tests'].every((s) => designDocSrc.includes(s)) &&
   ['docs/browser-tests.md', '23/23', '190', '138', '50', 'browser harness contract', 'browser interaction coverage', 'browser visual snapshots', 'browser docs and starter sync'].every((s) => readRepoTextOr('docs/changelog.md').includes(s)) &&
-  ['190/190', '138 files', '50 single', '23/23', 'docs/browser-tests.md'].every((s) => governanceDocSrc.includes(s)) && governanceLines >= 200 && governanceLines <= 260 &&
+  ['190/190', '139 files', '51 single', '23/23', 'docs/browser-tests.md'].every((s) => governanceDocSrc.includes(s)) && governanceLines >= 200 && governanceLines <= 260 &&
   ['docs/browser-tests.md', 'test:browser', '23/23', '80/80'].every((s) => browserDodSrc.includes(s)) && !browserDodSrc.includes('48/48') &&
   ['docs/browser-tests.md', 'test:browser', '23/23', 'CHROME_PATH', 'Node 22+', 'no Playwright'].every((s) => playbookSrc.includes(s)) && playbookLines <= 240 &&
   starterParityOk;

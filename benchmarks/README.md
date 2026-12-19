@@ -58,8 +58,11 @@ page file:
    (audit + changed-files diff vs `starter/`), `npm run build`, and
    `npm run contrast`; scores the run with `benchmarks/rubric.md`; records
    the result in `benchmarks/results/<date>-baseline.md` plus a JSON file;
-   and counts the tweak count — the discrete human edits needed after the
-   run to reach done.
+   counts the tweak count — the discrete human edits needed after the
+   run to reach done; and records Impeccable critique/detector evidence
+   separately per `benchmarks/rubric.md` Section F when available (see
+   `docs/site-quality.md` for the scorecard; an unavailable pass is
+   recorded as unrun, never as coverage).
 
 Scratch runs live under `.tgo/` (`.tgo/v1.2-benchmark/runs/<brief-id>/`)
 and are not shipped. Results summaries and page snapshots live in

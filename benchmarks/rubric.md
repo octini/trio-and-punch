@@ -9,10 +9,11 @@ scores and drives the verdict together with the hard gates.
 - Audit: 0 errors (`npm run audit` in the run copy; warnings resolved or
   explained in the result record).
 - Build exits 0 (`npm run build`).
-- Contrast 48/48 AA (`npm run contrast`).
+- Contrast 80/80 AA — 48 text pairs at 4.5:1 plus 32 chart pairs at 3:1
+  (`npm run contrast`).
 - Canonical synced/copied files unmodified (the changed-files diff vs
   `starter/` shows no edits outside the allowed file).
-- Only the allowed page file changed (plus build artifacts under `dist/`
+- Only the allowed page file changed (plus build artifacts under `build/`
   or `.astro/`).
 
 Any hard-gate failure is a `NEEDS WORK` verdict regardless of scores.
@@ -91,6 +92,38 @@ count) is the total number of listed edits. Target 0; ≤2 minor tweaks is
 acceptable. The tweak count is recorded separately from the B–D scores —
 a high-scoring run that still needs three edits is not a pass.
 
+## F. Impeccable evidence (recorded separately)
+
+Impeccable critique and detector evidence are recorded here, separately
+from the B–D scores above. They are never folded into B, C, or D, and there
+is no combined score. Record honestly: when a critique or detector pass is
+unavailable or unrun, say so — a degraded single-context review is labelled
+as such, never presented as the full two-assessment synthesis (see
+`docs/site-quality.md`).
+
+- **Critique:** score `<n>/<max>` (`/40` when all 10 Nielsen heuristics are
+  scored; renormalised to `4 × scored` with any `n/a` heuristic listed with
+  its one-line reason), band, target page/route, snapshot or record path,
+  the `n/a` list, and context (`full` two-assessment | `degraded`
+  single-context). Bands by percentage: 90%+ Excellent, 70%+ Good, 50%+
+  Acceptable, 30%+ Poor, below 30% Critical (raw /40 ranges 36–40, 28–35,
+  20–27, 12–19, 0–11 when all ten are scored).
+- **Detector:** version (`npx impeccable --version`) and rule count for
+  that installed version, total findings, and triage counts — genuine,
+  exempt (deliberate Trio + Punch flags), false positive — with the top
+  rules named.
+- Severity mapping into Section E: critique P0 → `blocker`, P1 → `major`,
+  P2 → `minor`, P3 → `nit`; a genuine detector defect is mapped by its
+  severity to the same `blocker`/`major`/`minor`/`nit` categories. A
+  blocker or major therefore drives a `NEEDS WORK` verdict through
+  Section E; the Impeccable score itself does not move B/10, C/10, or D/8.
+- Starting aspiration (not a gate until trend data exists): critique
+  ≥70% (Good band; equivalent to ≥28/40 only when all ten heuristics are
+  scored) with zero genuine P0/P1 findings. The illustrative internal
+  2026-12-19 review of the public homepage + `/design` scored 30/40
+  (Good) (degraded single-context; no `.impeccable/critique/` snapshot
+  committed) — a reference point, not a stored benchmark record or a gate.
+
 ## Verdicts
 
 - `DONE (0 tweaks)` — hard gates pass, no blocker/major issues, tweak
@@ -98,7 +131,7 @@ a high-scoring run that still needs three edits is not a pass.
 - `DONE-1 (≤2 minor tweaks)` — hard gates pass, no blocker/major issues,
   tweak count ≤2 and every tweak is minor (or nit).
 - `NEEDS WORK (major/blocker or >2 tweaks)` — any hard-gate failure, any
-  blocker/major accessibility or visual issue, or a tweak count above 2.
+  blocker/major issue, or a tweak count above 2.
 
 ## Result record template
 
@@ -112,12 +145,17 @@ save the `check --json` output beside it:
 - Changed files: <from check --json: added/modified/deleted>
 - Audit: <errors/warnings + any warning explanations>
 - Build: <exit code>
-- Contrast: <result, e.g. 48/48 AA>
+- Contrast: <result, e.g. 80/80 AA>
 - Rule adherence: <n>/10 — <notes per sub-score>
 - Accessibility: <n>/10 — <notes per sub-score>
 - Visual issues:
   - <severity blocker/major/minor/nit> — <description>
 - Tweak count: <twt> — <list: file, category, change; or "none">
+- Impeccable critique: <n>/<max> (<band>) — target <route>; snapshot/record
+  <path>; n/a <list or none>; context <full|degraded>
+- Detector: <version> / <rule count> rules — <total> findings (<genuine>
+  genuine, <exempt> exempt, <fp> false positive) — top rules: <rules>
+- Unrun checks: <explicit list or none>
 - Verdict: DONE | DONE-1 | NEEDS WORK
 - Gaps fed back: <doc/template/audit/component gaps found, bead or fix ref,
   and rerun outcome; or "none">

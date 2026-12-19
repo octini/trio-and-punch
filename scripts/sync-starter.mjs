@@ -31,6 +31,7 @@ export const SINGLE_FILES = [
   'docs/definition-of-done.md',
   'docs/governance.md',
   'docs/browser-tests.md',
+  'docs/site-quality.md',
   'src/styles/theme.css',
   'src/layouts/Base.astro',
   'components.json',

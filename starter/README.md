@@ -142,9 +142,10 @@ point it at your endpoint.
 - `docs/imagery.md` — Imagery guide: evidence over decoration, real photos/screenshots/flat diagrams only, quiet hairline frames, ratios 16:9/2:1/3:2/4:3/1:1, alt text by purpose, captions/credit, performance and dark mode.
 - `docs/data-viz.md` — Data visualization guide: chart chooser and rules, `data-1` to `data-seq-4` roles at 3:1 (80 contrast checks), max 3 series + Other, direct labels, accessible data table alternative.
 - `docs/content-primitives.md` — Content primitives guide: Avatar (quiet hairline circle/square, initials accent-soft/accent-strong aria-hidden, photo cover + is-fallback, decorative vs role="img" aria-label), Divider (1px hairline hr/vertical separator aria-orientation="vertical", decorative aria-hidden), `.ds-link` (always underlined accent-strong, 2px hover/focus ring), Figure/`.ds-media` (quiet hairline radius-card frame no shadow, ratios 16x9/2x1/3x2/4x3/1x1, fit cover/contain, required alt/width/height, caption + Photo: credit in figcaption, loading="lazy" decoding="async" defaults). Homepage facts: 27 primitives, 80 contrast checks pass AA; catalog 44 components / 45 files.
-- `docs/content-voice.md` — Content voice: the comprehensive voice and copy playbook (voice plain, direct, unhurried, quietly warm; mechanics for sentence case, punctuation, numbers, and dates; message formulas; component and page-template copy; AI-tell blocklist; copy bank; QA checklist). This starter stays 138 files in total (50 single files).
+- `docs/content-voice.md` — Content voice: the comprehensive voice and copy playbook (voice plain, direct, unhurried, quietly warm; mechanics for sentence case, punctuation, numbers, and dates; message formulas; component and page-template copy; AI-tell blocklist; copy bank; QA checklist). This starter stays 139 files in total (51 single files).
 - `docs/governance.md` — Governance guide: SemVer change classes, release cadence and gate checklist, Stable/Deprecated/Proposed maturity, deprecation including legacy motion aliases, change proposals and ownership, and the local exceptions register for consuming projects.
 - `docs/browser-tests.md` — Browser tests guide: zero-dependency Chrome/CDP harness (root-repo-only `scripts/browser-test.mjs` + `tests/browser/`; 23/23 = 15 interactions + 8 visual baselines, Node 22+ and Chrome/Chromium, `CHROME_PATH` override), coverage, snapshots, known limitations, and the portable recipe for generated sites. The starter ships this guide only; generated sites copy the harness in themselves.
+- `docs/site-quality.md` — Generated-site quality scorecard: Nielsen 10 heuristics /40, Impeccable detect + critique workflow, detector triage with deliberate Trio + Punch exemptions, and the recording template for scores and unrun checks.
 - `docs/` (`principles.md`, `accessibility.md`,
   `changelog.md`, `definition-of-done.md`) — why the system looks and
   behaves this way, plus the done criteria.
@@ -170,7 +171,7 @@ point it at your endpoint.
 
 Most files here are copies of canonical files in the design-system
 repo, synced by `scripts/sync-starter.mjs` (also in the repo root) —
-138 synced files in total (50 single-file copies — 27 UI components, 7 patterns, 10 sections,
+139 synced files in total (51 single-file copies — 27 UI components, 7 patterns, 10 sections,
 and 44 catalog cards included — plus every file under
 the component, pattern, and section directories and the generated
 catalog cards).

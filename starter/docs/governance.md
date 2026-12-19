@@ -58,7 +58,7 @@ Gate checklist:
 - `npm run smoke` — 190/190
 - `npm run test:browser` — 23/23 (Chrome/CDP harness; baselines match platform/Chrome major; update deliberately)
 - `npm run catalog:check` — 44 components / 45 files
-- `npm run starter:check` — 138 files (50 single, 27 UI, 7 patterns, 10 sections, 44 cards)
+- `npm run starter:check` — 139 files (51 single, 27 UI, 7 patterns, 10 sections, 44 cards)
 - `npm run audit` — 53 files, 0 errors / 0 warnings
 - `npm run audit:starter` — 54 files, 0 errors / 0 warnings
 - Root `astro build` — 8 pages
@@ -221,7 +221,7 @@ This guide ships as a docs-only governance change. Verify:
 - `npm run smoke` passes after the governance checks are added (190/190)
 - `npm run test:browser` reports 23/23 (15 interactions + 8 visual baselines; see `docs/browser-tests.md`)
 - `npm run catalog:check` reports 44 components / 45 files
-- `npm run starter:check` reports 138 files (50 single) in sync
+- `npm run starter:check` reports 139 files (51 single) in sync
 - `npm run audit` and `npm run audit:starter` report 0 / 0
 - `npm run contrast` reports 80/80
 - Root and starter builds each report 8 pages

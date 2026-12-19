@@ -23,7 +23,9 @@ control chooser, grouping/layout, validation + error summary pattern,
 `Checkbox`/`RadioGroup`/`Switch`) · `docs/loading.md` (loading states guide: Button loading, Spinner, Skeleton, Progress) · `docs/alerts.md` (alerts guide: Alert persistent inline status, tones, live roles, dismiss) · `docs/theming.md` (theming guide: Base pre-paint script, meta color-scheme, ThemeToggle, dark pages/images) · `docs/icons.md` (icons guide: 60 curated Phosphor Regular names in six groups, semantic mapping, size ladder, currentColor, accessibility) · `docs/navigation.md` (mobile navigation guide: responsive Header disclosure, 56rem breakpoint, Menu/Close toggle, no-JS fallback) · `docs/table.md` (tables guide: labelled focusable scroll region, Column align/tabular, sorting announcements, selectable native checkboxes + indeterminate + `ds:table-select`, row actions quiet Menu + `ds:table-action`, state composition with Skeleton/EmptyState/ErrorState, mobile/no card reflow/no sticky default, accessibility) · `docs/brand.md` (brand guide: punch dot mark, favicon set, 1200×630 OG card, Base metadata defaults) · `docs/imagery.md` (imagery guide: evidence over decoration, real photos/screenshots/flat diagrams, quiet hairline frames, aspect ratios 16:9/2:1/3:2/4:3/1:1, alt/captions, performance/dark mode) · `docs/data-viz.md` (data visualization guide: chart chooser/rules, `data-1`/`data-2`/`data-3`/`data-neutral`/`data-seq-1`–`data-seq-4` roles at 3:1, max 3 series + Other, direct labels, accessible data table) · `docs/content-primitives.md` (content primitives guide: Avatar/Divider/Link/Figure, `.ds-link`, `.ds-figure`/`.ds-media`, accessibility) · `scripts/audit.mjs` (portable
 source audit; `npm run audit`) · `docs/definition-of-done.md`
 (automated gates, manual accessibility + visual checklists, AI audit
-loop) ·
+loop) · `docs/site-quality.md` (generated-site quality scorecard: Nielsen
+10 heuristics /40, Impeccable detect + critique workflow, detector triage
+with deliberate Trio + Punch exemptions, recording template) ·
 `components.json` (generated machine catalog) · `docs/components/` (44
 generated agent cards covering UI, patterns, and section recipes; source `catalog/components.meta.json` + Astro
 Props via `scripts/build-catalog.mjs`; `npm run catalog:build` /
@@ -35,7 +37,7 @@ Props via `scripts/build-catalog.mjs`; `npm run catalog:build` /
 `scripts/benchmark.mjs` (benchmark harness; `npm run benchmark`). Homepage: `src/pages/index.astro`
 (route `/`). Lab + component index: `src/pages/design.astro`
 (route `/design`). Section recipes: `src/sections/` (10 recipes built from existing components/tokens); showcase `src/pages/sections.astro` (route `/sections`, labelled Tidewater Books sample copy). Marketing landing template: `src/pages/templates/marketing.astro` (route `/templates/marketing`, labelled Harborline Bicycle Works sample copy; agent card `docs/templates/marketing-landing.md`). Content/docs template: `src/pages/templates/content.astro` (route `/templates/content`, labelled Fieldnote sample copy; agent card `docs/templates/content-guide.md`); `.ds-prose` prose styles live in `src/styles/theme.css`. Form page template: `src/pages/templates/form.astro` (route `/templates/form`, labelled Alder & Ash Woodworking sample copy; agent card `docs/templates/form-guide.md`). Data-list page template: `src/pages/templates/data-list.astro` (route `/templates/data-list`, labelled Alder & Ash Woodworking sample copy; agent card `docs/templates/data-list-guide.md`). 404/error page template: `src/pages/templates/404.astro` (route `/templates/404`, labelled Alder & Ash Woodworking sample copy; agent card `docs/templates/404-guide.md`). Copy-in set: see
-AGENTS.md (public agent instructions, v1.3.1) and `VERSION`.
+AGENTS.md (public agent instructions; current-release line pending manual update after v1.3.1 due protected-floor rule) and `VERSION`.
 
 ## Overview
 
@@ -58,12 +60,13 @@ plain labelled form) plus the synced marketing, content, form, data-list, and 40
 (`/templates/marketing`, `/templates/content`, `/templates/form`, `/templates/data-list`, `/templates/404`) — eight pages when built — each rendering through `Base` + `Header` +
 `PageHeader` + `Footer` with one h1 per page. Canonical files are
 copied byte-for-byte into `starter/` by `scripts/sync-starter.mjs`
-(`npm run starter:sync`): the 50 single files (`tokens/tokens.json`,
+(`npm run starter:sync`): the 51 single files (`tokens/tokens.json`,
 `dist/tokens.css`, `sd.config.js`, `astro.config.mjs`,
 `scripts/assemble-tokens.mjs`, `scripts/contrast.mjs`,
 `scripts/audit.mjs`, `docs/definition-of-done.md`,
 `docs/governance.md`,
 `docs/browser-tests.md`,
+`docs/site-quality.md`,
 `src/styles/theme.css`, `src/layouts/Base.astro`, `components.json`,
 `AGENT_PLAYBOOK.md`,
 `DESIGN.md`, `VERSION`, `docs/principles.md`, `docs/accessibility.md`,
@@ -91,7 +94,7 @@ copied byte-for-byte into `starter/` by `scripts/sync-starter.mjs`
 `src/pages/templates/404.astro`,
 `docs/templates/404-guide.md`) plus every file in
 `src/components/ui/`, `src/components/patterns/`, and `src/sections/` plus the 44
-generated cards in `docs/components/` — 138 files at this sync (50
+generated cards in `docs/components/` — 139 files at this sync (51
 single files + 27 UI + 7 patterns + 10 sections + 44 cards, including
 the marketing, content, form, data-list, and 404 template routes and their docs cards, the portable audit
 script, and the definition-of-done checklist).
@@ -451,7 +454,7 @@ Composition rules:
 - Sample copy is labelled and replaced before publishing. Recipes are
   catalog category `section` (44 catalog entries total: 27 UI + 7
   patterns + 10 sections, 44 `docs/components/` cards) and the starter
-  sync includes `src/sections/` (138 synced files, including the
+  sync includes `src/sections/` (139 synced files, including the
   marketing, content, form, and data-list template pages and their docs cards plus the audit script and
   definition-of-done checklist — see Page templates).
 
@@ -480,7 +483,7 @@ Ash Woodworking sample copy; agent card
 `## 404 / error page template` below). They are page templates, not
 components: the catalog is 44 components / 45 files
 (44 `docs/components/` cards; the error-state card was regenerated
-for the widened `headingLevel`), the starter sync is 138 files (50 single incl. `docs/forms.md`, `docs/loading.md`, `docs/alerts.md`, `docs/theming.md`, `docs/icons.md`, and `docs/navigation.md`, `docs/table.md`, `docs/brand.md`, `docs/imagery.md`, `docs/data-viz.md`, `docs/content-primitives.md`, `docs/governance.md`, `docs/browser-tests.md` + 9 public brand assets, the audit script + definition-of-done checklist +
+for the widened `headingLevel`), the starter sync is 139 files (51 single incl. `docs/forms.md`, `docs/loading.md`, `docs/alerts.md`, `docs/theming.md`, `docs/icons.md`, and `docs/navigation.md`, `docs/table.md`, `docs/brand.md`, `docs/imagery.md`, `docs/data-viz.md`, `docs/content-primitives.md`, `docs/governance.md`, `docs/browser-tests.md`, `docs/site-quality.md` + 9 public brand assets, the audit script + definition-of-done checklist +
 27 UI + 7 patterns + 10 sections + 44 cards), and both the root
 and starter builds are 8 pages (`/`, `/design`, `/sections`,
 `/templates/content`, `/templates/form`, `/templates/data-list`,
@@ -1718,8 +1721,8 @@ SemVer + release when ready + human changelog):
   `npm run tokens:build` (if tokens changed), `npm run contrast`
   80/80, `npm run smoke` 190/190, `npm run test:browser` 23/23,
   `npm run catalog:check`
-  44 components / 45 files, `npm run starter:check` 138 files
-  (50 single, 27 UI, 7 patterns, 10 sections, 44 cards),
+  44 components / 45 files, `npm run starter:check` 139 files
+  (51 single, 27 UI, 7 patterns, 10 sections, 44 cards),
   `npm run audit` 53 files 0/0, `npm run audit:starter` 54
   files 0/0, root and starter `astro build` 8 pages each,
   `npm run doctor` clean, homepage facts `27 primitives ·
@@ -1777,8 +1780,8 @@ SemVer + release when ready + human changelog):
   migrate or renew with owner + date.
 
 Scope of this change is docs only: no code, token, or component
-changes, and versions are `1.3.0`. The new guide
-`docs/governance.md` is synced to the starter (138 files, 50
+changes, and versions are `1.3.1`. The new guide
+`docs/governance.md` is synced to the starter (139 files, 51
 single); catalog stays 44 components / 45 files, audit 53
 root / 54 starter files, both builds 8 pages, contrast 80/80,
 homepage 27 primitives.
@@ -1813,12 +1816,44 @@ verifies both controls are reached, the dialog stays open/modal,
 Escape closes, and focus returns to the trigger. Manual keyboard,
 assistive-technology, 200% zoom, and touch checks remain required.
 The harness and tests are not synced to the starter; only the guide
-`docs/browser-tests.md` is synced (starter: 138 files, 50 single),
+`docs/browser-tests.md` is synced (starter: 139 files, 51 single),
 with a portable recipe for generated sites. Smoke covers this
 contract with four checks (browser harness contract / browser
 interaction coverage / browser visual snapshots / browser docs and
 starter sync; 190 total). No source, component, or token files
 changed for the browser suite.
+
+## Generated-site quality
+
+Generated-site quality is the automated gates in
+`docs/definition-of-done.md` plus, when available, the Impeccable detector
+and critique recorded with the scorecard in `docs/site-quality.md`
+(synced into the starter; 139 files, 51 single). The critique scores
+Nielsen's 10 heuristics 0–4 each (`/40` when all 10 are scored; `n/a` only
+with a one-line reason, renormalised to `4 × scored` and banded by
+percentage — 90%+ Excellent, 70%+ Good, 50%+ Acceptable, 30%+ Poor,
+below 30% Critical; raw /40 ranges 36–40, 28–35, 20–27, 12–19, 0–11),
+with findings at P0 blocking / P1 major / P2 minor /
+P3 polish. The workflow is `npm run audit` (0 errors) → `npm run build`
+→ `npm run contrast` when colour changed; `npx impeccable detect src/`
+plus a URL scan against the dev server when available; triage every
+finding genuine/false-positive/exempt; a manual/browser pass (360px, 200%
+zoom, keyboard-only, reduced motion, dark, screen-reader spot-check); and
+a full `$impeccable critique` at milestones or after major restructuring,
+not for every nit. Deliberate Trio + Punch detector flags — `cream-palette`
+(paper `#fbf8f5`, 80/80 contrast), `overused-font` (Inter body only, closed
+Bricolage/Inter pair), `tight-leading` (display/h1/h2 roles only),
+`kicker-above-heading` (one PageHeader/hero eyebrow only), short-eyebrow
+`all-caps-body`, and the system-level `Progress` width transition — are
+narrow exemptions recorded once, never silenced in system files. Benchmark
+runs record critique and detector evidence separately in
+`benchmarks/rubric.md` Section F; a genuine P0/P1 enters the tweak list
+and drives `NEEDS WORK` there without folding into B/10, C/10, or D/8.
+The illustrative internal 2026-12-19 review of the public homepage +
+`/design` scored 30/40 (Good) (degraded single-context; no
+`.impeccable/critique/` snapshot committed) — a reference point, not a
+stored benchmark record or a gate. An unavailable critique or detector
+pass is recorded as an unrun check, never as coverage.
 
 ## Tooling
 
@@ -1868,7 +1903,7 @@ changed for the browser suite.
   `npm run audit:starter` (the same audit over `starter/`; 54 files, 0 errors/0 warnings) ·
   `node scripts/contrast.mjs` (80/80 AA: 48 text pairs at 4.5:1 resting + hover, light + dark, incl. 18 status pairs, muted/accent-strong on paper-raised, inverse paper on ink, paper on status-error-strong, plus 32 chart pairs at 3:1 for the 8 data roles on paper/paper-raised)
   `npm run starter:sync` (copy canonical files into `starter/`) ·
-  `npm run starter:check` (verify `starter/` copies byte-for-byte; 138 files (50 single) incl. `docs/forms.md`, `docs/loading.md`, `docs/alerts.md`, `docs/theming.md`, `docs/icons.md`, and `docs/navigation.md`, `docs/table.md`, `docs/brand.md`, `docs/imagery.md`, `docs/data-viz.md`, `docs/content-primitives.md`, `docs/governance.md`, `docs/browser-tests.md` + 9 public brand assets, the marketing, content, form, data-list, and 404 template routes + docs cards, the audit script, and the checklist) ·
+  `npm run starter:check` (verify `starter/` copies byte-for-byte; 139 files (51 single) incl. `docs/forms.md`, `docs/loading.md`, `docs/alerts.md`, `docs/theming.md`, `docs/icons.md`, and `docs/navigation.md`, `docs/table.md`, `docs/brand.md`, `docs/imagery.md`, `docs/data-viz.md`, `docs/content-primitives.md`, `docs/governance.md`, `docs/browser-tests.md`, `docs/site-quality.md` + 9 public brand assets, the marketing, content, form, data-list, and 404 template routes + docs cards, the audit script, and the checklist) ·
   `npm run test:browser` (browser tests, 23/23: 15 interactions + 8 visual baselines; zero-dependency Chrome/CDP harness, Node 22+ and Chrome/Chromium, `CHROME_PATH` override; regenerate baselines with `npm run test:browser:update` and review diffs) ·
   `npm run catalog:build` (generate `components.json` +
   `docs/components/` agent cards from `catalog/components.meta.json`
@@ -3144,3 +3179,10 @@ no preview pages, no `PreviewTrio` layout, no `preview-trio.css`.
 - `./node_modules/.bin/jiti scripts/audit.mjs` root PASS (53 files, 0/0); `--root starter` PASS (54 files, 0/0).
 - `./node_modules/.bin/astro build` exit 0 — 8 pages built (root); `./node_modules/.bin/astro build --root starter` exit 0 — 8 pages (starter).
 - `./node_modules/.bin/impeccable doctor` clean.
+
+## Verification — generated-site quality scorecard (recorded 2026-12-19)
+
+- **New guide.** `docs/site-quality.md` (187 lines), synced into the starter: Nielsen's 10 heuristics scored 0–4 (`/40` when all 10 are scored; `n/a` only with a one-line reason, renormalised to `4 × scored` and banded by percentage — 90%+ Excellent, 70%+ Good, 50%+ Acceptable, 30%+ Poor, below 30% Critical), P0 blocking / P1 major / P2 minor / P3 polish, the two-assessment critique synthesis (degraded single-context reviews labelled), and the illustrative 30/40 homepage + `/design` review (degraded single-context; no snapshot committed; not a stored benchmark record). Includes the review workflow, the 10-heuristic check table adapted to generated Trio + Punch pages, an 8-item cognitive-load check with persona walkthroughs, detector triage (genuine/fixable rules vs deliberate Trio + Punch flags: `cream-palette`, `overused-font`, `tight-leading`, `kicker-above-heading`, short-eyebrow `all-caps-body`, system-level `Progress` width transition), and the recording template. An unavailable `npx impeccable` pass is recorded as unrun, never as coverage.
+- **Benchmark evidence.** `benchmarks/rubric.md` Section F records Impeccable critique and detector evidence separately from B/10, C/10, and D/8 (no combined score); a genuine P0/P1 enters the Section E tweak list and drives `NEEDS WORK`. Aspiration (not a gate): critique ≥70% (Good band; equivalent to ≥28/40 only when all ten heuristics are scored) with zero genuine P0/P1. `benchmarks/README.md` points at Section F and the guide.
+- **Wiring.** `AGENT_PLAYBOOK.md` read-first + hard rule, `docs/definition-of-done.md` Impeccable step, README/starter README/DESIGN docs lists, and `docs/governance.md` gate counts point at the guide; smoke's governance docs-and-starter-sync check now also asserts the guide's required content, rubric Section F, and starter parity (still 190 checks, no new check added).
+- **Gates:** smoke 190/190 PASS; contrast 80/80 (`contrast: all 80 spot-checks pass AA`); root audit PASS (53 files, 0 errors / 0 warnings); starter audit PASS (54 files, 0/0); catalog in sync (44 components / 45 files); starter sync/check 139 files (51 single, 27 UI, 7 patterns, 10 sections, 44 cards) in sync; root build 8 pages; starter build 8 pages; browser tests 23/23 PASS unchanged (docs-only change, no built-output change); `./node_modules/.bin/impeccable doctor` clean (no drift found). No shipped runtime/token/component code changed; root-only scripts/smoke.mjs and scripts/sync-starter.mjs updated (plus docs and synced starter docs).
