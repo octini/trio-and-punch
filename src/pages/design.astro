@@ -40,7 +40,7 @@ import ErrorState from '../components/patterns/ErrorState.astro';
 import Breakout from '../components/demo/Breakout.astro';
 
 const navItems = [
-  { href: '#lab-buttons', label: 'Buttons', current: true },
+  { href: '#lab-buttons', label: 'Buttons' },
   { href: '#lab-cards', label: 'Cards' },
   { href: '#lab-forms', label: 'Forms' },
   { href: '#lab-index', label: 'Index' },
@@ -77,7 +77,7 @@ const labTableActions: MenuItem[] = [
 ];
 ---
 <Base title="Design lab — v1.3.1">
-  <Header brandLabel="Studio" brandHref="/design" items={navItems}>
+  <Header brandLabel="Trio + Punch" brandHref="/design" items={navItems}>
     <span slot="actions"><Button size="sm" href="#lab-index">Index</Button></span>
   </Header>
 
@@ -87,6 +87,14 @@ const labTableActions: MenuItem[] = [
       title="Component lab"
       lede="Every primitive and pattern with its variants in the portfolio trio, punch voice by default. Tab through to check focus rings; hover and press to check feedback."
     />
+    <nav class="ds-lab__toc" aria-label="Lab sections">
+      <a class="ds-link" href="#lab-color">Foundations</a>
+      <a class="ds-link" href="#lab-buttons">Components</a>
+      <a class="ds-link" href="#lab-forms">Forms</a>
+      <a class="ds-link" href="#lab-states">States</a>
+      <a class="ds-link" href="#lab-theming">Theming</a>
+      <a class="ds-link" href="#lab-index">Index</a>
+    </nav>
 
     <section class="ds-lab__section" id="lab-color" data-lab="color-trio">
       <h2>Color trio</h2>
@@ -211,12 +219,12 @@ const labTableActions: MenuItem[] = [
         <Input label="Email" name="lab-email" type="email" required error="Enter a valid email." />
         <Input label="Disabled" name="lab-disabled" value="Not editable" disabled />
         <Textarea label="Notes" name="lab-notes" placeholder="A few sentences…" help="Optional context." />
-        <Select label="Role" name="lab-role" options={[
+        <Select label="Role" name="lab-role" placeholder="Choose a role" options={[
           { value: 'design', label: 'Design' },
           { value: 'eng', label: 'Engineering' },
           { value: 'ops', label: 'Operations' },
         ]} help="Pick the closest match." />
-        <Select label="Plan (error)" name="lab-plan" options={[{ value: '', label: 'Choose…' }]} error="Select a plan." />
+        <Select label="Plan (error)" name="lab-plan" placeholder="Choose…" options={[]} error="Select a plan." />
       </div>
       <p class="ds-lab__note">Field contract: label + help or error; errors set aria-invalid and aria-describedby and use the semantic <code>status-error-strong</code> token for border + message (the required asterisk stays <code>accent-strong</code> — it is not an error state); disabled dims to 55%.</p>
     </section>
@@ -697,7 +705,7 @@ const labTableActions: MenuItem[] = [
         <div><dt>Card — ui/Card.astro</dt><dd>Anatomy: raised paper, 2px ink border, 12px radius, hard offset shadow, optional eyebrow/title. States: optional lift on hover. Do: one idea per card. Don't: nest cards.</dd></div>
         <div><dt>Badge / Tag — ui/Badge.astro</dt><dd>Anatomy: pill + label, 2px ink border, hard offset shadow, optional leading icon for tags. States: static (no hover). Do: accent (brand coral) for emphasis, neutral for counts. Don't: use badges as buttons.</dd></div>
         <div><dt>Icon — ui/Icon.astro</dt><dd>Anatomy: curated bounded set of 60 semantic names in six groups (Navigation 12; Actions &amp; controls 21; Content &amp; media 6; Connection &amp; account 10; Status &amp; feedback 7; Data &amp; commerce 4), single Regular weight, inherits currentColor through semantic tokens, size default 20 (ladder 14/16/18/20/24). States: none of its own. Decorative by default (aria-hidden); <code>label</code> makes a standalone icon role=img with aria-label; icon-only controls name the owning control (Button ariaLabel / Menu triggerLabel) with Tooltip and 44px targets. Do: pair with visible text, one consistent meaning per icon. Don't: add icon packs, mix weights, auto-label decorative icons, or carry status by icon or colour alone. See <code>docs/icons.md</code>. <a href="#lab-icons">Icons lab</a>.</dd></div>
-        <div><dt>Input / Textarea / Select — ui/</dt><dd>Anatomy: label, control, help or error. States: hover border, focus-visible ring, error border + message in <code>status-error-strong</code> (semantic status role), disabled dim. Do: always render the label. Don't: use placeholder as the label.</dd></div>
+        <div><dt>Input / Textarea / Select — ui/</dt><dd>Anatomy: label, control, help or error. States: hover border, focus-visible ring, error border + message in <code>status-error-strong</code> (semantic status role), disabled dim. Do: always render the label. Don't: use placeholder as the label. <code>Select</code> takes a <code>placeholder</code> prop for its leading empty-value option (required stays invalid until a real choice; never add a second manual empty option). Native date, time, and file fields use <code>Input</code> types <code>date</code> / <code>time</code> / <code>datetime-local</code> / <code>file</code> with visible label and help — no custom pickers or upload widgets. See <code>docs/forms.md</code>.</dd></div>
         <div><dt>Checkbox / RadioGroup / Switch — ui/</dt><dd>Anatomy: native inputs on 44px label rows — a 20px checkbox box (check mark, or a dash in the native <code>indeterminate</code> state set by the component script), a 20px radio circle in a <code>fieldset</code>/<code>legend</code> stack with optional per-option descriptions, and a 44x24 switch track (label left, toggle right, role=switch on a native checkbox). States: hover border, checked accent fill with an ink mark/dot/knob, focus-visible 2px accent-strong ring, disabled dim, error border + message in <code>status-error-strong</code> linked via aria-describedby + aria-invalid (error replaces help). Do: full-row targets, persistent labels, fieldset/legend groups. Don't: build div checkboxes or button switches, use Switch for choices submitted with a Save button (use Checkbox), or rely on colour alone — shape and position state the value. See <code>docs/forms.md</code>. <a href="#lab-form-controls">Form controls lab</a>.</dd></div>
         <div><dt>Nav — ui/Nav.astro</dt><dd>Anatomy: semantic list of anchors. States: hover wash, active ink, current-page accent underline. Do: mark the current page. Don't: use for button actions.</dd></div>
         <div><dt>Mobile navigation — patterns/Header.astro</dt><dd>Responsive disclosure below 56rem: quiet hairline Menu/Close toggle (aria-expanded/aria-controls, 44px targets) opens an in-flow panel with stacked links (current page aria-current="page" on accent-soft/accent-strong bold) and the actions row below a hairline divider; desktop inline row unchanged at or above 56rem; no-JS fallback keeps links/actions visible with the toggle hidden; closes on Escape (focus returns), outside click, focusout, link activation, and breakpoint crossing; no focus trap, no scroll lock, no animations; ordinary nav/list/anchors, never role="menu". See docs/navigation.md. <a href="#lab-mobile-nav">Mobile navigation lab</a>.</dd></div>
@@ -727,7 +735,10 @@ const labTableActions: MenuItem[] = [
 
   <script>document.querySelectorAll('[data-motion-replay]').forEach((button) => { button.addEventListener('click', () => { const sample = button.closest('[data-motion-sample]'); if (!sample) return; sample.classList.remove('is-playing'); void sample.offsetWidth; sample.classList.add('is-playing'); }); });</script>
   <script>document.querySelectorAll('[data-toast-demo]').forEach((button) => { button.addEventListener('click', () => { const status = button.getAttribute('data-toast-demo') || 'info'; const messages = { success: { title: 'Changes saved', message: 'Your profile is up to date.' }, info: { title: 'Copied to clipboard', message: 'The link is ready to share.' }, error: { title: "Couldn't send invite", message: 'Check the email address and try again.' } }; const detail = { status, ...(messages[status] || messages.info) }; document.dispatchEvent(new CustomEvent('ds:toast', { detail })); }); });</script>
-  <script>document.addEventListener('ds:menu-select', (event) => { const status = document.querySelector('[data-menu-status]'); if (status) { const detail = event.detail || {}; status.textContent = 'Selected: ' + (detail.label || 'action'); } });</script><Footer note="Design system v1.3.1 — original synthesis, MIT Phosphor icons." />
+  <script>document.addEventListener('ds:menu-select', (event) => { const status = document.querySelector('[data-menu-status]'); if (status) { const detail = event.detail || {}; status.textContent = 'Selected: ' + (detail.label || 'action'); } });</script><Footer note="Design system v1.3.1 — original synthesis, MIT Phosphor icons.">
+    <a href="/sections">Section recipes</a>
+    <a href="/templates/marketing">Marketing template</a>
+  </Footer>
 </Base>
 
 <style>
@@ -735,6 +746,7 @@ const labTableActions: MenuItem[] = [
   .ds-lab__section { display: grid; gap: 1rem; align-content: start; }
   .ds-lab__section h2 { margin: 0; font-size: var(--type-h2-size); font-weight: var(--type-h2-weight); line-height: var(--type-h2-leading); letter-spacing: var(--type-h2-tracking); }
   .ds-lab__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+  .ds-lab__toc { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; margin-bottom: var(--layout-gutter); }
   .ds-lab__grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
   .ds-lab__note { margin: 0; font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); color: var(--muted); max-width: var(--measure-prose); }
   .ds-lab__menu-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; width: min(24rem, 100%); min-width: 0; padding: 0.75rem 1rem; background-color: var(--paper-raised); border: var(--border-hairline) solid var(--border); border-radius: var(--radius-card); }

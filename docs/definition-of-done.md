@@ -40,13 +40,41 @@ The lab page `src/pages/design.astro` is intentionally excluded from the disk sc
 
 The exportable API is `auditFiles({ root, files })` (pure, no disk access) and `audit({ root })` (collects `src/` from disk); gates and tests may call either.
 
+## Portable built-site check
+
+`scripts/check-site.mjs` is a zero-dependency Node ESM script (builtins only) that scans a built site directory (default `<root>/build`, recursively `.html` files) for defects that only exist after build. It is portable by design: copy `scripts/check-site.mjs` into any new project or starter (the starter ships it) and run it there unchanged, after the build. Skip it only when there is no build to scan, and name that gap in the report; when the site is built under a base path prefix, pass `--base <prefix>` so root-relative URLs resolve against the built output.
+
+Usage in a new project or starter:
+
+```bash
+npm run check:site                      # scan ./build, human-readable findings
+npm run check:site -- --root <dir>      # scan another project root
+npm run check:site -- --json            # machine-readable JSON only
+node scripts/check-site.mjs --dist <dir> --base <prefix>
+```
+
+Exit 0 when clean, 1 on findings or a missing dist directory, 2 on bad arguments. Human output lists `file: message` per finding followed by `site check: N pages, E error(s) — PASS|FAIL`; findings are sorted by file, code, and message in both modes. The exportable API is `checkSite({ root, dist, base })`, returning `{ ok, pages, findings }`.
+
+| Rule | What it catches |
+|---|---|
+| `missing-lang` | `<html>` missing or empty `lang` |
+| `missing-title` | missing or empty `<title>` |
+| `missing-description` | missing or empty `<meta name="description" content="...">` |
+| `h1-count` | page without exactly one `<h1>` (the built design-system lab page `design/index.html` is exempt from exact-one while still requiring at least one `<h1>`, mirroring the audit lab exclusion; all other pages exact one) |
+| `missing-main` | no `<main id="main-content" tabindex="-1">` |
+| `missing-skip-link` | no `<a href="#main-content">` skip link |
+| `duplicate-id` | repeated static `id="..."` within a page |
+| `img-alt` | `<img>` without an `alt` attribute (`alt=""` allowed) |
+| `unlabeled-control` | `<input>`/`<select>`/`<textarea>` with no accessible name (no `aria-label`/`aria-labelledby`/`title`, no `<label for>`, not wrapped in a `<label>`) |
+| `broken-link` | internal `href`/`src`/`srcset` URLs that do not resolve under the built output (external, scheme, and pure-fragment URLs skipped) |
+
 ## Automated gate sequence
 
 Run these in order. After every fix, rerun the affected gates (step 7) — a fix in tokens invalidates contrast and audit results downstream of it.
 
 1. **Tokens (only when tokens changed).** Edit `tokens/tokens.json`, then run `npm run tokens:build` and `node scripts/contrast.mjs` (in a consuming project or starter: `npm run contrast`). Contrast must report 80/80 AA pairs passing — 48 text pairs at 4.5:1 plus 32 chart pairs at 3:1, resting and hover, light and dark. Never hand-edit the generated `dist/tokens.css`.
 2. **Audit.** `npm run audit` — zero errors required; resolve or explain every warning. `npm run audit -- --strict` for the strictest pass. Capture the `--json` output when a machine-readable record is needed.
-3. **Build.** `npm run build` must exit 0 with no errors.
+3. **Build and built-site check.** `npm run build` must exit 0 with no errors, then `npm run check:site` must report 0 findings over the built pages (exit 0; use `--base <prefix>` when the build is served under a path prefix).
 4. **Browser tests (design-system repo only).** `npm run test:browser` — 23/23 (15 interactions + 8 visual baselines; zero-dependency Chrome/CDP harness in `scripts/browser-test.mjs`, see `docs/browser-tests.md`; Node 22+ and Chrome/Chromium required, set `CHROME_PATH` if needed). Baselines are platform/Chrome-major specific (`tests/browser/snapshots/`): update deliberately with `npm run test:browser:update` and review every diff. The known CDP native-dialog wrap limitation does not replace manual keyboard/AT checks. Skip this step in consuming projects that lack the harness, and say so in the report.
 5. **Design-system repo only.** `npm run smoke`, `npm run catalog:check`, `npm run starter:check`, and `npm run doctor` (the impeccable doctor) must all pass. Skip this step in consuming projects that lack these scripts, and say so in the report.
 6. **Detector review (when available).** Per page/change, run `npx impeccable detect` in the consuming project (with the manual/browser checks below) to catch anti-patterns and drift the rule audit cannot see, and triage every finding genuine/exempt/false-positive per `docs/site-quality.md`. A scored full Impeccable critique is a milestone activity only and is **not gating by default** (a project may opt in to making it a gate); record any critique with `docs/site-quality.md` (Nielsen 10 heuristics /40, recording template) and, in the design-system repo, `benchmarks/rubric.md` Section F. If impeccable is unavailable there, note it as a named unrun check rather than implying coverage.
@@ -59,7 +87,7 @@ Run these in order. After every fix, rerun the affected gates (step 7) — a fix
 - [ ] The skip link is the first Tab stop and jumps straight to `#main-content`.
 - [ ] Landmarks read correctly: one header, nav, main, and footer; exactly one h1 translated to a heading outline with no skipped levels (title the page through Base, one h1 source per the audit's `page-h1` rule — never a second visible or visually-hidden h1).
 - [ ] Images: informative images carry real `alt` text; decorative images use `alt=""` (or `aria-hidden`) and are not announced.
-- [ ] Forms: every field has a visible, persistent label (never placeholder-only), correct `required` and `autocomplete`, errors linked with `aria-invalid`/`aria-describedby`, an error summary that receives focus on failed submit, and the submit button is never disabled as the only feedback. Required selects start with an empty-value placeholder option (e.g. `{ value: '', label: 'Choose a topic' }`) so no real choice is preselected and `required` enforces a choice.
+- [ ] Forms: every field has a visible, persistent label (never placeholder-only), correct `required` and `autocomplete`, errors linked with `aria-invalid`/`aria-describedby`, an error summary that receives focus on failed submit, and the submit button is never disabled as the only feedback. Required selects use the Select placeholder prop (or, if composing raw select markup, prepend one empty-value option) so no real choice is preselected and required enforces a choice; never add a second manual empty option when placeholder is set.
 - [ ] Overlays and menus return focus to their trigger on close, trap focus while open (Modal), and dismiss with Escape.
 - [ ] `prefers-reduced-motion` is verified: with reduced motion enabled, transitions and animations become instant or static and nothing essential depends on motion.
 - [ ] At 360px width and at 200% zoom there is no horizontal scrolling and no clipped or overlapping content.
@@ -90,7 +118,7 @@ Run these in order. After every fix, rerun the affected gates (step 7) — a fix
 
 ## AI audit loop
 
-1. Run the automated gate sequence above and capture the exact output for each command (including `npm run build` and `npm run contrast` results).
+1. Run the automated gate sequence above and capture the exact output for each command (including `npm run build`, `npm run check:site`, and `npm run contrast` results).
 2. Fix every audit error, then every warning — or record in the report why a specific warning is accepted. Never bypass a rule to make output green.
 3. Inspect the rendered pages: 320px and 360px widths, desktop, light and dark mode, 200% zoom, keyboard-only traversal, and reduced-motion emulation. Where available, also run the browser harness (`npm run test:browser`, see `docs/browser-tests.md`) and capture its result.
 4. Compare each page against the Forbidden AI tells and the section-composition rules in the manual visual checklist — drift the audit cannot detect is still drift.

@@ -58,7 +58,7 @@ Gate checklist:
 - `npm run smoke` — 190/190
 - `npm run test:browser` — 23/23 (Chrome/CDP harness; baselines match platform/Chrome major; update deliberately)
 - `npm run catalog:check` — 44 components / 45 files
-- `npm run starter:check` — 139 files (51 single, 27 UI, 7 patterns, 10 sections, 44 cards)
+- `npm run starter:check` — 140 files (52 single, 27 UI, 7 patterns, 10 sections, 44 cards)
 - `npm run audit` — 53 files, 0 errors / 0 warnings
 - `npm run audit:starter` — 54 files, 0 errors / 0 warnings
 - Root `astro build` — 8 pages

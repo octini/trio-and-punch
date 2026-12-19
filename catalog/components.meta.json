@@ -267,7 +267,7 @@
       "states": ["determinate", "indeterminate", "reduced-motion (static fill, no slide/transition)"],
       "events": [],
       "tokens": ["paper-raised", "paper", "border", "accent", "ink", "muted", "radius-pill", "motion-duration-slow", "motion-ease-out"],
-      "accessibility": ["Track uses role=progressbar with aria-labelledby the visible label", "aria-valuemin/max/now only when determinate; indeterminate omits value attributes", "No live region on Progress to avoid announcement spam", "Visible percent is aria-hidden; label and text carry meaning beyond colour", "prefers-reduced-motion stops the slide and width transition with a static fill"],
+      "accessibility": ["Track uses role=progressbar with aria-labelledby the visible label", "aria-valuemin/max/now only when determinate; indeterminate omits value attributes", "No live region on Progress to avoid announcement spam", "Visible percent is aria-hidden; label and text carry meaning beyond colour", "prefers-reduced-motion stops the slide and transform transition with a static fill"],
       "useFor": ["Uploading or saving with a known percentage", "Long background work with unknown duration inside a labelled region"],
       "avoid": [
         { "instead": "Button loading", "reason": "Use Button loading for an in-place action button, not a progress bar." },
@@ -297,19 +297,19 @@
     {
       "name": "Select",
       "category": "ui",
-      "summary": "A labelled native dropdown for choosing one value from a fixed option set, with the same help and error contract as Input.",
-      "variants": ["required", "disabled", "error", "help", "preset value"],
+      "summary": "A labelled native dropdown for choosing one value from a fixed option set, with the same help and error contract as Input. The optional `placeholder` prop renders one leading empty-value option (never disabled, never a second manual empty option): a required Select stays invalid until a real choice, an optional Select stays clearable.",
+      "variants": ["required", "disabled", "error", "help", "preset value", "placeholder"],
       "states": ["hover", "focus-visible", "disabled", "error"],
       "events": [],
       "tokens": ["ink", "muted", "paper", "border", "accent-strong", "status-error-strong", "radius-card"],
       "accessibility": ["Visible persistent label tied by for/id; native select keeps full keyboard support (arrows, type-ahead)", "Error sets aria-invalid and aria-describedby; help links the same way", "Error border and text use status-error-strong; asterisk and focus ring stay accent-strong"],
-      "useFor": ["Fixed choice sets such as sort order, size, or region"],
+      "useFor": ["Fixed choice sets such as sort order, size, or region", "A choice that must start empty: pass `placeholder` instead of prepending a manual empty option"],
       "avoid": [
         { "instead": "Input", "reason": "Use Input for free text the reader has to type." },
         { "instead": "Menu", "reason": "Use Menu to run actions; Select submits a value with the form." }
       ],
       "slots": [],
-      "example": "```astro\nimport Select from '../components/ui/Select.astro';\n<Select label=\"Sort by\" name=\"sort\" options={[{ value: 'newest', label: 'Newest first' }, { value: 'name', label: 'Name, A to Z' }]} value=\"newest\" />\n```"
+      "example": "```astro\nimport Select from '../components/ui/Select.astro';\n<Select label=\"Sort by\" name=\"sort\" placeholder=\"Choose a sort order\" options={[{ value: 'newest', label: 'Newest first' }, { value: 'name', label: 'Name, A to Z' }]} />\n```"
     },
     {
       "name": "Skeleton",

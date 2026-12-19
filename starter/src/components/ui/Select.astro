@@ -3,6 +3,11 @@
 // Error voice uses status-error-strong; required asterisk stays
 // accent-strong (not an error state).
 // Native <select> keeps full keyboard support (arrows, type-ahead).
+// `placeholder` renders one leading empty-value option (never disabled,
+// never a second manual empty option; any empty-value option supplied
+// in `options` is filtered out when placeholder is set): a required
+// Select stays invalid until a real choice is made; an optional Select
+// stays clearable.
 export interface Option { value: string; label: string; }
 
 export interface Props {
@@ -10,6 +15,7 @@ export interface Props {
   name: string;
   id?: string;
   options: Option[];
+  placeholder?: string;
   value?: string;
   required?: boolean;
   disabled?: boolean;
@@ -20,7 +26,7 @@ export interface Props {
 }
 
 const {
-  label, name, id, options, value,
+  label, name, id, options, placeholder, value,
   required = false, disabled = false, help, error,
   class: className, ...rest
 } = Astro.props;
@@ -29,6 +35,8 @@ const fieldId = id ?? `field-${name}`;
 const helpId = `${fieldId}-help`;
 const errorId = `${fieldId}-error`;
 const described = error ? errorId : help ? helpId : undefined;
+const hasPlaceholder = Boolean(placeholder);
+const selectableOptions = hasPlaceholder ? options.filter((o) => o.value !== '') : options;
 ---
 <div class="ds-field">
   <label class="ds-field__label" for={fieldId}>
@@ -44,7 +52,8 @@ const described = error ? errorId : help ? helpId : undefined;
     aria-invalid={error ? 'true' : undefined}
     aria-describedby={described}
   >
-    {options.map((o) => (
+    {hasPlaceholder && <option value="" selected={!value || value === ''}>{placeholder}</option>}
+    {selectableOptions.map((o) => (
       <option value={o.value} selected={o.value === value}>{o.label}</option>
     ))}
   </select>

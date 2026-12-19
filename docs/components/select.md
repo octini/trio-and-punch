@@ -1,6 +1,6 @@
 # Select
 
-> A labelled native dropdown for choosing one value from a fixed option set, with the same help and error contract as Input.
+> A labelled native dropdown for choosing one value from a fixed option set, with the same help and error contract as Input. The optional `placeholder` prop renders one leading empty-value option (never disabled, never a second manual empty option): a required Select stays invalid until a real choice, an optional Select stays clearable.
 
 **Import:** `import Select from '../components/ui/Select.astro';` (source: `src/components/ui/Select.astro`)
 
@@ -12,6 +12,7 @@
 | name | `string` | yes |
 | id | `string` | no |
 | options | `Option[]` | yes |
+| placeholder | `string` | no |
 | value | `string` | no |
 | required | `boolean` | no |
 | disabled | `boolean` | no |
@@ -30,6 +31,7 @@
 - error
 - help
 - preset value
+- placeholder
 
 ## States
 
@@ -61,6 +63,7 @@
 ## Use for
 
 - Fixed choice sets such as sort order, size, or region
+- A choice that must start empty: pass `placeholder` instead of prepending a manual empty option
 
 ## Avoid — use instead
 
@@ -71,5 +74,5 @@
 
 ```astro
 import Select from '../components/ui/Select.astro';
-<Select label="Sort by" name="sort" options={[{ value: 'newest', label: 'Newest first' }, { value: 'name', label: 'Name, A to Z' }]} value="newest" />
+<Select label="Sort by" name="sort" placeholder="Choose a sort order" options={[{ value: 'newest', label: 'Newest first' }, { value: 'name', label: 'Name, A to Z' }]} />
 ```

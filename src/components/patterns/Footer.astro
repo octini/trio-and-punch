@@ -27,7 +27,7 @@ const { note = 'An original design system. No third-party brand assets.' } = Ast
     padding: 1.25rem var(--layout-gutter) 2rem;
   }
   .ds-sitefoot__note { margin: 0 auto 0 0; font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); color: var(--muted); }
-  .ds-sitefoot__links { display: inline-flex; gap: 1rem; font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); }
+  .ds-sitefoot__links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); }
   .ds-sitefoot__links :global(a) { color: var(--muted); text-decoration: none; }
   .ds-sitefoot__links :global(a:hover) { color: var(--accent-strong); }
   .ds-sitefoot__links :global(a:focus-visible) { outline: 2px solid var(--accent-strong); outline-offset: 2px; }

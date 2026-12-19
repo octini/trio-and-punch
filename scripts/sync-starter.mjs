@@ -28,6 +28,7 @@ export const SINGLE_FILES = [
   'scripts/assemble-tokens.mjs',
   'scripts/contrast.mjs',
   'scripts/audit.mjs',
+  'scripts/check-site.mjs',
   'docs/definition-of-done.md',
   'docs/governance.md',
   'docs/browser-tests.md',

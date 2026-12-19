@@ -1,9 +1,11 @@
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
-import { dirname, resolve } from 'node:path';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { compile } from 'tailwindcss';
 import { audit, auditFiles } from './audit.mjs';
+import { checkSite } from './check-site.mjs';
 
 // Fresh-import smoke: compiles src/styles/theme.css exactly as a Layout
 // would import it and asserts the token-mapped utilities materialize,
@@ -117,7 +119,7 @@ const noRawType = componentFiles.every((f) => {
 });
 
 // Starter kit: canonical copies in starter/ must match byte-for-byte.
-// Manifest mirrors scripts/sync-starter.mjs (51 single files + every
+// Manifest mirrors scripts/sync-starter.mjs (52 single files + every
 // file under src/components/ui, src/components/patterns, and
 // src/sections plus the generated docs/components agent cards).
 const repoRootUrl = new URL('../', import.meta.url);
@@ -136,6 +138,7 @@ const starterSingleFiles = [
   'scripts/assemble-tokens.mjs',
   'scripts/contrast.mjs',
   'scripts/audit.mjs',
+  'scripts/check-site.mjs',
   'docs/definition-of-done.md',
   'docs/governance.md',
   'docs/browser-tests.md',
@@ -262,6 +265,7 @@ const starterRequiredFiles = [
   'src/pages/templates/404.astro',
   'docs/templates/404-guide.md',
   'scripts/audit.mjs',
+  'scripts/check-site.mjs',
   'docs/definition-of-done.md',
   'docs/brand.md',
   'docs/imagery.md',
@@ -571,7 +575,7 @@ const formStyleEnd = formStyleStart >= 0 ? formTemplateSrc.indexOf('</style>', f
 const formStyleSegment = formStyleStart >= 0 && formStyleEnd > formStyleStart ? formTemplateSrc.slice(formStyleStart, formStyleEnd) : '';
 const formTemplateOk = formTemplateIdsOk && formTemplateSrc.length > 0 &&
   ["import Base from '../../layouts/Base.astro';", "import Header from '../../components/patterns/Header.astro'", "import Footer from '../../components/patterns/Footer.astro'", "import PageHeader from '../../components/patterns/PageHeader.astro'", 'import Button', 'import Card', 'import Input', 'import Select', 'import Textarea', 'import Icon', '<Base', '<Header', '<Footer', '<PageHeader', '<Card', '<form', '<fieldset', '<legend'].every((s) => formTemplateSrc.includes(s)) &&
-  ['data-template="form"', 'data-template-note', 'Sample form template for a fictional studio (Alder &amp; Ash Woodworking)', 'brandLabel="Alder & Ash Woodworking"', 'title="Request a quote', 'id="main-content"', 'tabindex="-1"', 'id="top"', 'href="#top"', 'eyebrow="Contact"', 'data-voice="quiet"', 'ds-container--narrow', 'novalidate', 'action="#"', 'method="post"', "const formId = 'form-template'", 'id={formId}', 'About you', 'Your project', 'label="Name"', 'name="name"', 'autocomplete="name"', 'label="Email address"', 'type="email"', 'autocomplete="email"', 'label="Phone (optional)"', 'type="tel"', 'autocomplete="tel"', 'help="Only if you prefer a call."', 'label="Topic"', 'options={topicOptions}', 'help="Pick the closest match."', 'Choose a topic', 'Built-in furniture', 'Tables and seating', 'Repairs', 'Something else', 'label="Budget (optional)"', 'Select a range (optional)', 'Under $500', '$500–1,500', 'Over $1,500', 'Not sure yet', 'label="Message"', 'name="message"', 'rows={6}', 'help="Size, quantity, wood species, and deadline help us quote faster."', 'Send request', 'variant="secondary"', 'Email us instead', 'mailto:hello@alderandash.example', 'Fields marked', '(optional)', '2218 Gottingen Street', '(902) 555-0198', 'hello@alderandash.example', 'Mon–Fri 9–5', 'data-form-summary', 'data-form-summary-list', 'data-form-success', 'role="status"', 'role="group"', 'aria-labelledby', 'aria-live="polite"', 'There is a problem', 'Request received', 'This sample template has no endpoint', 'hidden'].every((s) => formTemplateSrc.includes(s)) &&
+  ['data-template="form"', 'data-template-note', 'Sample form template for a fictional studio (Alder &amp; Ash Woodworking)', 'brandLabel="Alder & Ash Woodworking"', 'title="Request a quote', 'id="main-content"', 'tabindex="-1"', 'id="top"', 'href="#top"', 'eyebrow="Contact"', 'data-voice="quiet"', 'ds-container--narrow', 'novalidate', 'action="#"', 'method="post"', "const formId = 'form-template'", 'id={formId}', 'About you', 'Your project', 'label="Name"', 'name="name"', 'autocomplete="name"', 'label="Email address"', 'type="email"', 'autocomplete="email"', 'label="Phone (optional)"', 'type="tel"', 'autocomplete="tel"', 'help="Only if you prefer a call."', 'label="Topic"', 'options={topicOptions}', 'help="Pick the closest match."', 'placeholder="Choose a topic"', 'Choose a topic', 'Built-in furniture', 'Tables and seating', 'Repairs', 'Something else', 'label="Budget (optional)"', 'placeholder="Select a range (optional)"', 'Select a range (optional)', 'Under $500', '$500–1,500', 'Over $1,500', 'Not sure yet', 'label="Message"', 'name="message"', 'rows={6}', 'help="Size, quantity, wood species, and deadline help us quote faster."', 'Send request', 'variant="secondary"', 'Email us instead', 'mailto:hello@alderandash.example', 'Fields marked', '(optional)', '2218 Gottingen Street', '(902) 555-0198', 'hello@alderandash.example', 'Mon–Fri 9–5', 'data-form-summary', 'data-form-summary-list', 'data-form-success', 'role="status"', 'role="group"', 'aria-labelledby', 'aria-live="polite"', 'There is a problem', 'Request received', 'This sample template has no endpoint', 'hidden'].every((s) => formTemplateSrc.includes(s)) &&
   formTemplateSrc.includes('required') &&
   !formTemplateSrc.includes('<h1') &&
   !formTemplateSrc.includes('HeroSplit') && !formTemplateSrc.includes('HeroStatement') &&
@@ -866,7 +870,7 @@ const noFormControlStyleViolations = formControlSrcs.every((s) =>
   !s.includes('role="alert"') && !s.includes('--border-punch') && !s.includes('box-shadow') &&
   noRawTypeIn(s));
 const formControlsContractOk =
-  ['label: string', 'name: string', 'indeterminate?: boolean', 'help?: string', 'error?: string', 'class?: string', '[key: string]: unknown', '<input', 'type="checkbox"', 'data-indeterminate', 'aria-invalid', 'aria-describedby', 'ds-check__input', 'ds-check__box', 'ds-check__text', 'ds-check__help', 'ds-check__error', 'input.indeterminate = true'].every((s) => checkboxSrc.includes(s)) &&
+  ['label: string', 'name: string', 'indeterminate?: boolean', 'help?: string', 'error?: string', 'class?: string', '[key: string]: unknown', '<input', 'type="checkbox"', 'data-indeterminate', 'aria-invalid', 'aria-describedby', 'ds-check__input', 'ds-check__box', 'ds-check__text', 'ds-check__help', 'ds-check__error', 'input.indeterminate = true', 'clip-path: none'].every((s) => checkboxSrc.includes(s)) &&
   !checkboxSrc.includes('<button') &&
   ['export interface RadioOption', 'legend: string', 'name: string', 'options: RadioOption[]', 'description?: string', 'disabled?: boolean', '<fieldset', '<legend', 'type="radio"', 'name={name}', 'aria-invalid', 'aria-describedby', 'ds-radio-group__dot', 'ds-radio-group__description', 'ds-radio-group__help', 'ds-radio-group__error'].every((s) => radioGroupSrc.includes(s)) &&
   !radioGroupSrc.includes('<script') &&
@@ -874,22 +878,23 @@ const formControlsContractOk =
   !switchSrc.includes('<script') && !switchSrc.includes('<button') &&
   !switchSrc.replace(/\/\/.*$/gm, '').includes('role="button"') &&
   !switchSrc.includes('aria-checked=') &&
+  selectSrc.includes('placeholder?: string') && selectSrc.includes('<option value="" selected=') && selectSrc.includes('selectableOptions') && selectSrc.includes("options.filter((o) => o.value !== '')") &&
   noFormControlStyleViolations;
 const formControlsStatesOk =
   formControlSrcs.every((s) =>
     ['min-height: 2.75rem', 'outline: 2px solid var(--accent-strong)', ':focus-visible', ':checked', 'status-error-strong', 'aria-describedby', 'aria-invalid', 'help && !error', 'error && <p class', 'aria-hidden="true"'].every((t) => s.includes(t)) &&
     (s.includes(':disabled') || s.includes('--disabled'))) &&
   ['var(--paper)', 'var(--accent)', 'var(--accent-ink)', 'var(--accent-strong)', 'var(--border)', 'var(--muted)', 'var(--ink)', 'var(--status-error-strong)'].every((t) => formControlSrcs.some((s) => s.includes(t))) &&
-  checkboxSrc.includes(':indeterminate') && checkboxSrc.includes('data-indeterminate') &&
+  checkboxSrc.includes(':indeterminate') && /:indeterminate \+ \.ds-check__box::after \{[^}]*clip-path: none;/.test(checkboxSrc) && checkboxSrc.includes('data-indeterminate') &&
   radioGroupSrc.includes('<fieldset') && radioGroupSrc.includes('<legend') && radioGroupSrc.includes('ds-radio-group__description') && radioGroupSrc.includes('name={name}') && radioGroupSrc.includes("aria-invalid={error ? 'true' : undefined}") &&
   switchSrc.includes('role="switch"') && switchSrc.includes('width: 2.75rem; height: 1.5rem') && switchSrc.includes('translate(1.25rem, -50%)') &&
   noFormControlStyleViolations;
 const formControlsLabDocsOk =
-  ['import Checkbox', 'import RadioGroup', 'import Switch', 'data-lab="form-controls"', 'id="lab-form-controls"', '<Checkbox', 'indeterminate', '<RadioGroup', '<Switch', 'Email me a copy', 'Select all updates', 'Confirm the privacy note', 'How should we reply?', 'Billing period', 'Reply within two working days', 'Weekly workshop notes', '#lab-form-controls', 'Checkbox / RadioGroup / Switch'].every((s) => designSrc.includes(s)) &&
-  ['# Forms', 'Checkbox', 'RadioGroup', 'Switch', 'indeterminate', 'fieldset', 'legend', 'There is a problem', 'role="status"', 'aria-describedby', 'aria-invalid', 'docs/templates/form-guide.md', 'AuthForm', 'npm run audit'].every((s) => formsDocSrc.includes(s)) &&
+  ['import Checkbox', 'import RadioGroup', 'import Switch', 'data-lab="form-controls"', 'id="lab-form-controls"', '<Checkbox', 'indeterminate', '<RadioGroup', '<Switch', 'Email me a copy', 'Select all updates', 'Confirm the privacy note', 'How should we reply?', 'Billing period', 'Reply within two working days', 'Weekly workshop notes', '#lab-form-controls', 'Checkbox / RadioGroup / Switch', 'placeholder="Choose a role"'].every((s) => designSrc.includes(s)) &&
+  ['# Forms', 'Checkbox', 'RadioGroup', 'Switch', 'indeterminate', 'fieldset', 'legend', 'There is a problem', 'role="status"', 'aria-describedby', 'aria-invalid', 'docs/templates/form-guide.md', 'AuthForm', 'npm run audit', '`placeholder`', 'type="date"', 'type="file"', 'multipart/form-data'].every((s) => formsDocSrc.includes(s)) &&
   !formsDocSrc.includes('TODO') && !formsDocSrc.includes('TBD') && !/lorem/i.test(formsDocSrc) &&
   ['docs/forms.md', 'Checkbox', 'RadioGroup', 'Switch'].every((s) => rootReadmeSrc.includes(s)) &&
-  ['docs/forms.md', 'Checkbox', 'RadioGroup', 'Switch'].every((s) => playbookSrc.includes(s)) &&
+  ['docs/forms.md', 'Checkbox', 'RadioGroup', 'Switch', 'placeholder'].every((s) => playbookSrc.includes(s)) &&
   ['docs/forms.md', 'Checkbox', 'RadioGroup', 'Switch'].every((s) => starterReadmeSrc.includes(s)) &&
   designDocSrc.includes('docs/forms.md') && designDocSrc.includes('## Form controls') &&
   accessibilityDocSrc.includes('Form controls') &&
@@ -907,8 +912,8 @@ const formControlsCatalogOk =
   }) &&
   ['Checkbox', 'RadioGroup', 'Switch'].every((n) => (formControlsCatalogMeta.components || []).some((c) => c.name === n)) &&
   ['src/components/ui/Checkbox.astro', 'src/components/ui/RadioGroup.astro', 'src/components/ui/Switch.astro', 'docs/forms.md', 'docs/components/checkbox.md', 'docs/components/radio-group.md', 'docs/components/switch.md'].every((rel) => existsSync(new URL(rel, starterRootUrl))) &&
-  starterParityOk && starterSingleFiles.length === 51 && starterSingleFiles.includes('docs/forms.md') &&
-  starterManifest.length === 139 &&
+  starterParityOk && starterSingleFiles.length === 52 && starterSingleFiles.includes('docs/forms.md') &&
+  starterManifest.length === 140 &&
   starterComponentFiles.filter((rel) => rel.startsWith('src/components/ui/')).length === 27 &&
   starterComponentFiles.filter((rel) => rel.startsWith('docs/components/')).length === 44;
 // Loading states: Button loading plus Spinner / Skeleton / Progress
@@ -927,8 +932,8 @@ const loadingComponentsOk =
   !spinnerSrc.includes('<script') && noLoadingHardValues(spinnerSrc) &&
   ["variant?: 'text' | 'block' | 'circle'", 'lines?: number', 'label?: string', 'class?: string', 'ds-skeleton', 'ds-skeleton__lines', 'ds-skeleton__line', 'ds-skeleton__shape', "role={label ? 'status' : undefined}", "aria-hidden={label ? undefined : 'true'}", 'aria-hidden="true"', 'Array.from({ length: lineCount })', 'var(--paper-raised)', 'var(--border)', 'var(--radius-pill)', 'var(--radius-card)'].every((s) => skeletonSrc.includes(s)) &&
   !skeletonSrc.includes('<script') && !skeletonStyleSrc.includes('animation:') && !skeletonStyleSrc.includes('@keyframes') && !skeletonStyleSrc.includes('transition:') && !skeletonStyleSrc.includes('shimmer') && !skeletonStyleSrc.includes('pulse') && noLoadingHardValues(skeletonSrc) &&
-  ['label: string', 'value?: number', 'showValue?: boolean', 'class?: string', 'role="progressbar"', 'aria-labelledby={labelId}', 'aria-valuemin={isIndeterminate ? undefined : 0}', 'aria-valuemax={isIndeterminate ? undefined : 100}', 'aria-valuenow={isIndeterminate ? undefined : clamped}', 'isIndeterminate', '--ds-progress-value', 'ds-progress__track', 'ds-progress__fill', 'transition: width var(--motion-duration-slow) var(--motion-ease-out)', 'animation: ds-progress-slide calc(var(--motion-duration-slow) * 8) var(--motion-ease-out) infinite', '@keyframes ds-progress-slide', 'prefers-reduced-motion: reduce', 'transition: none', 'animation: none', 'translateX(30%)'].every((s) => progressSrc.includes(s)) &&
-  !progressSrc.includes('aria-live') && !progressSrc.includes('role="status"') && !progressSrc.includes('role="alert"') && !progressSrc.includes('<script') && noLoadingHardValues(progressSrc);
+  ['label: string', 'value?: number', 'showValue?: boolean', 'class?: string', 'role="progressbar"', 'aria-labelledby={labelId}', 'aria-valuemin={isIndeterminate ? undefined : 0}', 'aria-valuemax={isIndeterminate ? undefined : 100}', 'aria-valuenow={isIndeterminate ? undefined : clamped}', 'isIndeterminate', 'const progressScale = clamped / 100;', '--ds-progress-scale', 'ds-progress__track', 'ds-progress__fill', 'transform-origin: left center', 'transform: scaleX(var(--ds-progress-scale', 'width: 100%', 'transition: transform var(--motion-duration-slow) var(--motion-ease-out)', 'animation: ds-progress-slide calc(var(--motion-duration-slow) * 8) var(--motion-ease-out) infinite', '@keyframes ds-progress-slide', 'prefers-reduced-motion: reduce', 'transition: none', 'animation: none', 'translateX(30%)'].every((s) => progressSrc.includes(s)) &&
+  !progressSrc.includes('aria-live') && !progressSrc.includes('role="status"') && !progressSrc.includes('role="alert"') && !progressSrc.includes('<script') && !progressSrc.includes('--ds-progress-value') && !progressSrc.includes('transition: width') && noLoadingHardValues(progressSrc);
 const buttonLoadingOk =
   ['loading?: boolean;', 'loading = false', 'isDisabled = disabled || loading', "aria-busy={loading ? 'true' : undefined}", "disabled={Tag === 'button' ? isDisabled : undefined}", "href && !isDisabled ? 'a'", 'ds-btn--loading', '{loading && <span class="ds-btn__spinner" aria-hidden="true"></span>}', '!loading && icon', '.ds-btn__spinner', 'width: 1em', 'height: 1em', 'border: var(--border-punch) solid currentColor', 'border-top-color: transparent', 'border-radius: var(--radius-pill)', 'animation: ds-btn-spin calc(var(--motion-duration-slow) * 4) linear infinite', '@keyframes ds-btn-spin', 'prefers-reduced-motion: reduce', '.ds-btn__spinner { animation: none; }'].every((s) => buttonSrc.includes(s)) &&
   noLoadingHardValues(buttonSrc) && loadingButtonCardSrc.includes('loading');
@@ -954,7 +959,11 @@ const loadingCatalogOk =
   }) &&
   ['Spinner', 'Skeleton', 'Progress'].every((n) => (loadingCatalogMeta.components || []).some((c) => c.name === n)) &&
   ['src/components/ui/Spinner.astro', 'src/components/ui/Skeleton.astro', 'src/components/ui/Progress.astro', 'docs/loading.md', 'docs/components/spinner.md', 'docs/components/skeleton.md', 'docs/components/progress.md'].every((rel) => existsSync(new URL(rel, starterRootUrl))) &&
-  starterParityOk && starterManifest.includes('docs/loading.md') && starterSingleFiles.length === 51 && starterManifest.length === 139;
+  !((loadingCatalogMeta.components || []).find((c) => c.name === 'Progress')?.accessibility ?? []).join(' ').includes('width transition') &&
+  !((catalogEntries.find((c) => c.name === 'Progress')?.accessibility ?? []).join(' ').includes('width transition')) &&
+  !readRepo('docs/components/progress.md').toString('utf8').includes('width transition') &&
+  !readRepo('catalog/components.meta.json').toString('utf8').includes('width transition') &&
+  starterParityOk && starterManifest.includes('docs/loading.md') && starterSingleFiles.length === 52 && starterManifest.length === 140;
 // Alert: persistent inline status (four tones, punch paper frame,
 // status chip, actions slot, opt-in dismissible + live role).
 const alertSrc = readRepo('src/components/ui/Alert.astro').toString('utf8');
@@ -992,7 +1001,7 @@ const alertCatalogStarterOk =
   ['tone', 'title', 'dismissible', 'role', 'body', 'ds:alert-dismiss', '## Accessibility'].every((s) => alertCardSrc.includes(s)) &&
   (alertCatalogMeta.components || []).some((c) => c.name === 'Alert') &&
   ['src/components/ui/Alert.astro', 'docs/components/alert.md', 'docs/alerts.md'].every((rel) => existsSync(new URL(rel, starterRootUrl))) &&
-  starterParityOk && starterSingleFiles.includes('docs/alerts.md') && starterSingleFiles.length === 51 && starterManifest.length === 139 &&
+  starterParityOk && starterSingleFiles.includes('docs/alerts.md') && starterSingleFiles.length === 52 && starterManifest.length === 140 &&
   css.includes('[data-voice="quiet"] .ds-alert');
 // Theming: ThemeToggle (three-state System/Light/Dark quiet hairline
 // segmented group), the Base no-FOUC pre-paint script + meta
@@ -1042,7 +1051,7 @@ const themingCatalogStarterOk =
   readStarter('src/layouts/Base.astro').toString('utf8').includes('<script is:inline>') &&
   readStarter('src/layouts/Base.astro').toString('utf8').includes("window.localStorage.getItem('ds-theme')") &&
   readStarter('src/styles/theme.css').toString('utf8').includes(':root:has(> head > meta[name="color-scheme"][content="dark"])') &&
-  starterParityOk && starterManifest.includes('docs/theming.md') && starterSingleFiles.length === 51 && starterManifest.length === 139;
+  starterParityOk && starterManifest.includes('docs/theming.md') && starterSingleFiles.length === 52 && starterManifest.length === 140;
 // Icons: curated 60-name Phosphor Regular set (explicit static imports +
 // fixed map), the docs/icons.md + catalog accessibility contract, the
 // lab #lab-icons gallery and docs wiring, and the catalog/starter sync.
@@ -1099,7 +1108,7 @@ const iconsCatalogStarterOk =
   iconCardSrc.includes('60') && iconCardSrc.includes('six groups') && iconCardSrc.includes('currentColor') &&
   existsSync(new URL('docs/components/icon.md', repoRootUrl)) &&
   ['docs/icons.md', 'src/components/ui/Icon.astro', 'docs/components/icon.md'].every((rel) => existsSync(new URL(rel, starterRootUrl))) &&
-  starterParityOk && starterManifest.includes('docs/icons.md') && starterSingleFiles.length === 51 && starterManifest.length === 139 &&
+  starterParityOk && starterManifest.includes('docs/icons.md') && starterSingleFiles.length === 52 && starterManifest.length === 140 &&
   (starterIconSrc.match(/from 'phosphor-astro\//g) || []).length === 60 &&
   starterIconSrc.includes("'home': House") && starterIconSrc.includes("aria-hidden={label ? undefined : 'true'}");
 const navigationDocSrc = readRepo('docs/navigation.md').toString('utf8');
@@ -1136,7 +1145,7 @@ const mobileNavCatalogOk =
   Boolean(headerEntryCatalog) && headerEntryCatalog.category === 'pattern' &&
   ['56rem', 'disclosure', 'aria-expanded', 'aria-controls', 'Escape', 'no focus trap', '2.75rem'].every((s) => headerCatalogText.includes(s)) &&
   ['56rem', 'disclosure', 'aria-expanded', 'aria-controls', 'Escape', 'no focus trap', '2.75rem'].every((s) => headerCardSrc.includes(s)) &&
-  starterParityOk && starterManifest.includes('docs/navigation.md') && starterSingleFiles.length === 51 && starterManifest.length === 139 &&
+  starterParityOk && starterManifest.includes('docs/navigation.md') && starterSingleFiles.length === 52 && starterManifest.length === 140 &&
   ['docs/navigation.md', 'docs/components/header.md', 'src/components/patterns/Header.astro'].every((rel) => existsSync(new URL(rel, starterRootUrl))) &&
   ['data-ds-sitehead', 'aria-expanded="false"', '55.99rem', '56rem'].every((s) => starterHeaderSrc.includes(s));
 // Table enhancements: labelled focusable scroll region + Column
@@ -1170,9 +1179,9 @@ const tableDocsCatalogOk =
   ['# Tables', 'role="region"', 'tabindex="0"', 'aria-labelledby', '40rem', 'selectable', 'rowIdKey', 'selected', 'Select all rows', 'Select row', 'indeterminate', 'ds:table-select', 'aria-live="polite"', 'rowActions', 'rowActionsLabel', 'ds:table-action', 'align', 'end', 'tabular', 'tabular-nums', 'aria-sort', 'ascending', 'descending', 'Sorted by', 'role="status"', 'sticky', 'card reflow', 'Skeleton', 'EmptyState', 'ErrorState', 'loading', 'empty', 'error', 'Menu', '2.75rem', '44px', 'quiet', 'aria-busy', 'focus-visible', 'docs/table.md'].every((s) => tableDocsSrc.includes(s)) &&
   !tableDocsSrc.includes('TODO') && !tableDocsSrc.includes('TBD') && !/lorem/i.test(tableDocsSrc) &&
   ['data-lab="table"', 'id="lab-table"', 'labTableColumns', 'labTableRows', 'labTableActions', 'selectable', 'rowIdKey="reference"', "selected={['AA-1042']}", 'rowActions', 'rowActionsLabel="Request actions"', "align: 'end'", 'tabular', '#lab-table'].every((s) => designSrc.includes(s)) &&
-  ['docs/table.md', 'Tables', 'selection', 'row actions', '139', '190'].every((s) => rootReadmeSrc.includes(s)) &&
+  ['docs/table.md', 'Tables', 'selection', 'row actions', '140', '190'].every((s) => rootReadmeSrc.includes(s)) &&
   ['docs/table.md', 'Table', 'selectable', 'rowActions'].every((s) => playbookSrc.includes(s)) &&
-  ['docs/table.md', 'Tables', '139'].every((s) => starterReadmeSrc.includes(s)) &&
+  ['docs/table.md', 'Tables', '140'].every((s) => starterReadmeSrc.includes(s)) &&
   ['## Table enhancements', 'docs/table.md', '190'].every((s) => designDocSrc.includes(s)) &&
   ['## Table enhancements', 'aria-sort', 'indeterminate', 'ds:table-select', '2.75rem'].every((s) => accessibilityDocSrc.includes(s)) &&
   ['Table', 'ds:table-select', 'ds:table-action'].every((s) => tableChangelogSrc.includes(s)) &&
@@ -1180,7 +1189,7 @@ const tableDocsCatalogOk =
   ['ds:table-select', 'ds:table-action'].every((s) => tableCatalogText.includes(s)) &&
   ['40rem', 'role=region', 'indeterminate', 'Menu', '2.75rem'].every((s) => tableCatalogText.includes(s)) &&
   ['40rem', 'role=region', 'indeterminate', 'Menu', '2.75rem', 'ds:table-select', 'ds:table-action'].every((s) => tableCardSrc.includes(s)) &&
-  starterParityOk && starterManifest.includes('docs/table.md') && starterSingleFiles.length === 51 && starterManifest.length === 139 &&
+  starterParityOk && starterManifest.includes('docs/table.md') && starterSingleFiles.length === 52 && starterManifest.length === 140 &&
   ['docs/table.md', 'docs/components/table.md', 'src/components/ui/Table.astro'].every((rel) => existsSync(new URL(rel, starterRootUrl))) &&
   ["align?: 'start' | 'end'", 'selectable?: boolean', 'rowActions?: MenuItem[]', 'data-table-region', 'data-table-select-all', 'ds:table-select', 'ds:table-action'].every((s) => starterTableSrc.includes(s)) &&
   existsSync(new URL('docs/table.md', starterRootUrl));
@@ -1232,7 +1241,8 @@ const brandAssetsOk =
   brandManifestIcons.some((i) => i.src === '/icon-maskable-512.png' && i.sizes === '512x512' && i.purpose === 'maskable') &&
   brandManifestIcons.every((i) => typeof i.src === 'string' && i.src.startsWith('/') && existsSync(new URL(`public${i.src}`, repoRootUrl))) &&
   !brandManifestText.includes('http') &&
-  ['viewBox="0 0 1200 630"', 'Warm paper,', 'plum ink, and', 'a little punch.', 'PORTABLE DESIGN SYSTEM · V1.2', 'Trio + Punch', '#ff708f', '#7894ed', '#66dfbf', '#fbf8f5', '#30203a'].every((s) => ogCardSvgText.includes(s)) &&
+  ['viewBox="0 0 1200 630"', 'Warm paper,', 'plum ink, and', 'a little punch.', 'PORTABLE DESIGN SYSTEM', 'Trio + Punch', '#ff708f', '#7894ed', '#66dfbf', '#fbf8f5', '#30203a'].every((s) => ogCardSvgText.includes(s)) &&
+  !ogCardSvgText.includes('V1.2') &&
   !ogCardSvgText.replace('xmlns="http://www.w3.org/2000/svg"', '').includes('http');
 const baseMetadataOk =
   ['title?: string', 'description?: string', 'lang?: string', 'canonical?: string', 'image?: string', 'imageAlt?: string', 'siteName?: string', 'type?: string', 'themeColorLight?: string', 'themeColorDark?: string', 'imageWidth?: number', 'imageHeight?: number', 'dark?: boolean'].every((s) => baseSrc.includes(s)) &&
@@ -1259,14 +1269,14 @@ const brandGuideLabOk =
   !brandGuideSrc.includes('TODO') && !brandGuideSrc.includes('TBD') && !/lorem/i.test(brandGuideSrc) &&
   ['data-lab="brand"', 'id="lab-brand"', 'src="/favicon.svg"', 'src="/apple-touch-icon.png"', 'src="/icon-512.png"', 'src="/og-card.png"', 'width="600"', 'height="315"', 'href="#lab-brand"'].every((s) => designSrc.includes(s)) &&
   designSrc.includes('alt="Trio + Punch share card') &&
-  ['docs/brand.md', 'Brand', '139', '190', 'favicon', 'og-card'].every((s) => rootReadmeSrc.includes(s)) &&
+  ['docs/brand.md', 'Brand', '140', '190', 'favicon', 'og-card'].every((s) => rootReadmeSrc.includes(s)) &&
   ['docs/brand.md', 'Brand', 'Base', 'canonical', 'OG'].every((s) => playbookSrc.includes(s)) &&
-  ['docs/brand.md', '139', '51', 'brand'].every((s) => starterReadmeSrc.includes(s)) &&
-  ['## Brand assets and Base metadata', 'docs/brand.md', '139', '190'].every((s) => designDocSrc.includes(s)) &&
+  ['docs/brand.md', '140', '52', 'brand'].every((s) => starterReadmeSrc.includes(s)) &&
+  ['## Brand assets and Base metadata', 'docs/brand.md', '140', '190'].every((s) => designDocSrc.includes(s)) &&
   ['## Brand assets and metadata', 'og:image', 'alt', 'lang', 'theme-color', 'docs/brand.md'].every((s) => accessibilityDocSrc.includes(s)) &&
   ['Brand', 'og-card', 'Base metadata'].every((s) => readRepoTextOr('docs/changelog.md').includes(s));
 const brandStarterSyncOk =
-  starterSingleFiles.length === 51 && starterManifest.length === 139 &&
+  starterSingleFiles.length === 52 && starterManifest.length === 140 &&
   ['docs/brand.md', ...brandPublicFiles].every((rel) => starterSingleFiles.includes(rel) && starterManifest.includes(rel)) &&
   ['docs/brand.md', ...brandPublicFiles].every((rel) => { try { return readRepo(rel).equals(readStarter(rel)); } catch { return false; } }) &&
   ['description =', 'canonicalUrl', 'theme-color', 'og:site_name', 'twitter:card', 'favicon.svg'].every((s) => starterBaseBrandSrc.includes(s)) &&
@@ -1295,7 +1305,7 @@ const contentBlocklistCopyBankOk =
   (contentVoiceSrc.match(/^- \[ \]/gm) || []).length >= 10;
 const playbookLines = playbookSrc.endsWith('\n') ? playbookSrc.slice(0, -1).split('\n').length : playbookSrc.split('\n').length;
 const contentVoiceStarterSyncOk =
-  starterSingleFiles.length === 51 && starterManifest.length === 139 && starterSingleFiles.includes('docs/content-voice.md') && starterManifest.includes('docs/content-voice.md') &&
+  starterSingleFiles.length === 52 && starterManifest.length === 140 && starterSingleFiles.includes('docs/content-voice.md') && starterManifest.includes('docs/content-voice.md') &&
   (() => { try { return readRepo('docs/content-voice.md').equals(readStarter('docs/content-voice.md')); } catch { return false; } })() &&
   ['docs/content-voice.md', 'Content voice', 'copy bank', '190'].every((s) => rootReadmeSrc.includes(s)) &&
   ['docs/content-voice.md', 'copy bank', 'sentence case', 'no exclamation', 'Loading [thing]…'].every((s) => playbookSrc.includes(s)) && playbookLines <= 240 &&
@@ -1308,7 +1318,7 @@ const contentVoiceStarterSyncOk =
 // performance + dark mode), the semantic data roles (8 roles x light/dark
 // resolved from tokens.json, gated at 3:1 in contrast.mjs), the chart
 // accessibility contract + data-table alternative, and the docs/starter
-// sync at 139 files (51 single) with smoke at 190 checks.
+// sync at 140 files (52 single) with smoke at 190 checks.
 const imageryDocSrc = readRepoTextOr('docs/imagery.md');
 const dataVizDocSrc = readRepoTextOr('docs/data-viz.md');
 const imageryLines = imageryDocSrc.endsWith('\n') ? imageryDocSrc.slice(0, -1).split('\n').length : imageryDocSrc.split('\n').length;
@@ -1342,14 +1352,14 @@ const chartAccessibilityOk =
   !dataVizDocSrc.includes('TODO') && !dataVizDocSrc.includes('TBD') && !/lorem/i.test(dataVizDocSrc) &&
   ['data-lab="imagery"', 'id="lab-imagery"', 'data-lab="data-viz"', 'id="lab-data-viz"', 'href="#lab-imagery"', 'href="#lab-data-viz"', 'New 12', 'Quoted 8', 'Won 6', 'Closed 4'].every((s) => designSrc.includes(s));
 const imageryAndDataVizDocsSyncOk =
-  starterManifest.length === 139 && starterSingleFiles.length === 51 &&
+  starterManifest.length === 140 && starterSingleFiles.length === 52 &&
   starterSingleFiles.includes('docs/imagery.md') && starterSingleFiles.includes('docs/data-viz.md') &&
   starterManifest.includes('docs/imagery.md') && starterManifest.includes('docs/data-viz.md') &&
   (() => { try { return readRepo('docs/imagery.md').equals(readStarter('docs/imagery.md')) && readRepo('docs/data-viz.md').equals(readStarter('docs/data-viz.md')); } catch { return false; } })() &&
-  ['docs/imagery.md', 'docs/data-viz.md', 'Imagery', 'Data visualization', '80', '190', '139', '51', 'data-1'].every((s) => rootReadmeSrc.includes(s)) &&
+  ['docs/imagery.md', 'docs/data-viz.md', 'Imagery', 'Data visualization', '80', '190', '140', '52', 'data-1'].every((s) => rootReadmeSrc.includes(s)) &&
   ['docs/imagery.md', 'docs/data-viz.md', 'Imagery', 'Data visualization', 'data-1', 'data table', 'Evidence', '16:9', 'alt=""', 'loading="lazy"', '500 KB'].every((s) => playbookSrc.includes(s)) &&
-  ['docs/imagery.md', 'docs/data-viz.md', '139', '51', 'Imagery', 'Data visualization'].every((s) => starterReadmeSrc.includes(s)) &&
-  ['## Imagery and data visualization', 'docs/imagery.md', 'docs/data-viz.md', '190', '139', '80', 'imagery policy and ratios', 'data-viz tokens and contrast', 'chart accessibility and table alternative', 'imagery and data-viz docs and starter sync', 'Verification \u2014 imagery + data visualization'].every((s) => designDocSrc.includes(s)) &&
+  ['docs/imagery.md', 'docs/data-viz.md', '140', '52', 'Imagery', 'Data visualization'].every((s) => starterReadmeSrc.includes(s)) &&
+  ['## Imagery and data visualization', 'docs/imagery.md', 'docs/data-viz.md', '190', '140', '80', 'imagery policy and ratios', 'data-viz tokens and contrast', 'chart accessibility and table alternative', 'imagery and data-viz docs and starter sync', 'Verification \u2014 imagery + data visualization'].every((s) => designDocSrc.includes(s)) &&
   ['## Imagery and data visualization', '80/80', 'data-1', 'docs/imagery.md', 'docs/data-viz.md'].every((s) => accessibilityDocSrc.includes(s)) &&
   ['Imagery', 'Data visualization', '190', '80', '138'].every((s) => readRepoTextOr('docs/changelog.md').includes(s)) &&
   playbookLines <= 240 && starterParityOk;
@@ -1381,15 +1391,15 @@ const contentPrimitivesLabDocsOk =
 const contentPrimitivesCatalogSyncOk =
   catalog.schemaVersion === 1 && catalogEntries.length === 44 && ['Avatar', 'Divider', 'Figure'].every((n) => catalogNames.has(n)) &&
   ['docs/components/avatar.md', 'docs/components/divider.md', 'docs/components/figure.md'].every((rel) => existsSync(new URL(rel, repoRootUrl))) &&
-  starterManifest.length === 139 && starterSingleFiles.length === 51 &&
+  starterManifest.length === 140 && starterSingleFiles.length === 52 &&
   starterComponentFiles.filter((rel) => rel.startsWith('src/components/ui/')).length === 27 &&
   starterComponentFiles.filter((rel) => rel.startsWith('docs/components/')).length === 44 &&
   ['src/components/ui/Avatar.astro', 'src/components/ui/Divider.astro', 'src/components/ui/Figure.astro', 'docs/content-primitives.md', 'docs/components/avatar.md', 'docs/components/divider.md', 'docs/components/figure.md'].every((rel) => existsSync(new URL(rel, starterRootUrl))) &&
   ['docs/content-primitives.md', 'src/components/ui/Avatar.astro', 'src/components/ui/Divider.astro', 'src/components/ui/Figure.astro'].every((rel) => { try { return readRepo(rel).equals(readStarter(rel)); } catch { return false; } }) &&
-  ['docs/content-primitives.md', 'Avatar', 'Divider', 'Figure', '139', '51', '27', '190', '44', '45'].every((s) => rootReadmeSrc.includes(s)) &&
+  ['docs/content-primitives.md', 'Avatar', 'Divider', 'Figure', '140', '52', '27', '190', '44', '45'].every((s) => rootReadmeSrc.includes(s)) &&
   ['docs/content-primitives.md', 'Avatar', 'Divider', 'Figure', '.ds-link', 'decorative', 'initials', 'caption', 'alt=""', 'loading="lazy"', 'decoding="async"', 'width', 'height', 'ratio', 'Photo:', 'figcaption'].every((s) => playbookSrc.includes(s)) && playbookLines <= 240 &&
-  ['docs/content-primitives.md', '139', '51', '27', '44', 'Avatar', 'Figure'].every((s) => starterReadmeSrc.includes(s)) &&
-  ['## Content primitives', 'docs/content-primitives.md', '190', '139', '44', 'avatar and divider contract', 'link and figure styles', 'content primitives lab and docs', 'content primitives catalog and starter sync', 'Verification \u2014 content primitives'].every((s) => designDocSrc.includes(s)) &&
+  ['docs/content-primitives.md', '140', '52', '27', '44', 'Avatar', 'Figure'].every((s) => starterReadmeSrc.includes(s)) &&
+  ['## Content primitives', 'docs/content-primitives.md', '190', '140', '44', 'avatar and divider contract', 'link and figure styles', 'content primitives lab and docs', 'content primitives catalog and starter sync', 'Verification \u2014 content primitives'].every((s) => designDocSrc.includes(s)) &&
   ['Content primitives', 'Avatar', 'Divider', 'Figure', '190', '138', '44'].every((s) => readRepoTextOr('docs/changelog.md').includes(s)) &&
   starterParityOk;
 // Governance and lifecycle: SemVer versioning + release
@@ -1401,10 +1411,10 @@ const governanceLines = governanceDocSrc.endsWith('\n') ? governanceDocSrc.slice
 const governanceVersioningOk =
   governanceLines >= 200 && governanceLines <= 260 &&
   ['# Governance', '## Versioning', '## Release cadence', '## Component maturity', '## Deprecation', '## Change proposals', '## Ownership and decisions', '## Local exceptions', '## Do and do not', '## Verification'].every((s) => governanceDocSrc.includes(s)) &&
-  ['SemVer', 'Semantic Versioning', 'MAJOR.MINOR.PATCH', 'MAJOR', 'MINOR', 'PATCH', '1.3.0', '1.3.1', 'VERSION', 'package.json', 'DESIGN.md', 'docs/changelog.md', 'components.json', 'systemVersion', 'Unreleased', 'migration note', 'ships when the change is useful', '80/80', '190/190', '23/23', '44 components / 45 files', '139 files', '51 single', '53', '54', '8 pages', '27 primitives \u00b7 7 patterns \u00b7 80 contrast checks pass AA'].every((s) => governanceDocSrc.includes(s)) &&
+  ['SemVer', 'Semantic Versioning', 'MAJOR.MINOR.PATCH', 'MAJOR', 'MINOR', 'PATCH', '1.3.0', '1.3.1', 'VERSION', 'package.json', 'DESIGN.md', 'docs/changelog.md', 'components.json', 'systemVersion', 'Unreleased', 'migration note', 'ships when the change is useful', '80/80', '190/190', '23/23', '44 components / 45 files', '140 files', '52 single', '53', '54', '8 pages', '27 primitives \u00b7 7 patterns \u00b7 80 contrast checks pass AA'].every((s) => governanceDocSrc.includes(s)) &&
   !governanceDocSrc.includes('TODO') && !governanceDocSrc.includes('TBD') && !/lorem/i.test(governanceDocSrc) && !governanceDocSrc.includes('!') &&
-  ['docs/governance.md', 'SemVer', '139', '190', '51'].every((s) => rootReadmeSrc.includes(s)) &&
-  ['## Governance and lifecycle', 'SemVer', '1.3.1', '190', '139'].every((s) => designDocSrc.includes(s));
+  ['docs/governance.md', 'SemVer', '140', '190', '52'].every((s) => rootReadmeSrc.includes(s)) &&
+  ['## Governance and lifecycle', 'SemVer', '1.3.1', '190', '140'].every((s) => designDocSrc.includes(s));
 const governanceMaturityOk =
   ['Stable', 'Deprecated', 'Proposed', 'docs/definition-of-done.md', 'definition of done', 'alias', 'v1.x', 'v2.0.0', '--motion-duration', '--motion-duration-base', '--motion-ease', '--motion-ease-out', 'no earlier than `v2.0.0`', 'only in the next `MAJOR`', 'at least one `MINOR`', 'Marked in docs, the catalog card', 'no experimental or beta package channels', 'deprecated through `v1.x`'].every((s) => governanceDocSrc.includes(s)) &&
   ['docs/governance.md', 'SemVer', 'MAJOR', 'MINOR', 'PATCH', 'Stable', 'Deprecated', 'Proposed', 'docs/local-exceptions.md', '1.3.1', 'v2.0.0', 'definition-of-done.md'].every((s) => playbookSrc.includes(s)) && playbookLines <= 240;
@@ -1413,6 +1423,58 @@ const governanceProposalOk =
   ['## Governance and lifecycle', 'docs/local-exceptions.md', 'WCAG AA', 'mockup'].every((s) => designDocSrc.includes(s)) &&
   ['local exceptions', 'docs/governance.md'].every((s) => rootReadmeSrc.includes(s)) &&
   ['local exceptions', 'docs/governance.md', 'Governance'].every((s) => starterReadmeSrc.includes(s));
+const checkSiteSrc = readRepoTextOr('scripts/check-site.mjs');
+const checkSiteRootPkg = JSON.parse(readRepo('package.json').toString('utf8'));
+const checkSiteCiSrc = readRepoTextOr('.github/workflows/ci.yml');
+const checkSiteDodSrc = readRepoTextOr('docs/definition-of-done.md');
+const checkSiteSrcOk =
+  ['checkSite', 'missing-lang', 'missing-title', 'missing-description', 'h1-count', 'missing-main', 'missing-skip-link', 'duplicate-id', 'img-alt', 'unlabeled-control', 'broken-link', '--root', '--dist', '--base', '--json'].every((s) => checkSiteSrc.includes(s)) &&
+  typeof checkSiteRootPkg.scripts?.['check:site'] === 'string' && checkSiteRootPkg.scripts['check:site'].includes('scripts/check-site.mjs') &&
+  typeof starterPkg.scripts?.['check:site'] === 'string' && starterPkg.scripts['check:site'].includes('scripts/check-site.mjs') &&
+  rootReadmeSrc.includes('check:site') && starterReadmeSrc.includes('check:site') &&
+  checkSiteDodSrc.includes('check-site.mjs') && checkSiteDodSrc.includes('check:site') && checkSiteDodSrc.includes('design/index.html') &&
+  checkSiteCiSrc.includes('npm run check:site') && checkSiteCiSrc.includes('npm run check:site -- --root starter') &&
+  starterSingleFiles.includes('scripts/check-site.mjs') && starterManifest.includes('scripts/check-site.mjs') && starterRequiredFiles.includes('scripts/check-site.mjs');
+function checkSiteFixtureResult() {
+  const tmp = mkdtempSync(join(tmpdir(), 'ds-check-site-'));
+  const validPage = (body) => `<!doctype html><html lang="en"><head><title>Ok</title><meta name="description" content="Ok page"></head><body><a class="ds-skip-link" href="#main-content">Skip</a><main id="main-content" tabindex="-1">${body}</main></body></html>`;
+  try {
+    writeFileSync(join(tmp, 'index.html'), '<!doctype html><html><head><title></title></head><body><h1>A</h1><h1>B</h1><img src="/missing.png"><div id="dup"></div><div id="dup"></div><input id="x"><a href="/missing">x</a><main id="wrong"></main></body></html>');
+    const broken = checkSite({ dist: tmp });
+    const codes = new Set(broken.findings.map((f) => f.code));
+    const brokenOk = broken.ok === false && broken.pages === 1 && ['missing-lang', 'missing-title', 'missing-description', 'h1-count', 'missing-main', 'missing-skip-link', 'duplicate-id', 'img-alt', 'unlabeled-control', 'broken-link'].every((c) => codes.has(c));
+    writeFileSync(join(tmp, 'index.html'), '<!doctype html><html lang="en"><head><title>Ok</title><meta name="description" content="Ok page"><link rel="stylesheet" href="/style.css"></head><body><a class="ds-skip-link" href="#main-content">Skip</a><main id="main-content" tabindex="-1"><h1>Ok</h1><label for="n">Name</label><input id="n"><img src="/pixel.png" alt=""></main></body></html>');
+    writeFileSync(join(tmp, 'style.css'), '');
+    writeFileSync(join(tmp, 'pixel.png'), '');
+    const valid = checkSite({ dist: tmp });
+    const validOk = valid.ok === true && valid.pages === 1;
+    // A <title> inside an HTML comment must not count (masked html).
+    writeFileSync(join(tmp, 'index.html'), '<!doctype html><html lang="en"><head><!-- <title>Fake</title> --><meta name="description" content="Ok page"></head><body><a class="ds-skip-link" href="#main-content">Skip</a><main id="main-content" tabindex="-1"><h1>Ok</h1></main></body></html>');
+    const commentedTitle = checkSite({ dist: tmp });
+    const commentedTitleOk = commentedTitle.ok === false && commentedTitle.findings.some((f) => f.code === 'missing-title');
+    // --base: root-relative URLs must carry the prefix; prefixed URLs resolve.
+    mkdirSync(join(tmp, 'design'));
+    writeFileSync(join(tmp, 'design', 'index.html'), validPage('<h1>Design</h1>'));
+    writeFileSync(join(tmp, 'index.html'), validPage('<h1>Ok</h1><a href="/design/">unprefixed</a><a href="/trio-and-punch/design/">prefixed</a><a href="/trio-and-punch/">root</a>'));
+    const baseMismatch = checkSite({ dist: tmp, base: '/trio-and-punch' });
+    const baseMismatchOk = baseMismatch.ok === false && baseMismatch.findings.some((f) => f.code === 'broken-link' && f.message.includes('"/design/"')) && !baseMismatch.findings.some((f) => f.code === 'broken-link' && (f.message.includes('"/trio-and-punch/design/"') || f.message.includes('"/trio-and-punch/"')));
+    writeFileSync(join(tmp, 'index.html'), validPage('<h1>Ok</h1><a href="/trio-and-punch/design/">prefixed</a><a href="/trio-and-punch/">root</a>'));
+    const baseValid = checkSite({ dist: tmp, base: '/trio-and-punch' });
+    const baseValidOk = baseValid.ok === true && baseValid.pages === 2;
+    // Design-lab h1 exemption: at least one <h1> required, exact-one waived.
+    writeFileSync(join(tmp, 'design', 'index.html'), validPage('<p>No heading</p>'));
+    const designNoH1 = checkSite({ dist: tmp });
+    const designNoH1Ok = designNoH1.findings.some((f) => f.file === 'design/index.html' && f.code === 'h1-count');
+    writeFileSync(join(tmp, 'design', 'index.html'), validPage('<h1>One</h1><h1>Two</h1>'));
+    writeFileSync(join(tmp, 'index.html'), validPage('<h1>Ok</h1>'));
+    const designTwoH1 = checkSite({ dist: tmp });
+    const designTwoH1Ok = designTwoH1.ok === true && !designTwoH1.findings.some((f) => f.code === 'h1-count');
+    return brokenOk && validOk && commentedTitleOk && baseMismatchOk && baseValidOk && designNoH1Ok && designTwoH1Ok;
+  } finally {
+    rmSync(tmp, { recursive: true, force: true });
+  }
+}
+const checkSiteFixtureOk = checkSiteFixtureResult();
 const siteQualityDocSrc = readRepoTextOr('docs/site-quality.md');
 const siteQualityLines = siteQualityDocSrc.endsWith('\n') ? siteQualityDocSrc.slice(0, -1).split('\n').length : siteQualityDocSrc.split('\n').length;
 const siteQualityRubricSrc = readRepoTextOr('benchmarks/rubric.md');
@@ -1422,7 +1484,7 @@ const siteQualityBrowserDocSrc = readRepoTextOr('docs/browser-tests.md');
 const siteQualityDesignStart = designDocSrc.indexOf('## Generated-site quality');
 const siteQualityDesignSlice = siteQualityDesignStart >= 0 ? designDocSrc.slice(siteQualityDesignStart, (() => { const next = designDocSrc.indexOf('\n## ', siteQualityDesignStart + 1); return next >= 0 ? next : undefined; })()) : '';
 const governanceDocsSyncOk =
-  starterManifest.length === 139 && starterSingleFiles.length === 51 &&
+  starterManifest.length === 140 && starterSingleFiles.length === 52 &&
   starterComponentFiles.filter((rel) => rel.startsWith('src/components/ui/')).length === 27 &&
   starterComponentFiles.filter((rel) => rel.startsWith('src/components/patterns/')).length === 7 &&
   starterComponentFiles.filter((rel) => rel.startsWith('src/sections/')).length === 10 &&
@@ -1430,9 +1492,9 @@ const governanceDocsSyncOk =
   starterSingleFiles.includes('docs/governance.md') && starterManifest.includes('docs/governance.md') && starterRequiredFiles.includes('docs/governance.md') &&
   (() => { try { return readRepo('docs/governance.md').equals(readStarter('docs/governance.md')); } catch { return false; } })() &&
   catalogEntries.length === 44 &&
-  ['190', '139', '51', 'docs/governance.md', 'Governance', 'SemVer', 'Stable', 'Deprecated'].every((s) => rootReadmeSrc.includes(s)) &&
-  ['139', '51', 'docs/governance.md', 'Governance', 'SemVer', 'Stable', 'Deprecated'].every((s) => starterReadmeSrc.includes(s)) &&
-  ['## Verification \u2014 governance and lifecycle', '190', '139', '51 single', '44 components / 45 files', '80/80', '1.3.0'].every((s) => designDocSrc.includes(s)) &&
+  ['190', '140', '52', 'docs/governance.md', 'Governance', 'SemVer', 'Stable', 'Deprecated'].every((s) => rootReadmeSrc.includes(s)) &&
+  ['140', '52', 'docs/governance.md', 'Governance', 'SemVer', 'Stable', 'Deprecated'].every((s) => starterReadmeSrc.includes(s)) &&
+  ['## Verification \u2014 governance and lifecycle', '190', '140', '52 single', '44 components / 45 files', '80/80', '1.3.0'].every((s) => designDocSrc.includes(s)) &&
   ['Governance', '190', '138', '50', 'governance versioning and semver', 'governance maturity and deprecation', 'governance proposal and exceptions', 'governance docs and starter sync'].every((s) => readRepoTextOr('docs/changelog.md').includes(s)) &&
   ['docs/governance.md', 'SemVer', 'Stable', 'Deprecated', 'Proposed', 'docs/local-exceptions.md', '1.3.1', 'v2.0.0', 'definition-of-done.md'].every((s) => playbookSrc.includes(s)) && playbookLines <= 240 &&
   siteQualityLines >= 135 && siteQualityLines <= 210 &&
@@ -1449,6 +1511,7 @@ const governanceDocsSyncOk =
   starterSingleFiles.includes('docs/site-quality.md') && starterManifest.includes('docs/site-quality.md') && starterRequiredFiles.includes('docs/site-quality.md') &&
   (() => { try { return readRepo('docs/site-quality.md').equals(readStarter('docs/site-quality.md')); } catch { return false; } })() &&
   rootReadmeSrc.includes('docs/site-quality.md') && starterReadmeSrc.includes('docs/site-quality.md') && playbookSrc.includes('docs/site-quality.md') &&
+  checkSiteSrcOk && checkSiteFixtureOk &&
   starterParityOk;
 // Browser tests: zero-dependency Chrome/CDP harness contract,
 // interaction + visual coverage, and docs/starter sync wiring
@@ -1498,14 +1561,14 @@ const browserDocsSyncOk =
   ['# Browser tests', '## Coverage', '## Run it', '## Harness', '## Visual snapshots', '## Known limitations', '## Portable recipe for generated sites', '## Do and do not', '## Verification'].every((s) => browserDocSrc.includes(s)) &&
   ['scripts/browser-test.mjs', 'tests/browser/interactions.test.mjs', 'tests/browser/visual.test.mjs', 'tests/browser/snapshots/', 'Chrome DevTools Protocol', 'CHROME_PATH', 'Node 22+', 'npm run test:browser', 'npm run test:browser:update', 'Target.createBrowserContext', 'home-light', 'home-dark', 'home-mobile-light', 'lab-tabs-light', 'lab-tabs-dark', 'lab-table-light', 'form-template-light', 'form-template-dark', 'darwin-chrome159', '23/23', '15 interactions', '8 visual', 'Playwright', 'prefers-reduced-motion: reduce', 'ds:menu-select', 'ds:table-select', 'ds:table-action', 'ds:toast', 'There is a problem', 'Enter an email address in the format name@example.com.', 'Skip to main content', 'main-content', '--headless=new', '--remote-debugging-port=0', 'WebSocket', 'CDP', 'Google Chrome', 'Chromium', '1.3.1'].every((s) => browserDocSrc.includes(s)) &&
   !browserDocSrc.includes('TODO') && !browserDocSrc.includes('TBD') && !/lorem/i.test(browserDocSrc) &&
-  starterManifest.length === 139 && starterSingleFiles.length === 51 &&
+  starterManifest.length === 140 && starterSingleFiles.length === 52 &&
   starterSingleFiles.includes('docs/browser-tests.md') && starterManifest.includes('docs/browser-tests.md') && starterRequiredFiles.includes('docs/browser-tests.md') &&
   (() => { try { return readRepo('docs/browser-tests.md').equals(readStarter('docs/browser-tests.md')); } catch { return false; } })() &&
-  ['docs/browser-tests.md', 'test:browser', '23/23', '190', '139', '51', 'Chrome DevTools Protocol'].every((s) => rootReadmeSrc.includes(s)) &&
-  ['docs/browser-tests.md', '139', '51'].every((s) => starterReadmeSrc.includes(s)) &&
-  ['## Browser tests', 'docs/browser-tests.md', '190', '139', '51', '23/23', 'browser harness contract', 'browser interaction coverage', 'browser visual snapshots', 'browser docs and starter sync', 'Verification \u2014 browser tests'].every((s) => designDocSrc.includes(s)) &&
+  ['docs/browser-tests.md', 'test:browser', '23/23', '190', '140', '52', 'Chrome DevTools Protocol'].every((s) => rootReadmeSrc.includes(s)) &&
+  ['docs/browser-tests.md', '140', '52'].every((s) => starterReadmeSrc.includes(s)) &&
+  ['## Browser tests', 'docs/browser-tests.md', '190', '140', '52', '23/23', 'browser harness contract', 'browser interaction coverage', 'browser visual snapshots', 'browser docs and starter sync', 'Verification \u2014 browser tests'].every((s) => designDocSrc.includes(s)) &&
   ['docs/browser-tests.md', '23/23', '190', '138', '50', 'browser harness contract', 'browser interaction coverage', 'browser visual snapshots', 'browser docs and starter sync'].every((s) => readRepoTextOr('docs/changelog.md').includes(s)) &&
-  ['190/190', '139 files', '51 single', '23/23', 'docs/browser-tests.md'].every((s) => governanceDocSrc.includes(s)) && governanceLines >= 200 && governanceLines <= 260 &&
+  ['190/190', '140 files', '52 single', '23/23', 'docs/browser-tests.md'].every((s) => governanceDocSrc.includes(s)) && governanceLines >= 200 && governanceLines <= 260 &&
   ['docs/browser-tests.md', 'test:browser', '23/23', '80/80'].every((s) => browserDodSrc.includes(s)) && !browserDodSrc.includes('48/48') &&
   ['docs/browser-tests.md', 'test:browser', '23/23', 'CHROME_PATH', 'Node 22+', 'no Playwright'].every((s) => playbookSrc.includes(s)) && playbookLines <= 240 &&
   starterParityOk;
@@ -1590,7 +1653,7 @@ const checks = [
   ['menu no hard hex', !/#[0-9a-fA-F]{3,8}\b/.test(menuSrc)],
   ['homepage route + layout', homepageSrc.includes('<Base') && homepageSrc.includes('title="Trio + Punch — Design system v1.3.1"') && homepageSrc.includes('<Header') && homepageSrc.includes('brandLabel="Trio + Punch"') && homepageSrc.includes('<Footer') && homepageSrc.includes('id="main-content"') && homepageSrc.includes('tabindex="-1"') && homepageSrc.includes('import Button') && homepageSrc.includes('import Badge') && homepageSrc.includes('import Icon')],
   ['homepage hero copy + specimen', homepageSrc.includes('Warm paper, plum ink, and a little punch.') && homepageSrc.includes('Portable design system') && homepageSrc.includes('Explore the component lab') && homepageSrc.includes('See how to start') && homepageSrc.includes('Bricolage Grotesque') && homepageSrc.includes('ds-home__specimen') && homepageSrc.includes('ds-home__palette') && homepageSrc.includes('27 primitives') && homepageSrc.includes('7 patterns') && homepageSrc.includes('80 contrast checks pass AA')],
-  ['homepage proof-first sections', homepageSrc.includes('id="identity"') && homepageSrc.includes('id="start"') && homepageSrc.includes('id="index"') && homepageSrc.includes('id="why"') && homepageSrc.includes('Three colours, two typefaces, one voice.') && homepageSrc.includes('Start in 60 seconds.') && homepageSrc.includes('npm run tokens:build') && homepageSrc.includes('npm run dev') && homepageSrc.includes('/design#lab-color') && homepageSrc.includes('/design#lab-index') && homepageSrc.includes('/design#lab-focus') && homepageSrc.includes('An original synthesis, not a theme.')],
+  ['homepage proof-first sections', homepageSrc.includes('id="identity"') && homepageSrc.includes('id="start"') && homepageSrc.includes('id="index"') && homepageSrc.includes('id="why"') && homepageSrc.includes('Three colours, two typefaces, one voice.') && homepageSrc.includes('Start in 60 seconds.') && homepageSrc.includes('npm run tokens:build') && homepageSrc.includes('npm run dev') && homepageSrc.includes('/design#lab-color') && homepageSrc.includes('/design#lab-buttons') && homepageSrc.includes('/design#lab-breadcrumbs') && homepageSrc.includes('/design#lab-focus') && homepageSrc.includes('href="/sections"') && homepageSrc.includes('href="/templates/marketing"') && homepageSrc.includes('href="/templates/content"') && homepageSrc.includes('href="/templates/form"') && homepageSrc.includes('href="/templates/data-list"') && homepageSrc.includes('href="/templates/404"') && homepageSrc.includes('An original synthesis, not a theme.')],
   ['homepage voices + ink band', homepageSrc.includes('data-voice="quiet"') && homepageSrc.includes('ds-home__voice') && homepageSrc.includes('background-color: var(--ink)') && homepageSrc.includes('color: var(--paper)') && homepageSrc.includes('Menu triggers, and Pagination')],
   ['homepage motion + reduced motion', homepageSrc.includes('var(--motion-duration-fast)') && homepageSrc.includes('var(--motion-ease-out)') && homepageSrc.includes('prefers-reduced-motion') && homepageSrc.includes('transition: none')],
   ['homepage no hard hex/gradients/assets', !/#[0-9a-fA-F]{3,8}\b/.test(homepageSrc) && !/radial-gradient|url\(|<img/i.test(homepageSrc)],
@@ -1608,8 +1671,8 @@ const checks = [
   ['layout theme mappings + primitives', css.includes('--breakpoint-sm: 40rem') && css.includes('--breakpoint-md: 56rem') && css.includes('--breakpoint-lg: 72rem') && css.includes('.ds-container {') && css.includes('.ds-container--narrow') && css.includes('.ds-container--form') && css.includes('.ds-container--full') && css.includes('.ds-section {') && css.includes('.ds-section--compact') && css.includes('.ds-grid {') && css.includes('.ds-grid--auto') && css.includes('.ds-stack {') && css.includes('.ds-stack--sm') && css.includes('.ds-stack--lg') && css.includes('.ds-stack--xl')],
   ['layout responsive utility ds:md:col-span-8', out.includes('.ds' + bs + ':md' + bs + ':col-span-8')],
   ['layout grid-cols-12 utility', out.includes('.ds' + bs + ':grid-cols-12')],
-  ['layout migration', headerSrc.includes('max-width: var(--layout-container-page)') && headerSrc.includes('padding: 0.625rem var(--layout-gutter)') && !headerSrc.includes('72rem') && footerSrc.includes('max-width: var(--layout-container-page)') && footerSrc.includes('padding: 1.25rem var(--layout-gutter) 2rem') && !footerSrc.includes('72rem') && pageHeaderSrc.includes('max-width: var(--layout-container-narrow)') && !pageHeaderSrc.includes('44rem') && authSrc.includes('max-width: var(--layout-container-form)') && !authSrc.includes('28rem') && modalSrc.includes('width: min(var(--layout-container-form), calc(100vw - 2rem))') && !modalSrc.includes('28rem') && homepageSrc.includes('max-width: var(--layout-container-page)') && homepageSrc.includes('padding: var(--layout-section) var(--layout-gutter)') && !homepageSrc.includes('72rem') && designSrc.includes('max-width: var(--layout-container-page)') && designSrc.includes('padding: 0 var(--layout-gutter) 4rem')],
-  ['layout lab section', designSrc.includes('data-lab="layout"') && designSrc.includes('id="lab-layout"') && designSrc.includes('class="ds-container') && designSrc.includes('class="ds-section') && designSrc.includes('class="ds-grid') && designSrc.includes('ds-grid--auto') && designSrc.includes('class="ds-stack')],
+  ['layout migration', headerSrc.includes('max-width: var(--layout-container-page)') && headerSrc.includes('padding: 0.625rem var(--layout-gutter)') && !headerSrc.includes('72rem') && footerSrc.includes('max-width: var(--layout-container-page)') && footerSrc.includes('padding: 1.25rem var(--layout-gutter) 2rem') && /\.ds-sitefoot__links \{[^}]*flex-wrap: wrap; align-items: center; gap: 0\.5rem 1rem;/.test(footerSrc) && !footerSrc.includes('72rem') && pageHeaderSrc.includes('max-width: var(--layout-container-narrow)') && !pageHeaderSrc.includes('44rem') && authSrc.includes('max-width: var(--layout-container-form)') && !authSrc.includes('28rem') && modalSrc.includes('width: min(var(--layout-container-form), calc(100vw - 2rem))') && !modalSrc.includes('28rem') && homepageSrc.includes('max-width: var(--layout-container-page)') && homepageSrc.includes('padding: var(--layout-section) var(--layout-gutter)') && !homepageSrc.includes('72rem') && designSrc.includes('max-width: var(--layout-container-page)') && designSrc.includes('padding: 0 var(--layout-gutter) 4rem')],
+  ['layout lab section', designSrc.includes('data-lab="layout"') && designSrc.includes('id="lab-layout"') && designSrc.includes('class="ds-container') && designSrc.includes('class="ds-section') && designSrc.includes('class="ds-grid') && designSrc.includes('ds-grid--auto') && designSrc.includes('class="ds-stack') && designSrc.includes('brandLabel="Trio + Punch"') && !designSrc.includes('brandLabel="Studio"') && designSrc.includes('aria-label="Lab sections"') && designSrc.includes('href="#lab-color"') && designSrc.includes('href="#lab-buttons"') && designSrc.includes('href="#lab-forms"') && designSrc.includes('href="#lab-states"') && designSrc.includes('href="#lab-theming"') && designSrc.includes('href="#lab-index"') && designSrc.includes('href="/sections"') && designSrc.includes('href="/templates/marketing"')],
   ['tooltip trigger contract', !tooltipSrc.includes('tabindex="0"') && !tooltipSrc.includes('ds-tip__trigger" tabindex') && tooltipSrc.includes("setAttribute('aria-describedby'") && tooltipSrc.includes('button, a[href]') && !tooltipSrc.includes('.blur(') && tooltipSrc.includes('role="tooltip"')],
   ['tooltip bubble wraps + hoverable + dismissed + reduced-motion', tooltipSrc.includes('max-width: min(18rem, calc(100vw - 2rem))') && tooltipSrc.includes('white-space: normal') && tooltipSrc.includes('overflow-wrap: anywhere') && tooltipSrc.includes('pointer-events: auto') && tooltipSrc.includes('::after') && tooltipSrc.includes('data-dismissed') && tooltipSrc.includes("event.key === 'Escape'") && tooltipSrc.includes('prefers-reduced-motion: reduce')],
   ['tooltip lab uses real trigger + index', designSrc.includes('<Tooltip text="Helpful hint"><Button') && designSrc.includes('<Tooltip text="Copies a shareable link') && designSrc.includes('Copy share link') && !designSrc.includes('ds-lab__tiptext') && designSrc.includes('Tooltip — ui/Tooltip.astro') && designSrc.includes('aria-describedby') && designSrc.includes('18rem')],

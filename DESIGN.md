@@ -60,10 +60,10 @@ plain labelled form) plus the synced marketing, content, form, data-list, and 40
 (`/templates/marketing`, `/templates/content`, `/templates/form`, `/templates/data-list`, `/templates/404`) — eight pages when built — each rendering through `Base` + `Header` +
 `PageHeader` + `Footer` with one h1 per page. Canonical files are
 copied byte-for-byte into `starter/` by `scripts/sync-starter.mjs`
-(`npm run starter:sync`): the 51 single files (`tokens/tokens.json`,
+(`npm run starter:sync`): the 52 single files (`tokens/tokens.json`,
 `dist/tokens.css`, `sd.config.js`, `astro.config.mjs`,
 `scripts/assemble-tokens.mjs`, `scripts/contrast.mjs`,
-`scripts/audit.mjs`, `docs/definition-of-done.md`,
+`scripts/audit.mjs`, `scripts/check-site.mjs`, `docs/definition-of-done.md`,
 `docs/governance.md`,
 `docs/browser-tests.md`,
 `docs/site-quality.md`,
@@ -94,7 +94,7 @@ copied byte-for-byte into `starter/` by `scripts/sync-starter.mjs`
 `src/pages/templates/404.astro`,
 `docs/templates/404-guide.md`) plus every file in
 `src/components/ui/`, `src/components/patterns/`, and `src/sections/` plus the 44
-generated cards in `docs/components/` — 139 files at this sync (51
+generated cards in `docs/components/` — 140 files at this sync (52
 single files + 27 UI + 7 patterns + 10 sections + 44 cards, including
 the marketing, content, form, data-list, and 404 template routes and their docs cards, the portable audit
 script, and the definition-of-done checklist).
@@ -454,7 +454,7 @@ Composition rules:
 - Sample copy is labelled and replaced before publishing. Recipes are
   catalog category `section` (44 catalog entries total: 27 UI + 7
   patterns + 10 sections, 44 `docs/components/` cards) and the starter
-  sync includes `src/sections/` (139 synced files, including the
+  sync includes `src/sections/` (140 synced files, including the
   marketing, content, form, and data-list template pages and their docs cards plus the audit script and
   definition-of-done checklist — see Page templates).
 
@@ -483,7 +483,7 @@ Ash Woodworking sample copy; agent card
 `## 404 / error page template` below). They are page templates, not
 components: the catalog is 44 components / 45 files
 (44 `docs/components/` cards; the error-state card was regenerated
-for the widened `headingLevel`), the starter sync is 139 files (51 single incl. `docs/forms.md`, `docs/loading.md`, `docs/alerts.md`, `docs/theming.md`, `docs/icons.md`, and `docs/navigation.md`, `docs/table.md`, `docs/brand.md`, `docs/imagery.md`, `docs/data-viz.md`, `docs/content-primitives.md`, `docs/governance.md`, `docs/browser-tests.md`, `docs/site-quality.md` + 9 public brand assets, the audit script + definition-of-done checklist +
+for the widened `headingLevel`), the starter sync is 140 files (52 single incl. `docs/forms.md`, `docs/loading.md`, `docs/alerts.md`, `docs/theming.md`, `docs/icons.md`, and `docs/navigation.md`, `docs/table.md`, `docs/brand.md`, `docs/imagery.md`, `docs/data-viz.md`, `docs/content-primitives.md`, `docs/governance.md`, `docs/browser-tests.md`, `docs/site-quality.md` + 9 public brand assets, the audit script, the built-site check script (`scripts/check-site.mjs`) + definition-of-done checklist +
 27 UI + 7 patterns + 10 sections + 44 cards), and both the root
 and starter builds are 8 pages (`/`, `/design`, `/sections`,
 `/templates/content`, `/templates/form`, `/templates/data-list`,
@@ -622,11 +622,12 @@ fieldset `About you` (Name required `autocomplete=name`; Email
 address required `type=email` `autocomplete=email`; Phone
 (optional) `type=tel` `autocomplete=tel` with help "Only if you
 prefer a call."), a hairline divider, then fieldset `Your project`
-(Topic required `Select` with the empty-value placeholder
-`Choose a topic` plus Built-in furniture / Tables and seating /
-Repairs / Something else and help "Pick the closest match.";
-Budget (optional) `Select` with placeholder
-`Select a range (optional)` plus Under $500 / $500–1,500 / Over
+(Topic required `Select` with `placeholder="Choose a topic"` (one
+leading empty-value option) plus Built-in furniture / Tables and
+seating / Repairs / Something else and help "Pick the closest
+match."; Budget (optional) `Select` with
+`placeholder="Select a range (optional)"` plus Under $500 /
+$500–1,500 / Over
 $1,500 / Not sure yet; Message required `Textarea rows={6}` with
 help "Size, quantity, wood species, and deadline help us quote
 faster."), then actions (primary submit `Send request` plus a
@@ -666,8 +667,12 @@ Validation and feedback contract:
   form, and shows the success block.
 - Conventions: required fields carry the component asterisk plus
   the visible required note; optional labels say `(optional)`;
-  every required/optional `Select` starts with an empty-value
-  placeholder option; the submit button is never disabled. Status
+  every required/optional `Select` passes the `placeholder` prop for
+  its one leading empty-value option (never a second manual empty
+  option); native date/time/file fields use `Input` types `date` /
+  `time` / `datetime-local` / `file` with visible label/help and no
+  custom picker or upload widget (see `docs/forms.md`); the submit
+  button is never disabled. Status
   colour is semantic-only and never colour alone: error/success
   roles pair an icon (WarningCircle / Check) with a visible status
   word, using `status-error-soft`/`status-error-strong` and
@@ -869,8 +874,11 @@ text, so the band inverses in dark mode from the same token pair;
 labelled “Quick start commands”), copy-in set, facts list, and a `/design`
 button whose focus ring flips to `var(--paper)` on the band) → Browse
 index (`#index`: numbered real-link rows — Foundations, Primitives,
-Patterns, Accessibility — to `/design#lab-color`, `/design#lab-index`,
-and `/design#lab-focus`, with fast/ease-out hover-arrow motion) → Why
+Patterns, Accessibility, Section recipes, Page templates — to
+`/design#lab-color`, `/design#lab-buttons`, `/design#lab-breadcrumbs`,
+`/design#lab-focus`, `/sections`, and `/templates/marketing`, with
+fast/ease-out hover-arrow motion; the footer links the lab, sections,
+all five templates, and back to top) → Why
 essay (`#why`) → `Footer`. Layout is editorial split rows (10rem label
 column, hairline-ruled content column, sticky labels on desktop); every
 grid collapses to one column at 56rem (`--layout-breakpoint-md`) with labels static and the
@@ -991,13 +999,13 @@ add their own guarded transitions on the same bounded scale only where
 | Card | `ui/Card.astro` | raised paper, 2px ink border, 12px radius, hard offset shadow; optional eyebrow/title; `lift` opts into `.ds-lift`; `as` defaults `article`, `headingLevel` defaults `3`; title at the h3 role, eyebrow at the eyebrow role |
 | Badge / Tag | `ui/Badge.astro` | accent (coral tint) / neutral (quiet role) / outline (strong line); all with 2px ink borders and hard offset shadow; tag = Badge + leading icon |
 | Icon | `ui/Icon.astro` | Phosphor wrapper, curated bounded set of 60 semantic names across six job groups (Navigation 12, Actions & controls 21, Content & media 6, Connection & account 10, Status & feedback 7, Data & commerce 4; 17 original + 43 new), explicit static imports/map, Props unchanged (`name`, `size` default 20, `label`), inherits `currentColor`, single Regular weight, size ladder 14/16/18/20/24 (+ dense 12 in Badge/Table), SPDX MIT / Phosphor 2.1.0; decorative `aria-hidden` by default, `label` gives `role="img"` `aria-label`; see `docs/icons.md` and `docs/components/icon.md` |
-| Input / Textarea / Select | `ui/Input.astro` etc. | label + help + error contract, `aria-invalid` / `aria-describedby`, native keyboard behavior; hairline borders, strong hover/focus; error border/text in `status-error-strong` (error hover/focus keeps the status border; required asterisk stays `accent-strong`); label, control, help, and error text at body-sm role sizes |
+| Input / Textarea / Select | `ui/Input.astro` etc. | label + help + error contract, `aria-invalid` / `aria-describedby`, native keyboard behavior; hairline borders, strong hover/focus; error border/text in `status-error-strong` (error hover/focus keeps the status border; required asterisk stays `accent-strong`); label, control, help, and error text at body-sm role sizes; `Select` `placeholder` prop renders one leading empty-value option (required invalid until a real choice, optional clearable, never a second manual empty option); native date/time/file fields are `Input` types with visible label/help (see `docs/forms.md`) |
 | Checkbox | `ui/Checkbox.astro` | quiet native checkbox for multi-select/consent in a full-row 44px label target (20px visual box); `label`/`name` required, `indeterminate` sets the native `input.indeterminate` property via a small initializer script (the only JS in the controls); help/error linked via `aria-describedby` + `aria-invalid` (error replaces help, `status-error-strong`); checked accent fill with an `accent-ink` check, dash when indeterminate; no role override, no transitions; card `docs/components/checkbox.md` |
 | RadioGroup | `ui/RadioGroup.astro` | native radios in a `fieldset`/`legend` for exactly one choice from 2–7 options; `legend`/`name`/`options` (`RadioOption[]` with optional `description`/`disabled`) required; each option row is 44px with a 20px circle, per-option descriptions and group help/error merged onto every radio via `aria-describedby` (`aria-invalid` on all when error); arrow keys native, no JS, no transitions; card `docs/components/radio-group.md` |
 | Switch | `ui/Switch.astro` | native `<input type="checkbox" role="switch">` for immediate on/off settings only (label/help left, 44×24 track right, full-row 44px target); `label`/`name` required; checked accent track with `accent-ink` thumb translated right; help/error linked as Checkbox; never a button switch, never for submit-dependent forms (use Checkbox); card `docs/components/switch.md` |
 | Spinner | `ui/Spinner.astro` | quiet hairline ring for short inline/standalone waits; `size` sm/md/lg (default md: 1/1.5/2rem), optional `label` — decorative `aria-hidden` by default, or `role="status"` with a visually hidden label; 2px `border` ring with `accent-strong` top arc, spin `calc(var(--motion-duration-slow) * 4)`, static under reduced motion; card `docs/components/spinner.md` |
 | Skeleton | `ui/Skeleton.astro` | static hairline placeholders preserving layout; `variant` text/block/circle, `lines` (default 1: 100/85/70% widths), optional `label` — decorative `aria-hidden` by default or `role="status"`; `paper-raised`/`border` shapes (block 6rem `radius-card`, circle 2.5rem `radius-pill`), no animation/shimmer ever; card `docs/components/skeleton.md` |
-| Progress | `ui/Progress.astro` | quiet linear bar; `label` required, `value` 0–100 clamped determinate or omitted indeterminate, `showValue` default true; `role="progressbar"` named by the visible label (`aria-labelledby`), `aria-valuemin`/`max`/`now` only when determinate, no live region; hairline track, accent fill, determinate transition slow/ease-out, indeterminate slide `calc(var(--motion-duration-slow) * 8)`; card `docs/components/progress.md` |
+| Progress | `ui/Progress.astro` | quiet linear bar; `label` required, `value` 0–100 clamped determinate or omitted indeterminate, `showValue` default true; `role="progressbar"` named by the visible label (`aria-labelledby`), `aria-valuemin`/`max`/`now` only when determinate, no live region; hairline track, accent fill, determinate transform scaleX transition slow/ease-out, indeterminate slide `calc(var(--motion-duration-slow) * 8)`; card `docs/components/progress.md` |
 | Nav | `ui/Nav.astro` | semantic list, `aria-current="page"` takes the strong underline |
 | Table | `ui/Table.astro` | native semantic table in a labelled focusable scroll region (`role=region`, `tabindex=0`, named by caption id; wide >4 visible columns `min-width: 40rem`); sortable columns via header buttons with `aria-sort` on the active header only + hidden polite sort status; `Column` `align: 'start'\|'end'` + `tabular`; optional `selectable` native checkbox column (`rowIdKey`/`selected`, select-all indeterminate, `ds:table-select`); optional `rowActions` trailing quiet per-row Menu (`ds:table-action`); loading/empty/error compose around it; body and caption at body-sm, `th` labels at the eyebrow role (uppercase); guide `docs/table.md` |
 | Modal | `ui/Modal.astro` | native `<dialog>` (platform focus trap + Escape); `[data-modal-open]` triggers, backdrop click closes; hairline panel (`--layout-container-form` width), soft shadow; title at the h3 role |
@@ -1212,7 +1220,7 @@ states); catalog cards are `docs/components/spinner.md`,
   (`aria-labelledby`); `aria-valuemin`/`max`/`now` appear only when
   determinate, and the visible percent is `aria-hidden`. Quiet
   hairline track (0.5rem, `paper-raised`) with an accent fill:
-  determinate width transitions on slow/ease-out; the indeterminate
+  determinate transform (scaleX) transitions on slow/ease-out; the indeterminate
   segment slides `calc(var(--motion-duration-slow) * 8)` ease-out.
   Under reduced motion the transition and slide are removed, leaving
   a static fill parked at `translateX(30%)`. There is no live region
@@ -1307,7 +1315,7 @@ Nine local public assets ship in `public/` (no external requests, no new tokens/
 | `public/og-card.svg` | 1200×630 | Editable vector master of the share card |
 | `public/og-card.png` | 1200×630 | Raster share image (the default `image` prop) |
 
-The OG card is an editorial paper card: paper ground, 2px ink keyline inset 36px, eyebrow `PORTABLE DESIGN SYSTEM · V1.2`, headline “Warm paper, plum ink, and a little punch.”, supporting line, the coral/periwinkle/mint swatch trio beside the `Trio + Punch` wordmark, and the large punch dot tile; default alt text is `Trio + Punch — warm paper, plum ink, and a little punch.` (`imageAlt`). To adapt, edit `og-card.svg` copy and re-render the PNG at 1200×630.
+The OG card is an editorial paper card: paper ground, 2px ink keyline inset 36px, eyebrow `PORTABLE DESIGN SYSTEM` (version-free, so the shared card never goes stale between releases), headline “Warm paper, plum ink, and a little punch.”, supporting line, the coral/periwinkle/mint swatch trio beside the `Trio + Punch` wordmark, and the large punch dot tile; default alt text is `Trio + Punch — warm paper, plum ink, and a little punch.` (`imageAlt`). To adapt, edit `og-card.svg` copy and re-render the PNG at 1200×630.
 
 `src/layouts/Base.astro` owns the head with metadata defaults: props `title` (default `Trio + Punch — Design system`), `description` (default `Warm paper, plum ink, and a little punch. A portable, accessible design system built on semantic tokens.`), `lang` (`en`, rendered as `<html lang={lang}>`), `canonical` (optional), `image` (`/og-card.png`), `imageAlt`, `siteName` (`Trio + Punch`), `type` (`website`), `themeColorLight`/`themeColorDark` (token-derived from `tokens/tokens.json` — no literal colour values in Base), `imageWidth` 1200, `imageHeight` 630, and the legacy `dark` seed. URL policy is absolute-only: `absoluteUrl` resolves values with `new URL(value, Astro.site)` when a site is configured (`site` in `astro.config.mjs`) or `new URL(value)` on their own, accepts only `http:`/`https:` results, and otherwise emits no canonical/image tags — never a bare relative path, never a localhost/development origin. Tag order: charset, viewport, `color-scheme`, the unchanged blocking pre-paint theme script, `<title>`, description, conditional canonical, two `theme-color` metas (light/dark media), favicon/manifest icon links (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `site.webmanifest`), OG tags (`og:type`, `og:site_name`, `og:title`, `og:description`), then the conditional image set (`og:url`, `og:image`, `og:image:width`, `og:image:height`, `og:image:alt`) and conditional Twitter set (`twitter:card` `summary_large_image`, title, description, image, image alt) only when the image URL resolves — so without a configured site, built pages carry no `og:image`/`twitter:card`.
 
@@ -1721,8 +1729,8 @@ SemVer + release when ready + human changelog):
   `npm run tokens:build` (if tokens changed), `npm run contrast`
   80/80, `npm run smoke` 190/190, `npm run test:browser` 23/23,
   `npm run catalog:check`
-  44 components / 45 files, `npm run starter:check` 139 files
-  (51 single, 27 UI, 7 patterns, 10 sections, 44 cards),
+  44 components / 45 files, `npm run starter:check` 140 files
+  (52 single, 27 UI, 7 patterns, 10 sections, 44 cards), `npm run check:site` (8 pages, 0 findings),
   `npm run audit` 53 files 0/0, `npm run audit:starter` 54
   files 0/0, root and starter `astro build` 8 pages each,
   `npm run doctor` clean, homepage facts `27 primitives ·
@@ -1816,7 +1824,7 @@ verifies both controls are reached, the dialog stays open/modal,
 Escape closes, and focus returns to the trigger. Manual keyboard,
 assistive-technology, 200% zoom, and touch checks remain required.
 The harness and tests are not synced to the starter; only the guide
-`docs/browser-tests.md` is synced (starter: 139 files, 51 single),
+`docs/browser-tests.md` is synced (starter: 140 files, 52 single),
 with a portable recipe for generated sites. Smoke covers this
 contract with four checks (browser harness contract / browser
 interaction coverage / browser visual snapshots / browser docs and
@@ -1828,13 +1836,14 @@ changed for the browser suite.
 Generated-site quality is the automated gates in
 `docs/definition-of-done.md` plus, when available, the Impeccable detector
 and critique recorded with the scorecard in `docs/site-quality.md`
-(synced into the starter; 139 files, 51 single). The critique scores
+(synced into the starter; 140 files, 52 single). The critique scores
 Nielsen's 10 heuristics 0–4 each (`/40` when all 10 are scored; `n/a` only
 with a one-line reason, renormalised to `4 × scored` and banded by
 percentage — 90%+ Excellent, 70%+ Good, 50%+ Acceptable, 30%+ Poor,
 below 30% Critical; raw /40 ranges 36–40, 28–35, 20–27, 12–19, 0–11),
 with findings at P0 blocking / P1 major / P2 minor /
 P3 polish. The workflow is `npm run audit` (0 errors) → `npm run build`
+→ `npm run check:site` (built-site check, 0 findings)
 → `npm run contrast` when colour changed; `npx impeccable detect src/`
 plus a URL scan against the dev server when available; triage every
 finding genuine/false-positive/exempt; a manual/browser pass (360px, 200%
@@ -1844,8 +1853,9 @@ not for every nit. Deliberate Trio + Punch detector flags — `cream-palette`
 (paper `#fbf8f5`, 80/80 contrast), `overused-font` (Inter body only, closed
 Bricolage/Inter pair), `tight-leading` (display/h1/h2 roles only),
 `kicker-above-heading` (one PageHeader/hero eyebrow only), short-eyebrow
-`all-caps-body`, and the system-level `Progress` width transition — are
-narrow exemptions recorded once, never silenced in system files. Benchmark
+`all-caps-body` are narrow exemptions recorded once, never silenced in
+system files. `Progress` animates `transform: scaleX(...)` (not width),
+so a `layout-transition` hit is a genuine defect, not an exemption. Benchmark
 runs record critique and detector evidence separately in
 `benchmarks/rubric.md` Section F; a genuine P0/P1 enters the tweak list
 and drives `NEEDS WORK` there without folding into B/10, C/10, or D/8.
@@ -1902,8 +1912,9 @@ pass is recorded as an unrun check, never as coverage.
   `npm run audit` (portable source audit over `src/`; 53 files, 0 errors/0 warnings) ·
   `npm run audit:starter` (the same audit over `starter/`; 54 files, 0 errors/0 warnings) ·
   `node scripts/contrast.mjs` (80/80 AA: 48 text pairs at 4.5:1 resting + hover, light + dark, incl. 18 status pairs, muted/accent-strong on paper-raised, inverse paper on ink, paper on status-error-strong, plus 32 chart pairs at 3:1 for the 8 data roles on paper/paper-raised)
+  `npm run check:site` (portable built-site check over `build/`; 8 pages, 0 findings) ·
   `npm run starter:sync` (copy canonical files into `starter/`) ·
-  `npm run starter:check` (verify `starter/` copies byte-for-byte; 139 files (51 single) incl. `docs/forms.md`, `docs/loading.md`, `docs/alerts.md`, `docs/theming.md`, `docs/icons.md`, and `docs/navigation.md`, `docs/table.md`, `docs/brand.md`, `docs/imagery.md`, `docs/data-viz.md`, `docs/content-primitives.md`, `docs/governance.md`, `docs/browser-tests.md`, `docs/site-quality.md` + 9 public brand assets, the marketing, content, form, data-list, and 404 template routes + docs cards, the audit script, and the checklist) ·
+  `npm run starter:check` (verify `starter/` copies byte-for-byte; 140 files (52 single) incl. `docs/forms.md`, `docs/loading.md`, `docs/alerts.md`, `docs/theming.md`, `docs/icons.md`, and `docs/navigation.md`, `docs/table.md`, `docs/brand.md`, `docs/imagery.md`, `docs/data-viz.md`, `docs/content-primitives.md`, `docs/governance.md`, `docs/browser-tests.md`, `docs/site-quality.md` + 9 public brand assets, the marketing, content, form, data-list, and 404 template routes + docs cards, the audit script, the built-site check script, and the checklist) ·
   `npm run test:browser` (browser tests, 23/23: 15 interactions + 8 visual baselines; zero-dependency Chrome/CDP harness, Node 22+ and Chrome/Chromium, `CHROME_PATH` override; regenerate baselines with `npm run test:browser:update` and review diffs) ·
   `npm run catalog:build` (generate `components.json` +
   `docs/components/` agent cards from `catalog/components.meta.json`
@@ -3186,3 +3197,21 @@ no preview pages, no `PreviewTrio` layout, no `preview-trio.css`.
 - **Benchmark evidence.** `benchmarks/rubric.md` Section F records Impeccable critique and detector evidence separately from B/10, C/10, and D/8 (no combined score); a genuine P0/P1 enters the Section E tweak list and drives `NEEDS WORK`. Aspiration (not a gate): critique ≥70% (Good band; equivalent to ≥28/40 only when all ten heuristics are scored) with zero genuine P0/P1. `benchmarks/README.md` points at Section F and the guide.
 - **Wiring.** `AGENT_PLAYBOOK.md` read-first + hard rule, `docs/definition-of-done.md` Impeccable step, README/starter README/DESIGN docs lists, and `docs/governance.md` gate counts point at the guide; smoke's governance docs-and-starter-sync check now also asserts the guide's required content, rubric Section F, and starter parity (still 190 checks, no new check added).
 - **Gates:** smoke 190/190 PASS; contrast 80/80 (`contrast: all 80 spot-checks pass AA`); root audit PASS (53 files, 0 errors / 0 warnings); starter audit PASS (54 files, 0/0); catalog in sync (44 components / 45 files); starter sync/check 139 files (51 single, 27 UI, 7 patterns, 10 sections, 44 cards) in sync; root build 8 pages; starter build 8 pages; browser tests 23/23 PASS unchanged (docs-only change, no built-output change); `./node_modules/.bin/impeccable doctor` clean (no drift found). No shipped runtime/token/component code changed; root-only scripts/smoke.mjs and scripts/sync-starter.mjs updated (plus docs and synced starter docs).
+
+## Verification — Wave 2 UI bundle (recorded 2026-12-19)
+
+Wave 2 UI bundle (beads b01 + vxm + p5g), uncommitted on `main`:
+
+- **b01 Select placeholder + native date/file guidance.** `Select` gains a `placeholder` prop rendering one leading empty-value option (never disabled, never a second manual empty option; required invalid until a real choice, optional clearable). The form template (Topic / Budget) and the lab (Role / Plan) migrate to the prop with identical visible copy; `docs/forms.md` documents the prop and adds a native date/time/file section (`Input` types with label/help/`autocomplete`/`accept`/`required`, multipart + server-side validation, no custom upload widget). Playbook chooser + Forms rule updated; catalog regenerated (Select card only).
+- **vxm showcase discoverability.** Lab header brand label is `Trio + Punch` (false permanent current removed from Buttons), a `Lab sections` jump nav sits under the PageHeader, and the lab footer links section recipes + the marketing template. Homepage browse rows 02/03 point at `/design#lab-buttons` / `/design#lab-breadcrumbs`, rows 05/06 link `/sections` and `/templates/marketing`, and the footer links sections plus all five templates.
+- **p5g OG card version label.** Share-card eyebrow is now `PORTABLE DESIGN SYSTEM` with no `V1.2` stamp (`build-assets.mjs` regenerated; only `og-card.svg`/`og-card.png` changed, the other 7 brand assets byte-identical); `docs/brand.md` updated to match.
+- **Gates:** root build 8 pages; starter build 8 pages; smoke 190/190 PASS (existing checks extended, no new check); contrast 80/80 (`contrast: all 80 spot-checks pass AA`); audit root PASS (53 files, 0 errors / 0 warnings), starter PASS (54 files, 0/0); catalog in sync (44 components / 45 files); starter sync/check 139 files (51 single) in sync.
+- **Browser:** `--update-snapshots` then normal run 23/23 PASS (15 interactions + 8 visual baselines, Chrome 159). Baselines actually changed (3): `lab-tabs-light`, `lab-tabs-dark`, `lab-table-light` (`darwin-chrome159`) — the sticky lab header now reads `Trio + Punch` in the scrolled captures. Byte-identical on regen (5): `home-light`, `home-dark`, `home-mobile-light` (new rows/footer below the fold), `form-template-light`, `form-template-dark` (placeholder migration renders identical HTML).
+- **Impeccable:** `doctor` clean (no drift); `detect src` shows only the expected 2 pre-existing warnings (`Progress` layout-transition, `Checkbox` side-tab — neither in this bundle).
+
+## Verification — Wave 2 detector cleanup and built-site check (recorded 2026-12-19)
+
+- **Progress transform (tot).** The determinate fill is full-width and animates `transform: scaleX(var(--ds-progress-scale, 0))` (origin left center) on `var(--motion-duration-slow)`/`var(--motion-ease-out)`; `--ds-progress-scale` is `clamped / 100` and is set only when determinate. Indeterminate keeps the 40% sliding segment (`transform: none` plus the slide animation). Reduced motion removes the transition/slide: determinate jumps straight to its value, indeterminate parks at `translateX(30%)`. `docs/loading.md` and `docs/site-quality.md` updated (the `layout-transition` (Progress) exemption row is removed; width transitions are genuine defects).
+- **Checkbox checkmark (tot).** The checked `::after` is now a 0.625rem `clip-path` polygon in `var(--accent-ink)` centred with `translate(-50%, -50%)` — no `border-right`/`border-bottom`, so the detector `side-tab` hit is gone. The indeterminate dash now also carries `clip-path: none;`, so checked+indeterminate renders a clean dash with no leftover checkmark clip.
+- **Built-site check (tot).** New zero-dependency `scripts/check-site.mjs` exporting `checkSite({ root, dist, base })` plus a CLI (`--root/--dist/--base/--json/--help`, exit 0/1/2): `missing-lang`, `missing-title`, `missing-description`, `h1-count`, `missing-main`, `missing-skip-link`, `duplicate-id`, `img-alt`, `unlabeled-control`, `broken-link`. Wired as `check:site` in root and starter `package.json`, in CI (after build, before smoke) and deploy (with `--base /trio-and-punch`), and documented in `docs/definition-of-done.md` (Portable built-site check plus gate step 3). Starter sync is now 140 files (52 single incl. `scripts/check-site.mjs`).
+- **Gates:** root build 8 pages; contrast 80/80 (`contrast: all 80 spot-checks pass AA`); audit root PASS (53 files, 0/0), starter PASS (54 files, 0/0); catalog in sync (44 components / 45 files); browser tests 23/23 PASS with no baseline bytes changed (normal run; the new Checkbox glyph does not appear in the 8 captures); `impeccable detect src` 0 warnings (exit 0, no output); `impeccable doctor` clean (no drift). Smoke 190/190 PASS (the existing governance check is extended with the built-site assertions; the root `build/` assertion is removed so smoke passes without a prebuilt build directory, with synthetic broken/valid, commented-title, `--base` mismatch, and design-lab h1 fixtures retained and extended, plus a Progress guard that meta/catalog/card must not contain “width transition”). Check-site root 8 pages 0 errors PASS and starter 8 pages 0 errors PASS (`npm run check:site -- --root starter` runs in CI after the starter build); comment masking is included (markup inside HTML comments no longer counts, including for `<title>`), `decodeEntities` guards finite, non-negative code points up to `0x10FFFF`, `--base` requires the prefix on root-relative URLs, the design-lab page `design/index.html` requires at least one h1 while exempt from exact-one, and srcset data URIs are not split on their commas. Review fixes in the same pass: Progress catalog text now reads “stops the slide and transform transition” (regenerated `components.json` and Progress card), the Checkbox indeterminate reset above, Footer links wrap (`flex-wrap: wrap; row-gap: 0.5rem; align-items: center;`), and Select filters any empty-value option out of `options` when `placeholder` is set.

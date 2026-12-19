@@ -61,13 +61,13 @@ import Progress from '../components/ui/Progress.astro';
 <Progress label="Checking availability" />
 ```
 
-`label` is required and always visible. `value` from 0 to 100 makes the bar determinate; anything else (omitted, undefined, or not finite) makes it indeterminate. The visible percent shows by default on determinate bars and can be turned off with `showValue={false}`. The track is a quiet hairline pill on raised paper with an accent fill: determinate width transitions on the slow motion pair, and the indeterminate segment slides along the track.
+`label` is required and always visible. `value` from 0 to 100 makes the bar determinate; anything else (omitted, undefined, or not finite) makes it indeterminate. The visible percent shows by default on determinate bars and can be turned off with `showValue={false}`. The track is a quiet hairline pill on raised paper with an accent fill: the determinate fill animates a transform scale (`scaleX`) on the slow/ease-out pair, and the indeterminate segment slides along the track.
 
 ## Motion and reduced motion
 
 The loading context is the only place motion auto-loops, because the wait is genuinely in progress. Durations are derived from the slow motion token with no raw millisecond literals in component code: the Button and Spinner spin runs `calc(var(--motion-duration-slow) * 4) linear infinite`, and the indeterminate progress slide runs `calc(var(--motion-duration-slow) * 8) var(--motion-ease-out) infinite`.
 
-Under `prefers-reduced-motion: reduce`, every loop stops and a static indicator remains visible: the Button and Spinner rings freeze in place, the indeterminate progress fill parks partway along the track, and the determinate width transition is removed so the fill jumps straight to its value. The theme safety net also zeroes the motion-duration tokens under reduced motion, so derived durations collapse with them. Skeleton never animates in any mode. No auto-loop exists outside a loading context.
+Under `prefers-reduced-motion: reduce`, every loop stops and a static indicator remains visible: the Button and Spinner rings freeze in place, the indeterminate progress fill parks partway along the track, and the determinate transform transition is removed so the fill jumps straight to its value. The theme safety net also zeroes the motion-duration tokens under reduced motion, so derived durations collapse with them. Skeleton never animates in any mode. No auto-loop exists outside a loading context.
 
 ## Accessibility and announcements
 

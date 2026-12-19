@@ -599,7 +599,7 @@ focus, and never invents progress.
   with no raw millisecond literals. Under `prefers-reduced-motion:
   reduce` every loop stops — the ring freezes, the indeterminate fill
   parks partway along the track (`translateX(30%)`), and the
-  determinate width transition is removed — leaving a static visible
+  determinate transform transition is removed — leaving a static visible
   indicator plus the same words. The global safety net zeroes the
   motion-duration tokens under reduced motion. Skeleton declares no
   animation at all, so it needs no guard.

@@ -34,7 +34,6 @@ const navItems = [
 ];
 
 const topicOptions = [
-  { value: '', label: 'Choose a topic' },
   { value: 'built-in-furniture', label: 'Built-in furniture' },
   { value: 'tables-and-seating', label: 'Tables and seating' },
   { value: 'repairs', label: 'Repairs' },
@@ -42,7 +41,6 @@ const topicOptions = [
 ];
 
 const budgetOptions = [
-  { value: '', label: 'Select a range (optional)' },
   { value: 'under-500', label: 'Under $500' },
   { value: '500-1500', label: '$500–1,500' },
   { value: 'over-1500', label: 'Over $1,500' },
@@ -101,11 +99,11 @@ const formId = 'form-template';
               <fieldset class="ds-form-template__group ds-stack">
                 <legend class="ds-type-h3 ds-form-template__legend">Your project</legend>
                 <div class="ds-form-template__field">
-                  <Select label="Topic" name="topic" id={`${formId}-topic`} options={topicOptions} required help="Pick the closest match." />
+                  <Select label="Topic" name="topic" id={`${formId}-topic`} options={topicOptions} placeholder="Choose a topic" required help="Pick the closest match." />
                   <p class="ds-type-body-sm ds-form-template__error" id={`${formId}-topic-error`} hidden></p>
                 </div>
                 <div class="ds-form-template__field">
-                  <Select label="Budget (optional)" name="budget" id={`${formId}-budget`} options={budgetOptions} />
+                  <Select label="Budget (optional)" name="budget" id={`${formId}-budget`} options={budgetOptions} placeholder="Select a range (optional)" />
                 </div>
                 <div class="ds-form-template__field">
                   <Textarea label="Message" name="message" id={`${formId}-message`} rows={6} required help="Size, quantity, wood species, and deadline help us quote faster." />

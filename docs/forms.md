@@ -83,14 +83,40 @@ provides them.
 - Keep labels persistent; never use a placeholder as the only label.
 - Mark requirements one way per form: "Fields marked * are required."
   at the top, or label optional fields "(optional)". Do not mix both.
-- Give a Select an empty-value placeholder option ("Choose…") so a
-  required select can be left unanswered and validated.
+- Give a Select a `placeholder` ("Choose…") so a required select can
+  be left unanswered and validated. The `placeholder` prop renders one
+  leading empty-value option; never add a second empty option by hand.
+  A required Select is invalid until a real choice is made; an optional
+  Select stays clearable back to its placeholder.
+
+```astro
+<Select label="Topic" name="topic" placeholder="Choose a topic" required
+  options={[{ value: 'repairs', label: 'Repairs' }]} />
+```
 - Offer one primary submit and a secondary action beside it. Never
   disable the submit button as the only feedback for invalid input.
 - Set `autocomplete` values (`email`, `name`, …) on fields that ask
   for well-known data.
 - Keep targets at 44px (`2.75rem`) and let the layout wrap cleanly at
   360px. Wrap calm groups in the quiet voice (`data-voice="quiet"`).
+
+## Native date, time, and file inputs
+
+Use `Input` with the native picker types; there is no custom date or
+upload widget and no new token.
+
+- `type="date"`, `type="time"`, or `type="datetime-local"` with a visible
+  label and help text; set `autocomplete` where it fits (for example
+  `autocomplete="bday"` for a birth date) and `required` when the value
+  must be given. The browser's native picker controls keyboard and
+  assistive-technology behaviour, so keep them.
+- `type="file"` with a visible label and help text, an `accept`
+  attribute naming the allowed types, and `required` when a file must
+  be supplied. The form needs `enctype="multipart/form-data"`; validate
+  type and size again on the server — the client hint is not proof.
+- No custom upload widget or dropzone, no hidden labels, and no
+  placeholder-as-label. Native date, time, and file controls are
+  intentionally quiet and standard, like every other field here.
 
 ## Validation and error summary
 

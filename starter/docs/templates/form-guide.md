@@ -26,9 +26,16 @@ publishing, then remove the notice once real content is in place.
   component with label, help text where useful, and stable ids prefixed `form-template-`.
 - Required convention: the visible note says fields marked * are required, required
   fields carry the component asterisk, and optional fields are labelled (optional).
-- Select placeholders: Topic starts with an empty-value option labelled Choose a topic;
-  Budget starts with Select a range (optional). The placeholder is never submitted as
-  an answer, and the required Topic constraint enforces a real choice.
+- Select placeholders: Topic passes `placeholder="Choose a topic"` and Budget passes
+  `placeholder="Select a range (optional)"`, each rendering one leading empty-value
+  option — never add a second manual empty option. The placeholder is never submitted
+  as an answer, and the required Topic constraint enforces a real choice.
+- Native date, time, and file fields (when a form needs them) use `Input` with
+  `type="date"`, `type="time"`, `type="datetime-local"`, or `type="file"`, a visible
+  label and help text, `autocomplete` where it fits (for example `bday`), and
+  `required`; file fields add `accept`, and the `<form>` carries
+  `enctype="multipart/form-data"`, with server-side type/size validation. No custom upload widget or dropzone — see
+  `docs/forms.md`.
 - Actions: primary Button submits with label Send request; secondary Button links to
   the mail address with label Email us instead. The submit button is never disabled.
 - Field ids are prefixed with `formId` (`form-template`) and are unique to a single

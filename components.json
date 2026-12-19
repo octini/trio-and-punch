@@ -1377,7 +1377,7 @@
         "aria-valuemin/max/now only when determinate; indeterminate omits value attributes",
         "No live region on Progress to avoid announcement spam",
         "Visible percent is aria-hidden; label and text carry meaning beyond colour",
-        "prefers-reduced-motion stops the slide and width transition with a static fill"
+        "prefers-reduced-motion stops the slide and transform transition with a static fill"
       ],
       "useFor": [
         "Uploading or saving with a known percentage",
@@ -1511,7 +1511,7 @@
       "category": "ui",
       "importPath": "src/components/ui/Select.astro",
       "importStatement": "import Select from '../components/ui/Select.astro';",
-      "summary": "A labelled native dropdown for choosing one value from a fixed option set, with the same help and error contract as Input.",
+      "summary": "A labelled native dropdown for choosing one value from a fixed option set, with the same help and error contract as Input. The optional `placeholder` prop renders one leading empty-value option (never disabled, never a second manual empty option): a required Select stays invalid until a real choice, an optional Select stays clearable.",
       "props": [
         {
           "name": "label",
@@ -1532,6 +1532,11 @@
           "name": "options",
           "type": "Option[]",
           "required": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false
         },
         {
           "name": "value",
@@ -1571,7 +1576,8 @@
         "disabled",
         "error",
         "help",
-        "preset value"
+        "preset value",
+        "placeholder"
       ],
       "states": [
         "hover",
@@ -1594,7 +1600,8 @@
         "Error border and text use status-error-strong; asterisk and focus ring stay accent-strong"
       ],
       "useFor": [
-        "Fixed choice sets such as sort order, size, or region"
+        "Fixed choice sets such as sort order, size, or region",
+        "A choice that must start empty: pass `placeholder` instead of prepending a manual empty option"
       ],
       "avoid": [
         {
@@ -1606,7 +1613,7 @@
           "reason": "Use Menu to run actions; Select submits a value with the form."
         }
       ],
-      "example": "```astro\nimport Select from '../components/ui/Select.astro';\n<Select label=\"Sort by\" name=\"sort\" options={[{ value: 'newest', label: 'Newest first' }, { value: 'name', label: 'Name, A to Z' }]} value=\"newest\" />\n```",
+      "example": "```astro\nimport Select from '../components/ui/Select.astro';\n<Select label=\"Sort by\" name=\"sort\" placeholder=\"Choose a sort order\" options={[{ value: 'newest', label: 'Newest first' }, { value: 'name', label: 'Name, A to Z' }]} />\n```",
       "agentCard": "docs/components/select.md"
     },
     {

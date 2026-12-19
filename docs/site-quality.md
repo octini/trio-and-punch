@@ -119,8 +119,9 @@ recorded at P0–P3. Common genuine Trio + Punch findings:
 - **cramped-padding** — inspect the rendered wrapper before fixing; some
   hits are clamp false positives. Fix real tight wrappers only.
 - **layout-transition** — animating `width`/`margin` instead of
-  `transform`/`opacity`. The `Progress` component's width transition is a
-  known system-level item (below), not a page defect.
+  `transform`/`opacity` is a genuine defect. `Progress` now animates
+  `transform: scaleX(...)` on the slow/ease-out pair, so width
+  transitions are never a deliberate exemption.
 - **side-tab** / coloured border on rounded cards — punch is a full 2px ink
   frame, not an accent strip on one edge.
 - **marquee** / auto-loop tickers — banned; motion responds to the user.
@@ -152,7 +153,6 @@ exemption table below is the summary form of that record.
 | `tight-leading` | Display roles use tight leading | `display`/`h1`/`h2` roles only (1.05 / 1.15 / 1.2); body (1.6) and body-sm (1.55) are never tight | Design-system maintainer | Next minor release |
 | `kicker-above-heading` | One eyebrow above the page heading | A single meaningful eyebrow via `PageHeader`/hero only — never above every heading | Design-system maintainer | Next minor release |
 | `all-caps-body` | Eyebrow labels are uppercase | Short eyebrow labels only, never paragraph text | Design-system maintainer | Next minor release |
-| `layout-transition` (Progress) | `Progress` animates its fill width | Tracked system-level follow-up (design-system bead tracker); not a page-authored defect | Design-system maintainer | On fix-coordinating release |
 
 An exemption is a record, not a blanket check: it names the rule, the
 reason, the narrow scope, an owner, and a review date.

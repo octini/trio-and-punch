@@ -51,7 +51,7 @@
 - aria-valuemin/max/now only when determinate; indeterminate omits value attributes
 - No live region on Progress to avoid announcement spam
 - Visible percent is aria-hidden; label and text carry meaning beyond colour
-- prefers-reduced-motion stops the slide and width transition with a static fill
+- prefers-reduced-motion stops the slide and transform transition with a static fill
 
 ## Use for
 
