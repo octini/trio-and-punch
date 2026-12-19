@@ -84,8 +84,10 @@ The public site deploys from `main` via `.github/workflows/deploy.yml`
 to `https://octini.github.io/trio-and-punch/`. The workflow sets
 `DS_SITE=https://octini.github.io` and `DS_BASE=/trio-and-punch`, builds
 with `npm run build`, and deploys `build/` with the official GitHub Pages
-actions. `actions/configure-pages` attempts to enable Pages on the first
-run; if it does not, choose Settings → Pages → Source: GitHub Actions once.
+actions. Before the first deploy, enable Pages once in
+**Settings → Pages → Source: GitHub Actions** — a workflow token cannot
+create the Pages site itself. After enabling, run the workflow (or push
+to `main`) to publish.
 
 `astro.config.mjs` reads those optional variables. With neither set,
 `site` stays unset and `base` is `/`, so local dev, smoke checks, and
