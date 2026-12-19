@@ -1,0 +1,629 @@
+---
+// Combobox / autocomplete: one choice from a long known list (12+),
+// type-to-filter, restricted to listed (committed) values only —
+// unmatched typed text reverts. Editable type-to-filter model only
+// (no select-only mode). DOM focus stays in the text input; the
+// active option is virtual focus via aria-activedescendant.
+// Popup is quiet hairline (paper-raised, hairline border, card
+// radius, soft shadow, absolute so opening shifts no layout),
+// matching Menu and the hairline fields in both voices.
+// Progressive enhancement: a real native <select> renders server-side
+// and works with no JavaScript; the inline script upgrades it to the
+// combobox, keeping the select (sr-only, never display:none) as the
+// form submission store synced on commit. Remaining props (...rest)
+// forward to that native <select>; `class` merges onto the root.
+// Island contract (framework renderer): <Combobox client:load … />.
+import Icon from './Icon.astro';
+
+export interface ComboboxOption { value: string; label: string; disabled?: boolean; }
+
+export interface Props {
+  label: string;
+  name: string;
+  options: ComboboxOption[];
+  id?: string;
+  placeholder?: string;
+  value?: string;
+  required?: boolean;
+  disabled?: boolean;
+  help?: string;
+  error?: string;
+  emptyMessage?: string;
+  class?: string;
+  [key: string]: unknown;
+}
+
+const {
+  label, name, options, id, placeholder, value,
+  required = false, disabled = false, help, error,
+  emptyMessage = 'No matches',
+  class: className, ...rest
+} = Astro.props;
+
+const fieldId = id ?? `field-${name}`;
+const selectId = `${fieldId}-select`;
+const listboxId = `${fieldId}-listbox`;
+const helpId = `${fieldId}-help`;
+const errorId = `${fieldId}-error`;
+const described = error ? errorId : help ? helpId : undefined;
+const hasPlaceholder = Boolean(placeholder);
+const selectableOptions = hasPlaceholder ? options.filter((o) => o.value !== '') : options;
+const selectedOption = selectableOptions.find((o) => o.value === value && Boolean(value));
+---
+<div class:list={['ds-field', className]} data-ds-combobox>
+  <label class="ds-field__label" id={`${fieldId}-label`} for={selectId}>
+    {label}{required && <span class="ds-field__req" aria-hidden="true"> *</span>}
+  </label>
+  <select
+    {...rest}
+    class:list={['ds-field__control', { 'ds-field__control--error': error }, 'ds-combobox__native']}
+    id={selectId}
+    name={name}
+    required={required}
+    disabled={disabled}
+    aria-invalid={error ? 'true' : undefined}
+    aria-describedby={described}
+    data-ds-combobox-select
+  >
+    {hasPlaceholder && <option value="" selected={!value || value === ''}>{placeholder}</option>}
+    {selectableOptions.map((o) => (
+      <option value={o.value} disabled={o.disabled} selected={o.value === value}>{o.label}</option>
+    ))}
+  </select>
+  <div class="ds-combobox" data-ds-combobox-enhanced hidden>
+    <div class="ds-combobox__row">
+      <input
+        class:list={['ds-field__control ds-combobox__input', { 'ds-field__control--error': error }]}
+        id={fieldId}
+        type="text"
+        role="combobox"
+        aria-expanded="false"
+        aria-controls={listboxId}
+        aria-autocomplete="list"
+        autocomplete="off"
+        value={selectedOption?.label ?? ''}
+        placeholder={placeholder}
+        disabled={disabled}
+        aria-invalid={error ? 'true' : undefined}
+        aria-labelledby={`${fieldId}-label`}
+        aria-describedby={described}
+        data-ds-combobox-input
+      />
+      <button
+        type="button"
+        class="ds-combobox__toggle"
+        tabindex="-1"
+        aria-hidden="true"
+        disabled={disabled}
+        data-ds-combobox-toggle
+      ><Icon name="caret-down" size={14} /></button>
+    </div>
+    <ul
+      class="ds-combobox__list"
+      id={listboxId}
+      role="listbox"
+      aria-labelledby={`${fieldId}-label`}
+      hidden
+      data-ds-combobox-listbox
+    >
+      {selectableOptions.map((o, index) => (
+        <li
+          class="ds-combobox__option"
+          role="option"
+          id={`${fieldId}-option-${index}`}
+          data-value={o.value}
+          aria-selected={o.value === value && Boolean(value) ? 'true' : 'false'}
+          aria-disabled={o.disabled ? 'true' : undefined}
+        >{o.label}</li>
+      ))}
+      <li class="ds-combobox__empty" role="presentation" hidden data-ds-combobox-empty>{emptyMessage}</li>
+    </ul>
+    <span
+      class="ds-combobox__sr"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+      data-ds-combobox-status
+    ></span>
+  </div>
+  {help && !error && <p class="ds-field__help" id={helpId}>{help}</p>}
+  {error && <p class="ds-field__error" id={errorId} role="alert">{error}</p>}
+</div>
+
+<script>
+  // Shared registry: opening one combobox closes any other open one.
+  let openCloser = null;
+
+  document.querySelectorAll('[data-ds-combobox]').forEach((root) => {
+    if (root.dataset.dsComboboxBound === 'true') return;
+    root.dataset.dsComboboxBound = 'true';
+
+    const select = root.querySelector('[data-ds-combobox-select]');
+    const enhanced = root.querySelector('[data-ds-combobox-enhanced]');
+    const input = root.querySelector('[data-ds-combobox-input]');
+    const toggle = root.querySelector('[data-ds-combobox-toggle]');
+    const listbox = root.querySelector('[data-ds-combobox-listbox]');
+    const status = root.querySelector('[data-ds-combobox-status]');
+    const emptyRow = root.querySelector('[data-ds-combobox-empty]');
+    const labelEl = root.querySelector('label');
+    if (!select || !enhanced || !input || !listbox || !status) return;
+
+    const optionEls = Array.from(listbox.querySelectorAll('[role="option"]'));
+    const isDisabledOption = (el) => !el || el.getAttribute('aria-disabled') === 'true';
+    const optionLabel = (el) => (el?.textContent || '').trim();
+    const findByValue = (val) => optionEls.find((el) => el.dataset.value === val) || null;
+
+    let open = false;
+    let active = null;
+    let filterText = '';
+    let composing = false;
+    let committed = select.value ? findByValue(select.value) : null;
+
+    function visibleOptions() {
+      return optionEls.filter((el) => !el.hidden);
+    }
+    function enabledVisible() {
+      return visibleOptions().filter((el) => !isDisabledOption(el));
+    }
+
+    function syncSelected() {
+      // aria-selected tracks the committed value; the active (virtual
+      // focus) option is styled via .is-active while the popup is open.
+      optionEls.forEach((el) => {
+        el.setAttribute('aria-selected', el === committed ? 'true' : 'false');
+        el.classList.toggle('is-active', open && el === active);
+      });
+    }
+
+    function setActive(el, scroll) {
+      active = el && !el.hidden && !isDisabledOption(el) ? el : null;
+      if (active) {
+        input.setAttribute('aria-activedescendant', active.id);
+        if (scroll !== false && typeof active.scrollIntoView === 'function') {
+          active.scrollIntoView({ block: 'nearest' });
+        }
+      } else {
+        input.removeAttribute('aria-activedescendant');
+      }
+      syncSelected();
+    }
+
+    function announceCount() {
+      const n = enabledVisible().length;
+      status.textContent = n === 0 ? 'No results' : `${n} ${n === 1 ? 'result' : 'results'} available`;
+    }
+
+    function applyFilter() {
+      const q = filterText.trim().toLowerCase();
+      let count = 0;
+      optionEls.forEach((el) => {
+        const show = !q || optionLabel(el).toLowerCase().includes(q);
+        el.hidden = !show;
+        if (show) count += 1;
+      });
+      if (emptyRow) emptyRow.hidden = count !== 0;
+      if (active && active.hidden) active = null;
+      if (!active) input.removeAttribute('aria-activedescendant');
+      syncSelected();
+      return count;
+    }
+
+    function setSelectValue(val) {
+      const changed = select.value !== val;
+      select.value = val;
+      if (changed) {
+        select.dispatchEvent(new Event('input', { bubbles: true }));
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+
+    function closePopup() {
+      if (!open) return;
+      open = false;
+      listbox.hidden = true;
+      input.setAttribute('aria-expanded', 'false');
+      if (openCloser === closeSelf) openCloser = null;
+      active = null;
+      input.removeAttribute('aria-activedescendant');
+      syncSelected();
+    }
+
+    function closeSelf() {
+      closeAndRevert();
+    }
+
+    function closeAndRevert() {
+      if (!open) return;
+      closePopup();
+      input.value = committed ? optionLabel(committed) : '';
+      filterText = '';
+      applyFilter();
+    }
+
+    function openPopup(mode) {
+      if (input.disabled) return;
+      if (openCloser && openCloser !== closeSelf) openCloser();
+      const wasOpen = open;
+      open = true;
+      openCloser = closeSelf;
+      listbox.hidden = false;
+      input.setAttribute('aria-expanded', 'true');
+      applyFilter();
+      if (mode === 'committed-or-first') {
+        const enabled = enabledVisible();
+        const candidate = committed && !committed.hidden && !isDisabledOption(committed) ? committed : enabled[0] || null;
+        setActive(candidate, false);
+      } else if (mode === 'first') {
+        setActive(enabledVisible()[0] || null, false);
+      } else {
+        if (active && (active.hidden || isDisabledOption(active))) active = null;
+        if (!active) input.removeAttribute('aria-activedescendant');
+        syncSelected();
+      }
+      if (!wasOpen || mode === 'committed-or-first' || mode === 'first') announceCount();
+    }
+
+    function moveActive(dir) {
+      const enabled = enabledVisible();
+      if (enabled.length === 0) return;
+      const idx = enabled.indexOf(active);
+      const next = idx === -1
+        ? (dir > 0 ? 0 : enabled.length - 1)
+        : (idx + dir + enabled.length) % enabled.length;
+      setActive(enabled[next], true);
+    }
+
+    function commit(el) {
+      if (!el || isDisabledOption(el)) return false;
+      committed = el;
+      setSelectValue(el.dataset.value || '');
+      input.value = optionLabel(el);
+      filterText = '';
+      applyFilter();
+      closePopup();
+      syncSelected();
+      return true;
+    }
+
+    function clearCommitted() {
+      committed = null;
+      setSelectValue('');
+    }
+
+    function settleOnLeave() {
+      if (open && active && !active.hidden && !isDisabledOption(active)) {
+        commit(active);
+        return;
+      }
+      closePopup();
+      const text = input.value.trim();
+      if (!text) {
+        input.value = '';
+        clearCommitted();
+        filterText = '';
+        applyFilter();
+        return;
+      }
+      const match = optionEls.find(
+        (el) => !isDisabledOption(el) && optionLabel(el).toLowerCase() === text.toLowerCase(),
+      ) || null;
+      if (match && match !== committed) {
+        commit(match);
+        return;
+      }
+      input.value = committed ? optionLabel(committed) : '';
+      filterText = '';
+      applyFilter();
+    }
+
+    function handleFilterInput() {
+      filterText = input.value;
+      if (!open) openPopup('none');
+      applyFilter();
+      const q = filterText.trim().toLowerCase();
+      if (q) {
+        setActive(enabledVisible()[0] || null, false);
+      } else {
+        setActive(null, false);
+      }
+      announceCount();
+    }
+
+    input.addEventListener('input', (event) => {
+      if (event.isComposing || composing || input.disabled) return;
+      handleFilterInput();
+    });
+    input.addEventListener('compositionstart', () => { composing = true; });
+    input.addEventListener('compositionend', () => {
+      composing = false;
+      if (!input.disabled) handleFilterInput();
+    });
+
+    input.addEventListener('focus', () => {
+      if (input.disabled || open) return;
+      openPopup('none');
+    });
+
+    input.addEventListener('keydown', (event) => {
+      if (input.disabled) return;
+      // IME composition owns Enter/Escape/arrows until compositionend.
+      if (event.isComposing || composing) return;
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        const dir = event.key === 'ArrowDown' ? 1 : -1;
+        const altOnly = event.altKey && !event.ctrlKey && !event.metaKey && !event.shiftKey;
+        const plain = !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey;
+        if (plain) {
+          event.preventDefault();
+          if (!open) {
+            openPopup('committed-or-first');
+            if (dir < 0) moveActive(-1);
+          } else {
+            moveActive(dir);
+          }
+        } else if (altOnly) {
+          event.preventDefault();
+          if (dir > 0) {
+            if (!open) openPopup('committed-or-first');
+          } else {
+            closeAndRevert();
+          }
+        }
+        // Other modifier+arrow combos keep native editing behaviour.
+        return;
+      }
+      if (event.key === 'Enter') {
+        if (open && active) {
+          event.preventDefault();
+          commit(active);
+        } else if (open) {
+          // No active option: settle as leaving (commit an exact match,
+          // revert unmatched text, clear whitespace) without blocking
+          // native validation/submission, so FormData and required
+          // validation see the settled value.
+          settleOnLeave();
+        }
+        return;
+      }
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        if (open) {
+          closePopup();
+          input.value = committed ? optionLabel(committed) : '';
+          filterText = '';
+          applyFilter();
+        } else {
+          clearCommitted();
+          input.value = '';
+          filterText = '';
+          applyFilter();
+        }
+        return;
+      }
+      if (event.key === 'Tab') {
+        settleOnLeave();
+      }
+      // Home/End/Left/Right keep native cursor editing; not hijacked.
+    });
+
+    input.addEventListener('blur', () => {
+      settleOnLeave();
+    });
+
+    // Pointer movement tracks the active option via one delegated
+    // mousemove listener. Per-option mouseover/pointerenter handlers
+    // also fire when keyboard navigation scrolls options under a
+    // stationary cursor, which would override the keyboard selection;
+    // mousemove only fires on actual pointer movement.
+    listbox.addEventListener('mousemove', (event) => {
+      if (!open) return;
+      const el = event.target.closest?.('[role="option"]');
+      if (!el || !listbox.contains(el) || el.hidden || isDisabledOption(el)) return;
+      if (active !== el) setActive(el, false);
+    });
+
+    optionEls.forEach((el) => {
+      el.addEventListener('mousedown', (event) => {
+        event.preventDefault();
+        if (isDisabledOption(el)) return;
+        commit(el);
+        input.focus();
+      });
+    });
+
+    if (toggle) {
+      toggle.addEventListener('mousedown', (event) => {
+        event.preventDefault();
+      });
+      toggle.addEventListener('click', () => {
+        if (input.disabled) return;
+        if (open) {
+          closeAndRevert();
+        } else {
+          openPopup('committed-or-first');
+          input.focus();
+        }
+      });
+    }
+
+    // Leaving the field (outside pointer/focus) settles like Tab/blur:
+    // a highlighted or exactly matched option commits before the
+    // outside control acts (for example a form Submit click).
+    document.addEventListener('mousedown', (event) => {
+      if (open && !root.contains(event.target)) settleOnLeave();
+    });
+    document.addEventListener('click', (event) => {
+      if (open && !root.contains(event.target)) settleOnLeave();
+    });
+    document.addEventListener('focusin', (event) => {
+      if (open && !root.contains(event.target)) settleOnLeave();
+    });
+
+    // Native form reset restores the select's default value; mirror it
+    // back into the text input and committed state once reset settles.
+    // setTimeout(0), not a microtask: event dispatch checkpoints
+    // microtasks before the native reset applies control defaults.
+    if (select.form) {
+      select.form.addEventListener('reset', () => {
+        setTimeout(() => {
+          committed = select.value ? findByValue(select.value) : null;
+          input.value = committed ? optionLabel(committed) : '';
+          filterText = '';
+          active = null;
+          closePopup();
+          applyFilter();
+          syncSelected();
+        }, 0);
+      });
+    }
+
+    // Upgrade: the native select becomes the hidden form store, the
+    // text input takes required (so native validation focuses the
+    // visible control) and the label, and the enhanced combobox shows.
+    const wasRequired = select.required;
+    select.required = false;
+    input.required = wasRequired;
+    if (labelEl) labelEl.htmlFor = input.id;
+    select.setAttribute('aria-hidden', 'true');
+    select.tabIndex = -1;
+    select.classList.add('ds-combobox__native--enhanced');
+    // Drop the field-control chrome from the sr-only native select.
+    select.classList.remove('ds-field__control');
+    enhanced.hidden = false;
+    committed = select.value ? findByValue(select.value) : null;
+    input.value = committed ? optionLabel(committed) : '';
+    applyFilter();
+    syncSelected();
+  });
+</script>
+
+<style>
+  .ds-field { display: grid; gap: 0.375rem; }
+  .ds-field__label { font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); font-weight: 600; color: var(--ink); }
+  .ds-field__req { color: var(--accent-strong); }
+  .ds-field__control {
+    width: 100%;
+    padding: 0.5625rem 0.75rem;
+    font-family: var(--font-body);
+    font-size: var(--type-body-sm-size);
+    line-height: var(--type-body-sm-leading);
+    color: var(--ink);
+    background-color: var(--paper);
+    border: var(--border-hairline) solid var(--border);
+    border-radius: var(--radius-card);
+    transition: border-color var(--motion-duration-fast) var(--motion-ease-out);
+  }
+  .ds-field__control::placeholder { color: var(--muted); }
+  .ds-field__control:hover { border-color: var(--accent-strong); }
+  .ds-field__control:focus { outline: none; border-color: var(--accent-strong); }
+  .ds-field__control:focus-visible { outline: 2px solid var(--accent-strong); outline-offset: 1px; }
+  .ds-field__control--error { border-color: var(--status-error-strong); }
+  .ds-field__control--error:hover, .ds-field__control--error:focus { border-color: var(--status-error-strong); }
+  .ds-field__control:disabled { opacity: 0.55; cursor: not-allowed; }
+  .ds-field__help { margin: 0; font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); color: var(--muted); }
+  .ds-field__error { margin: 0; font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); font-weight: 600; color: var(--status-error-strong); }
+  .ds-combobox__native--enhanced {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .ds-combobox { position: relative; }
+  .ds-combobox__row { position: relative; }
+  .ds-combobox__input { padding-right: 2.75rem; }
+  .ds-combobox__toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 100%;
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-card);
+    background-color: transparent;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .ds-combobox__toggle:disabled { color: var(--muted); cursor: not-allowed; }
+  .ds-combobox__list {
+    position: absolute;
+    top: calc(100% + 0.375rem);
+    left: 0;
+    right: 0;
+    z-index: 25;
+    max-height: 20rem;
+    margin: 0;
+    padding: 0.375rem;
+    overflow-y: auto;
+    list-style: none;
+    background-color: var(--paper-raised);
+    border: var(--border-hairline) solid var(--border);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-soft);
+  }
+  .ds-combobox__list[hidden] { display: none; }
+  .ds-combobox__option {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--type-body-sm-size);
+    line-height: var(--type-body-sm-leading);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .ds-combobox__option[hidden] { display: none; }
+  .ds-combobox__option[aria-selected="true"] {
+    background-color: var(--accent-soft);
+    color: var(--accent-strong);
+    font-weight: 600;
+  }
+  .ds-combobox__option.is-active {
+    background-color: var(--accent-soft);
+    color: var(--accent-strong);
+    font-weight: 600;
+    outline: 2px solid var(--accent-strong);
+    outline-offset: -2px;
+  }
+  .ds-combobox__option[aria-disabled="true"] {
+    background-color: transparent;
+    color: var(--muted);
+    cursor: not-allowed;
+    font-weight: 400;
+    outline: none;
+  }
+  .ds-combobox__empty {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    font-size: var(--type-body-sm-size);
+    line-height: var(--type-body-sm-leading);
+    color: var(--muted);
+  }
+  .ds-combobox__empty[hidden] { display: none; }
+  .ds-combobox__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ds-field__control { transition: none; }
+  }
+</style>

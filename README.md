@@ -68,7 +68,7 @@ npm run audit:starter  # audit the starter copy against the same rules
 npm run benchmark -- --help  # fresh-project benchmark harness (prepare/check)
 node scripts/contrast.mjs  # 80 colour pairs vs AA (48 text at 4.5:1 + 32 chart pairs at 3:1), light + dark
 npm run doctor         # impeccable drift check
-npm run test:browser   # Chrome CDP browser tests, 23/23: 15 interactions + 8 visual baselines
+npm run test:browser   # Chrome CDP browser tests, 24/24: 16 interactions + 8 visual baselines
 npm run test:browser:update  # regenerate visual baselines; review diffs deliberately
 ```
 
@@ -130,14 +130,14 @@ synced template routes (`/templates/marketing`, `/templates/content`,
 `/templates/form`, `/templates/data-list`, `/templates/404`). It also ships the portable
 audit (`scripts/audit.mjs`), the portable built-site check (`scripts/check-site.mjs`, `npm run check:site` over `build/`) and the definition-of-done checklist
 (`docs/definition-of-done.md`) and the forms guide (`docs/forms.md`,
-covering Checkbox, RadioGroup, and Switch) and the loading guide
+covering Checkbox, RadioGroup, Switch, and Combobox) and the loading guide
 (`docs/loading.md`, covering Button loading, Spinner, Skeleton, and
 Progress) and the alerts guide (`docs/alerts.md`, covering Alert
 persistent inline status) and the theming guide (`docs/theming.md`
 — Base blocking inline pre-paint script + `meta[name="color-scheme"]`
 + CSS mapping with no flash, ThemeToggle System/Light/Dark
-persistence, and pages/images dark setup) and the icons guide (`docs/icons.md`, covering the 60 curated Phosphor names) and the mobile navigation guide (`docs/navigation.md` — responsive site header mobile navigation: 56rem breakpoint, quiet hairline Menu/Close toggle, aria-expanded/aria-controls, in-flow panel, actions move into the panel on narrow, no-JS fallback, Escape/outside/focusout/link/breakpoint close, no focus trap/scroll lock/role=menu/animations, site nav vs action Menu) and the tables guide (`docs/table.md` — Tables: labelled focusable scroll region, Column align/tabular, sorting announcements, native selection with selectable checkboxes + indeterminate + `ds:table-select`, row actions quiet Menu + `ds:table-action`, state composition with Skeleton/EmptyState/ErrorState, no card reflow/no sticky default) and the imagery guide (`docs/imagery.md` — Imagery: evidence over decoration, real photos/screenshots/flat diagrams, quiet hairline frames, ratios 16:9/2:1/3:2/4:3/1:1, alt/captions, performance/dark mode) and the data visualization guide (`docs/data-viz.md` — Data visualization: chart chooser and rules, `data-1`/`data-2`/`data-3`/`data-neutral`/sequential roles at 3:1, max 3 series + Other, direct labels, accessible data table) and the content primitives guide (`docs/content-primitives.md` — Avatar quiet hairline circle/square with initials/photo/fallback, Divider hairline `<hr>`/vertical separator decorative, `.ds-link` always underlined, Figure/`.ds-media` quiet frame ratios/alt/caption/credit/lazy/async) and the governance guide (`docs/governance.md` — Governance: SemVer change classes, release cadence and gate checklist, Stable/Deprecated/Proposed maturity, deprecation including legacy motion aliases, proposal checklist and ownership, local exceptions register) and the browser tests guide (`docs/browser-tests.md` — zero-dependency Chrome DevTools Protocol harness, root-only `scripts/browser-test.mjs` + `tests/browser/`, 23/23 = 15 interactions + 8 visual baselines, Node 22+ and Chrome/Chromium, `CHROME_PATH` override, portable recipe for generated sites; the starter ships the guide only) and the generated-site quality guide (`docs/site-quality.md` — Nielsen heuristics /40 scorecard, detector triage, recording template) — 140 synced files in
-total (52 single files; 27 UI components; 7 patterns; 10 sections; 44 catalog cards). It has no
+persistence, and pages/images dark setup) and the icons guide (`docs/icons.md`, covering the 60 curated Phosphor names) and the mobile navigation guide (`docs/navigation.md` — responsive site header mobile navigation: 56rem breakpoint, quiet hairline Menu/Close toggle, aria-expanded/aria-controls, in-flow panel, actions move into the panel on narrow, no-JS fallback, Escape/outside/focusout/link/breakpoint close, no focus trap/scroll lock/role=menu/animations, site nav vs action Menu) and the tables guide (`docs/table.md` — Tables: labelled focusable scroll region, Column align/tabular, sorting announcements, native selection with selectable checkboxes + indeterminate + `ds:table-select`, row actions quiet Menu + `ds:table-action`, state composition with Skeleton/EmptyState/ErrorState, no card reflow/no sticky default) and the imagery guide (`docs/imagery.md` — Imagery: evidence over decoration, real photos/screenshots/flat diagrams, quiet hairline frames, ratios 16:9/2:1/3:2/4:3/1:1, alt/captions, performance/dark mode) and the data visualization guide (`docs/data-viz.md` — Data visualization: chart chooser and rules, `data-1`/`data-2`/`data-3`/`data-neutral`/sequential roles at 3:1, max 3 series + Other, direct labels, accessible data table) and the content primitives guide (`docs/content-primitives.md` — Avatar quiet hairline circle/square with initials/photo/fallback, Divider hairline `<hr>`/vertical separator decorative, `.ds-link` always underlined, Figure/`.ds-media` quiet frame ratios/alt/caption/credit/lazy/async) and the governance guide (`docs/governance.md` — Governance: SemVer change classes, release cadence and gate checklist, Stable/Deprecated/Proposed maturity, deprecation including legacy motion aliases, proposal checklist and ownership, local exceptions register) and the browser tests guide (`docs/browser-tests.md` — zero-dependency Chrome DevTools Protocol harness, root-only `scripts/browser-test.mjs` + `tests/browser/`, 24/24 = 16 interactions + 8 visual baselines, Node 22+ and Chrome/Chromium, `CHROME_PATH` override, portable recipe for generated sites; the starter ships the guide only) and the generated-site quality guide (`docs/site-quality.md` — Nielsen heuristics /40 scorecard, detector triage, recording template) — 142 synced files in
+total (52 single files; 28 UI components; 7 patterns; 10 sections; 45 catalog cards). It has no
 runtime dependency on this repo.
 
 ## Updating the starter from this repo
@@ -161,7 +161,7 @@ project edits its own `tokens/tokens.json` and rebuilds there.
 ## Fresh-project benchmark
 
 `benchmarks/` is a repo-only acceptance suite — it is **not** copied into
-the starter. The starter copy-in set stays 140 files (52 single) and includes
+the starter. The starter copy-in set stays 142 files (52 single) and includes
 `scripts/audit.mjs` and `scripts/check-site.mjs` plus `docs/definition-of-done.md` and
 `docs/site-quality.md`, but no benchmark files.
 
@@ -218,7 +218,7 @@ Copy-in set (the portable core):
 - `AGENT_PLAYBOOK.md` — agent operating guide
 - `DESIGN.md` — the design contract
 - `components.json` — generated machine-readable component catalog
-  (44 components / 45 catalog files: 27 UI + 7 patterns + 10 section recipes; props
+  (45 components / 46 catalog files: 28 UI + 7 patterns + 10 section recipes; props
   parsed from the Astro sources, curated agent
   guidance from `catalog/components.meta.json`); never hand-edit it,
   rebuild with `npm run catalog:build`
@@ -255,7 +255,7 @@ Copy-in set (the portable core):
   and accessibility checklist
 - `docs/forms.md` — forms guide: control chooser, grouping/layout,
   validation + error summary pattern, native semantics/accessibility
-  for Checkbox, RadioGroup, and Switch
+  for Checkbox, RadioGroup, Switch, and Combobox
 - `docs/loading.md` — loading states guide: Button loading, Spinner,
   Skeleton, Progress; motion tokens, reduced-motion stops, and
   announcements (`aria-busy`, `role="status"`, progressbar)
@@ -278,7 +278,7 @@ Copy-in set (the portable core):
 - `docs/brand.md` — Brand guide: punch dot mark tile/favicon set, 9 local public assets, 1200×630 editorial OG card (`og-card`), Base metadata defaults props/tags, absolute-only canonical/image via `Astro.site`, no-FOUC order, icons/manifest/theme-color
 - `docs/content-voice.md` — Content voice: the comprehensive voice and copy playbook (voice traits plain, direct, unhurried, quietly warm; tone-by-context matrix; mechanics for sentence case, punctuation, numbers, and dates; message formulas for errors, empty, loading, success, confirmations, warnings, and 404; component and page-template copy; AI-tell blocklist; copy bank; QA checklist)
 - `docs/governance.md` — Governance guide: lightweight governance with SemVer change classes (MAJOR/MINOR/PATCH), release cadence and gate checklist, Stable/Deprecated/Proposed maturity, deprecation including legacy motion aliases through v1.x with removal no earlier than v2.0.0, proposal checklist and ownership, and the local exceptions register (`docs/local-exceptions.md` in consuming projects)
-- `docs/browser-tests.md` — Browser tests guide: zero-dependency Chrome DevTools Protocol (CDP) harness coverage (15 interactions + 8 visual baselines = 23/23), run commands (`npm run test:browser`, `npm run test:browser:update`), harness behaviour, snapshot naming, known limitations, a portable recipe for generated sites, and do/don't rules. The harness itself (`scripts/browser-test.mjs` + `tests/browser/`) is root-only and is not synced to the starter; generated sites copy it in using the recipe
+- `docs/browser-tests.md` — Browser tests guide: zero-dependency Chrome DevTools Protocol (CDP) harness coverage (16 interactions + 8 visual baselines = 24/24), run commands (`npm run test:browser`, `npm run test:browser:update`), harness behaviour, snapshot naming, known limitations, a portable recipe for generated sites, and do/don't rules. The harness itself (`scripts/browser-test.mjs` + `tests/browser/`) is root-only and is not synced to the starter; generated sites copy it in using the recipe
 - `docs/` — principles, accessibility, changelog,
   definition of done (`docs/definition-of-done.md`)
 
@@ -344,7 +344,7 @@ Repo map:
 - `docs/site-quality.md` — generated-site quality scorecard synced into
   the starter (Nielsen heuristics /40, detector triage, recording template)
 - `docs/browser-tests.md` — browser tests guide synced into the starter (guide only; the `scripts/browser-test.mjs` harness and `tests/browser/` are root-only, not synced; portable recipe inside the guide)
-- `scripts/browser-test.mjs` + `tests/browser/` — root-only browser test harness and tests (`npm run test:browser`, 23/23); never synced to the starter
+- `scripts/browser-test.mjs` + `tests/browser/` — root-only browser test harness and tests (`npm run test:browser`, 24/24); never synced to the starter
 - `catalog/components.meta.json` — curated catalog source (summaries,
   variants, states, events, tokens, accessibility, use-for,
   avoid-instead, examples); `scripts/build-catalog.mjs` joins it with

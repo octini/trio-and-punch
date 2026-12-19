@@ -56,15 +56,15 @@ Gate checklist:
 - `npm run tokens:build` — run if tokens changed
 - `npm run contrast` — 80/80
 - `npm run smoke` — 190/190
-- `npm run test:browser` — 23/23 (Chrome/CDP harness; baselines match platform/Chrome major; update deliberately)
-- `npm run catalog:check` — 44 components / 45 files
-- `npm run starter:check` — 140 files (52 single, 27 UI, 7 patterns, 10 sections, 44 cards)
-- `npm run audit` — 53 files, 0 errors / 0 warnings
-- `npm run audit:starter` — 54 files, 0 errors / 0 warnings
+- `npm run test:browser` — 24/24 (Chrome/CDP harness; baselines match platform/Chrome major; update deliberately)
+- `npm run catalog:check` — 45 components / 46 files
+- `npm run starter:check` — 142 files (52 single, 28 UI, 7 patterns, 10 sections, 45 cards)
+- `npm run audit` — 54 files, 0 errors / 0 warnings
+- `npm run audit:starter` — 55 files, 0 errors / 0 warnings
 - Root `astro build` — 8 pages
 - Starter `astro build` — 8 pages
 - `npm run doctor` — clean
-- Homepage facts current: `27 primitives · 7 patterns · 80 contrast checks pass AA`
+- Homepage facts current: `28 primitives · 7 patterns · 80 contrast checks pass AA`
 
 ## Component maturity
 

@@ -93,9 +93,9 @@ copied byte-for-byte into `starter/` by `scripts/sync-starter.mjs`
 `docs/templates/data-list-guide.md`,
 `src/pages/templates/404.astro`,
 `docs/templates/404-guide.md`) plus every file in
-`src/components/ui/`, `src/components/patterns/`, and `src/sections/` plus the 44
-generated cards in `docs/components/` — 140 files at this sync (52
-single files + 27 UI + 7 patterns + 10 sections + 44 cards, including
+`src/components/ui/`, `src/components/patterns/`, and `src/sections/` plus the 45
+generated cards in `docs/components/` — 142 files at this sync (52
+single files + 28 UI + 7 patterns + 10 sections + 45 cards, including
 the marketing, content, form, data-list, and 404 template routes and their docs cards, the portable audit
 script, and the definition-of-done checklist).
 Starter-unique files (`package.json`, `.gitignore`, `README.md`,
@@ -452,9 +452,9 @@ Composition rules:
   (default 1) and a page keeps exactly one h1; `FooterColumns` stays
   quiet and never competes with `CtaBand`.
 - Sample copy is labelled and replaced before publishing. Recipes are
-  catalog category `section` (44 catalog entries total: 27 UI + 7
-  patterns + 10 sections, 44 `docs/components/` cards) and the starter
-  sync includes `src/sections/` (140 synced files, including the
+  catalog category `section` (45 catalog entries total: 28 UI + 7
+  patterns + 10 sections, 45 `docs/components/` cards) and the starter
+  sync includes `src/sections/` (142 synced files, including the
   marketing, content, form, and data-list template pages and their docs cards plus the audit script and
   definition-of-done checklist — see Page templates).
 
@@ -481,10 +481,10 @@ Alder & Ash Woodworking sample copy; agent card
 Ash Woodworking sample copy; agent card
 `docs/templates/404-guide.md`, also synced — see
 `## 404 / error page template` below). They are page templates, not
-components: the catalog is 44 components / 45 files
-(44 `docs/components/` cards; the error-state card was regenerated
-for the widened `headingLevel`), the starter sync is 140 files (52 single incl. `docs/forms.md`, `docs/loading.md`, `docs/alerts.md`, `docs/theming.md`, `docs/icons.md`, and `docs/navigation.md`, `docs/table.md`, `docs/brand.md`, `docs/imagery.md`, `docs/data-viz.md`, `docs/content-primitives.md`, `docs/governance.md`, `docs/browser-tests.md`, `docs/site-quality.md` + 9 public brand assets, the audit script, the built-site check script (`scripts/check-site.mjs`) + definition-of-done checklist +
-27 UI + 7 patterns + 10 sections + 44 cards), and both the root
+components: the catalog is 45 components / 46 files
+(45 `docs/components/` cards; the error-state card was regenerated
+for the widened `headingLevel`), the starter sync is 142 files (52 single incl. `docs/forms.md`, `docs/loading.md`, `docs/alerts.md`, `docs/theming.md`, `docs/icons.md`, and `docs/navigation.md`, `docs/table.md`, `docs/brand.md`, `docs/imagery.md`, `docs/data-viz.md`, `docs/content-primitives.md`, `docs/governance.md`, `docs/browser-tests.md`, `docs/site-quality.md` + 9 public brand assets, the audit script, the built-site check script (`scripts/check-site.mjs`) + definition-of-done checklist +
+28 UI + 7 patterns + 10 sections + 45 cards), and both the root
 and starter builds are 8 pages (`/`, `/design`, `/sections`,
 `/templates/content`, `/templates/form`, `/templates/data-list`,
 `/templates/404`, `/templates/marketing` in this repo; `/`, `/guide`,
@@ -861,7 +861,7 @@ hairline grid is the only gradient-function use), no external images,
 emoji, or auto-playing motion. Structure, top to bottom: `Header` →
 split specimen hero (`#top`, asymmetric 7/5 grid — eyebrow, the single
 `h1` “Warm paper, plum ink, and a little punch.”, lede, CTAs to `/design`
-and `#start`, facts line “27 primitives · 7 patterns · 80 contrast
+and `#start`, facts line “28 primitives · 7 patterns · 80 contrast
 checks pass AA”; right specimen panel with the Bricolage type card, five
 palette swatches `paper`/`ink`/`coral`/`periwinkle`/`mint` on
 `var(--paper)`/`var(--ink)`/`var(--accent)`/`var(--support-1)`/
@@ -1000,6 +1000,7 @@ add their own guarded transitions on the same bounded scale only where
 | Badge / Tag | `ui/Badge.astro` | accent (coral tint) / neutral (quiet role) / outline (strong line); all with 2px ink borders and hard offset shadow; tag = Badge + leading icon |
 | Icon | `ui/Icon.astro` | Phosphor wrapper, curated bounded set of 60 semantic names across six job groups (Navigation 12, Actions & controls 21, Content & media 6, Connection & account 10, Status & feedback 7, Data & commerce 4; 17 original + 43 new), explicit static imports/map, Props unchanged (`name`, `size` default 20, `label`), inherits `currentColor`, single Regular weight, size ladder 14/16/18/20/24 (+ dense 12 in Badge/Table), SPDX MIT / Phosphor 2.1.0; decorative `aria-hidden` by default, `label` gives `role="img"` `aria-label`; see `docs/icons.md` and `docs/components/icon.md` |
 | Input / Textarea / Select | `ui/Input.astro` etc. | label + help + error contract, `aria-invalid` / `aria-describedby`, native keyboard behavior; hairline borders, strong hover/focus; error border/text in `status-error-strong` (error hover/focus keeps the status border; required asterisk stays `accent-strong`); label, control, help, and error text at body-sm role sizes; `Select` `placeholder` prop renders one leading empty-value option (required invalid until a real choice, optional clearable, never a second manual empty option); native date/time/file fields are `Input` types with visible label/help (see `docs/forms.md`) |
+| Combobox | `ui/Combobox.astro` | labelled type-to-filter combobox for one choice from a long known list (12+ options); `label`/`name`/`options` (`ComboboxOption[]` with optional `disabled`) required, `placeholder`/`value`/`required`/`disabled`/`help`/`error`/`emptyMessage` (default `No matches`); text input `role=combobox` (`aria-expanded`/`aria-controls`/`aria-autocomplete="list"`) with virtual focus via `aria-activedescendant`, quiet hairline popup matching Menu (absolute, no layout shift, 44px options), visible `No matches` row + polite result-count status; committed values only (Enter/pointer/Tab-blur commit, unmatched text reverts, Escape two-stage); native `<select>` no-JS fallback stays the form store after upgrade; card `docs/components/combobox.md`, guide `docs/forms.md` |
 | Checkbox | `ui/Checkbox.astro` | quiet native checkbox for multi-select/consent in a full-row 44px label target (20px visual box); `label`/`name` required, `indeterminate` sets the native `input.indeterminate` property via a small initializer script (the only JS in the controls); help/error linked via `aria-describedby` + `aria-invalid` (error replaces help, `status-error-strong`); checked accent fill with an `accent-ink` check, dash when indeterminate; no role override, no transitions; card `docs/components/checkbox.md` |
 | RadioGroup | `ui/RadioGroup.astro` | native radios in a `fieldset`/`legend` for exactly one choice from 2–7 options; `legend`/`name`/`options` (`RadioOption[]` with optional `description`/`disabled`) required; each option row is 44px with a 20px circle, per-option descriptions and group help/error merged onto every radio via `aria-describedby` (`aria-invalid` on all when error); arrow keys native, no JS, no transitions; card `docs/components/radio-group.md` |
 | Switch | `ui/Switch.astro` | native `<input type="checkbox" role="switch">` for immediate on/off settings only (label/help left, 44×24 track right, full-row 44px target); `label`/`name` required; checked accent track with `accent-ink` thumb translated right; help/error linked as Checkbox; never a button switch, never for submit-dependent forms (use Checkbox); card `docs/components/switch.md` |
@@ -1156,6 +1157,37 @@ the lab demos live in `data-lab="form-controls"` (index entry
   label and help on the left, a 44×24 (`2.75rem` × `1.5rem`) track
   on the right with the thumb translated when checked. Do not use a
   Switch in a submit-dependent form — use Checkbox there.
+- **Combobox** (`ui/Combobox.astro`) — exactly one choice from a
+  long known list (12 or more options), type-to-filter restricted
+  to committed listed values. Props: `label`/`name`/`options`
+  (required; `ComboboxOption` = `value`/`label` plus optional
+  `disabled`), `id`, `placeholder`, `value`, `required`,
+  `disabled`, `help`, `error`, `emptyMessage` (default
+  `No matches`), `class`, plus `...rest` forwarded to the native
+  select fallback. DOM focus stays in the text input
+  (`role=combobox`); the active option is virtual focus via
+  `aria-activedescendant`, arrows wrap and skip disabled options,
+  Enter commits the active option without submitting (with no active
+  option it settles as leaving — committing an exact match, reverting
+  unmatched text, or clearing whitespace — then allows native
+  submission/validation), Escape closes then clears, and
+  Tab/blur or clicking away — including onto a form Submit button —
+  commits a highlighted or exactly matched option (synced before the
+  outside control acts) or reverts unmatched text; a native form
+  reset resyncs the field to the select default. `aria-selected`
+  tracks the committed option while virtual focus is styled with
+  `.is-active`; modifier+arrow shortcuts and IME composition are
+  never hijacked. A polite status announces result counts
+  and a visible `No matches` row shows when the filter matches
+  nothing. The popup
+  is a quiet hairline panel (absolute, no layout shift, 44px
+  options; the popup and options have no transitions — the field
+  border uses the fast motion token and collapses to `none` under
+  `prefers-reduced-motion: reduce`); with JavaScript off the field is a
+  native `<select>` with the same contract, and after upgrade the
+  select stays visually hidden as the form submission store. See
+  `docs/forms.md` (`## Combobox`) and the lab at
+  `data-lab="combobox"`; card `docs/components/combobox.md`.
 
 States and tokens: resting/hover hairline borders (`border` token,
 `accent-strong` on hover/focus), checked accent fill with
@@ -1169,7 +1201,7 @@ the submit-only error summary pattern (`role="group"` headed
 "There is a problem", never `role="alert"`, linked inline errors,
 persistent `role="status"` success) reused from the form template
 and AuthForm — there is no separate ErrorSummary component.
-`docs/forms.md` is synced into the starter (34 single files, 116
+`docs/forms.md` is synced into the starter (52 single files, 142
 files total).
 
 ## Loading states
@@ -1525,12 +1557,13 @@ transitions or animates.
   Avatar's photo-fallback script, and no transitions or animations
   in any of the four.
 
-Catalog: 44 components / 45 files (cards `docs/components/avatar.md`,
-`docs/components/divider.md`, `docs/components/figure.md`); starter
-sync 137 files (49 single incl. `docs/content-primitives.md`, `docs/governance.md`, 27 UI,
-7 patterns, 10 sections, 44 cards). Smoke checks: avatar and divider
+Catalog: 45 components / 46 files (cards `docs/components/avatar.md`,
+`docs/components/divider.md`, `docs/components/figure.md`,
+`docs/components/combobox.md`); starter
+sync 142 files (52 single incl. `docs/content-primitives.md`, `docs/governance.md`, 28 UI,
+7 patterns, 10 sections, 45 cards). Smoke checks: avatar and divider
 contract / link and figure styles / content primitives lab and docs /
-content primitives catalog and starter sync (186 total).
+content primitives catalog and starter sync (190 total).
 
 ## Component catalog (agent-facing)
 
@@ -1544,7 +1577,7 @@ Machine-readable component guidance splits by source of truth:
   into the catalog `props` list — names, normalized types, and
   required flags in source order.
 - **`catalog/components.meta.json` is the curated agent guidance.**
-  One entry per component (all 44: 27 UI primitives + 7 patterns + 10 section recipes) with
+  One entry per component (all 45: 28 UI primitives + 7 patterns + 10 section recipes) with
   `summary`, `variants`, `states`, `events`, semantic `tokens`,
   `accessibility`, `useFor`, `avoid` (each with an `instead`
   replacement and reason), `slots`, and a real `example`. Update
@@ -1559,7 +1592,7 @@ Machine-readable component guidance splits by source of truth:
   contract and rationale; the catalog is the agent-facing index into
   the same components.
 - **Verification + starter.** Smoke re-parses every source Props
-  interface and asserts the manifest matches, covers all 44 source
+  interface and asserts the manifest matches, covers all 45 source
   files exactly, and that every card carries all required sections;
   the starter sync copies `components.json` and `docs/components/`
   so a copied-out project keeps the catalog without the build script.
@@ -1582,8 +1615,8 @@ explained. The disk scan excludes exactly `src/pages/design.astro`
 controls) and `src/components/demo/` (the quarantined, flag-gated
 Breakout demo, never copied to consuming projects); `auditFiles`
 still scans whatever files it is given, with no exclusions. Current
-recorded results: root audit 53 files PASS (0 errors / 0 warnings),
-starter audit 54 files PASS (0/0). Root package scripts are `audit`
+recorded results: root audit 54 files PASS (0 errors / 0 warnings),
+starter audit 55 files PASS (0/0). Root package scripts are `audit`
 and `audit:starter`; the starter ships `audit`
 (`node scripts/audit.mjs`) and has no impeccable dependency.
 
@@ -1727,13 +1760,13 @@ SemVer + release when ready + human changelog):
   release when useful and all gates pass, no empty bumps, no
   copy-in changes left indefinitely in `Unreleased`. Gates:
   `npm run tokens:build` (if tokens changed), `npm run contrast`
-  80/80, `npm run smoke` 190/190, `npm run test:browser` 23/23,
+  80/80, `npm run smoke` 190/190, `npm run test:browser` 24/24,
   `npm run catalog:check`
-  44 components / 45 files, `npm run starter:check` 140 files
-  (52 single, 27 UI, 7 patterns, 10 sections, 44 cards), `npm run check:site` (8 pages, 0 findings),
-  `npm run audit` 53 files 0/0, `npm run audit:starter` 54
+  45 components / 46 files, `npm run starter:check` 142 files
+  (52 single, 28 UI, 7 patterns, 10 sections, 45 cards), `npm run check:site` (8 pages, 0 findings),
+  `npm run audit` 54 files 0/0, `npm run audit:starter` 55
   files 0/0, root and starter `astro build` 8 pages each,
-  `npm run doctor` clean, homepage facts `27 primitives ·
+  `npm run doctor` clean, homepage facts `28 primitives ·
   7 patterns · 80 contrast checks pass AA` current. Sync
   starter and catalog build as needed; record the release
   decision on the bead; do not release on red gates.
@@ -1805,7 +1838,7 @@ discovery) and serves the static `build/` output on 127.0.0.1. Each
 test runs in an isolated browser context
 (`Target.createBrowserContext`), so theme and `localStorage` state
 never leak, and uncaught page exceptions fail the test. Commands:
-`npm run test:browser` (builds, then runs 23/23 = 15 interactions +
+`npm run test:browser` (builds, then runs 24/24 = 16 interactions +
 8 visual baselines) and `npm run test:browser:update` (regenerate
 baselines; review every diff). Interaction tests
 (`tests/browser/interactions.test.mjs`) use real keyboard and mouse
@@ -1824,7 +1857,7 @@ verifies both controls are reached, the dialog stays open/modal,
 Escape closes, and focus returns to the trigger. Manual keyboard,
 assistive-technology, 200% zoom, and touch checks remain required.
 The harness and tests are not synced to the starter; only the guide
-`docs/browser-tests.md` is synced (starter: 140 files, 52 single),
+`docs/browser-tests.md` is synced (starter: 142 files, 52 single),
 with a portable recipe for generated sites. Smoke covers this
 contract with four checks (browser harness contract / browser
 interaction coverage / browser visual snapshots / browser docs and
@@ -1836,7 +1869,7 @@ changed for the browser suite.
 Generated-site quality is the automated gates in
 `docs/definition-of-done.md` plus, when available, the Impeccable detector
 and critique recorded with the scorecard in `docs/site-quality.md`
-(synced into the starter; 140 files, 52 single). The critique scores
+(synced into the starter; 142 files, 52 single). The critique scores
 Nielsen's 10 heuristics 0–4 each (`/40` when all 10 are scored; `n/a` only
 with a one-line reason, renormalised to `4 × scored` and banded by
 percentage — 90%+ Excellent, 70%+ Good, 50%+ Acceptable, 30%+ Poor,
@@ -1909,13 +1942,13 @@ pass is recorded as an unrun check, never as coverage.
   pages obey shell + token rules/root README new-project path/catalog
   manifest structure + source coverage/catalog props match source/catalog
   generated cards complete/catalog linked in docs/starter, section recipes contracts + token-only/sections showcase composed/section recipes catalog + docs/starter, marketing landing template composed/marketing template docs + starter sync, content template composed/prose styles in theme/content template docs + starter sync, form template composed/form feedback script and styles/form template docs + starter sync, audit script portable + checklist wired/audit passes root + starter source/audit catches synthetic violations/benchmark suite complete/benchmark baseline results recorded, data list template composed/data list result states and styles/data list docs and starter sync, 404 template composed/404 recovery links and responsive styles/404 docs and starter sync, form controls components contract/form controls states and accessibility/form controls lab and docs/form controls catalog and starter sync, loading components contract/button loading state/loading lab and docs/loading catalog and starter sync, alert component contract/alert tones and dismissal/alert lab and docs/alert catalog and starter sync, theme toggle component contract/base no-fouc theming/theming lab and docs/theming catalog and starter sync, icon set bounded and registered/icon accessibility contract/icon docs and lab gallery/icons catalog and starter sync, mobile nav disclosure contract/mobile nav script and responsive css/navigation docs and lab/mobile nav catalog and starter sync/table scroll region and column props/table selection contract/table row actions and sort status/table docs, catalog and starter sync, brand assets complete and local/base metadata defaults and no-fouc/brand guide and lab showcase/brand assets and starter sync, content voice guide sections and mechanics/content voice formulas and canonical examples/content blocklist and copy bank/content voice starter sync and docs links, imagery policy and ratios/data-viz tokens and contrast/chart accessibility and table alternative/imagery and data-viz docs and starter sync/avatar and divider contract/link and figure styles/content primitives lab and docs/content primitives catalog and starter sync) ·
-  `npm run audit` (portable source audit over `src/`; 53 files, 0 errors/0 warnings) ·
-  `npm run audit:starter` (the same audit over `starter/`; 54 files, 0 errors/0 warnings) ·
+  `npm run audit` (portable source audit over `src/`; 54 files, 0 errors/0 warnings) ·
+  `npm run audit:starter` (the same audit over `starter/`; 55 files, 0 errors/0 warnings) ·
   `node scripts/contrast.mjs` (80/80 AA: 48 text pairs at 4.5:1 resting + hover, light + dark, incl. 18 status pairs, muted/accent-strong on paper-raised, inverse paper on ink, paper on status-error-strong, plus 32 chart pairs at 3:1 for the 8 data roles on paper/paper-raised)
   `npm run check:site` (portable built-site check over `build/`; 8 pages, 0 findings) ·
   `npm run starter:sync` (copy canonical files into `starter/`) ·
-  `npm run starter:check` (verify `starter/` copies byte-for-byte; 140 files (52 single) incl. `docs/forms.md`, `docs/loading.md`, `docs/alerts.md`, `docs/theming.md`, `docs/icons.md`, and `docs/navigation.md`, `docs/table.md`, `docs/brand.md`, `docs/imagery.md`, `docs/data-viz.md`, `docs/content-primitives.md`, `docs/governance.md`, `docs/browser-tests.md`, `docs/site-quality.md` + 9 public brand assets, the marketing, content, form, data-list, and 404 template routes + docs cards, the audit script, the built-site check script, and the checklist) ·
-  `npm run test:browser` (browser tests, 23/23: 15 interactions + 8 visual baselines; zero-dependency Chrome/CDP harness, Node 22+ and Chrome/Chromium, `CHROME_PATH` override; regenerate baselines with `npm run test:browser:update` and review diffs) ·
+  `npm run starter:check` (verify `starter/` copies byte-for-byte; 142 files (52 single) incl. `docs/forms.md`, `docs/loading.md`, `docs/alerts.md`, `docs/theming.md`, `docs/icons.md`, and `docs/navigation.md`, `docs/table.md`, `docs/brand.md`, `docs/imagery.md`, `docs/data-viz.md`, `docs/content-primitives.md`, `docs/governance.md`, `docs/browser-tests.md`, `docs/site-quality.md` + 9 public brand assets, the marketing, content, form, data-list, and 404 template routes + docs cards, the audit script, the built-site check script, and the checklist) ·
+  `npm run test:browser` (browser tests, 24/24: 16 interactions + 8 visual baselines; zero-dependency Chrome/CDP harness, Node 22+ and Chrome/Chromium, `CHROME_PATH` override; regenerate baselines with `npm run test:browser:update` and review diffs) ·
   `npm run catalog:build` (generate `components.json` +
   `docs/components/` agent cards from `catalog/components.meta.json`
   and the Astro Props) ·
@@ -1962,7 +1995,7 @@ the persistent polite/assertive live announcers, the 5s pausable
 routine timing, and errors that stay until dismissed), a Menu section
 (`data-lab="menu"`: a text Actions trigger plus an icon-only overflow
 demo in a mock row, with a selection status readout),
-a form-controls section (`data-lab="form-controls"`: quiet native Checkbox, RadioGroup, and Switch demos with help/error/disabled/indeterminate states; see `docs/forms.md`), a loading section
+a form-controls section (`data-lab="form-controls"`: quiet native Checkbox, RadioGroup, and Switch demos with help/error/disabled/indeterminate states; see `docs/forms.md`), a Combobox section (`data-lab="combobox"`: a required 20-option Service demo with a disabled option, a preset-value demo, and an error demo, with a quiet hairline popup and a native select fallback; see `docs/forms.md`), a loading section
 (`data-lab="loading"`: Button loading with its spinner/aria-busy state, Spinner sizes and labelled status, static Skeleton variants, and Progress determinate/indeterminate demos; see `docs/loading.md`), an Alerts section
 (`data-lab="alert"`: four tones with actions/dismissible demos plus a `data-voice="quiet"` Alert; see `docs/alerts.md`), a Theming section
 (`data-lab="theming"`, `id="lab-theming"`: the System/Light/Dark `ThemeToggle` demo; see `docs/theming.md`), an Icons section
@@ -3215,3 +3248,87 @@ Wave 2 UI bundle (beads b01 + vxm + p5g), uncommitted on `main`:
 - **Checkbox checkmark (tot).** The checked `::after` is now a 0.625rem `clip-path` polygon in `var(--accent-ink)` centred with `translate(-50%, -50%)` — no `border-right`/`border-bottom`, so the detector `side-tab` hit is gone. The indeterminate dash now also carries `clip-path: none;`, so checked+indeterminate renders a clean dash with no leftover checkmark clip.
 - **Built-site check (tot).** New zero-dependency `scripts/check-site.mjs` exporting `checkSite({ root, dist, base })` plus a CLI (`--root/--dist/--base/--json/--help`, exit 0/1/2): `missing-lang`, `missing-title`, `missing-description`, `h1-count`, `missing-main`, `missing-skip-link`, `duplicate-id`, `img-alt`, `unlabeled-control`, `broken-link`. Wired as `check:site` in root and starter `package.json`, in CI (after build, before smoke) and deploy (with `--base /trio-and-punch`), and documented in `docs/definition-of-done.md` (Portable built-site check plus gate step 3). Starter sync is now 140 files (52 single incl. `scripts/check-site.mjs`).
 - **Gates:** root build 8 pages; contrast 80/80 (`contrast: all 80 spot-checks pass AA`); audit root PASS (53 files, 0/0), starter PASS (54 files, 0/0); catalog in sync (44 components / 45 files); browser tests 23/23 PASS with no baseline bytes changed (normal run; the new Checkbox glyph does not appear in the 8 captures); `impeccable detect src` 0 warnings (exit 0, no output); `impeccable doctor` clean (no drift). Smoke 190/190 PASS (the existing governance check is extended with the built-site assertions; the root `build/` assertion is removed so smoke passes without a prebuilt build directory, with synthetic broken/valid, commented-title, `--base` mismatch, and design-lab h1 fixtures retained and extended, plus a Progress guard that meta/catalog/card must not contain “width transition”). Check-site root 8 pages 0 errors PASS and starter 8 pages 0 errors PASS (`npm run check:site -- --root starter` runs in CI after the starter build); comment masking is included (markup inside HTML comments no longer counts, including for `<title>`), `decodeEntities` guards finite, non-negative code points up to `0x10FFFF`, `--base` requires the prefix on root-relative URLs, the design-lab page `design/index.html` requires at least one h1 while exempt from exact-one, and srcset data URIs are not split on their commas. Review fixes in the same pass: Progress catalog text now reads “stops the slide and transform transition” (regenerated `components.json` and Progress card), the Checkbox indeterminate reset above, Footer links wrap (`flex-wrap: wrap; row-gap: 0.5rem; align-items: center;`), and Select filters any empty-value option out of `options` when `placeholder` is set.
+
+## Verification — Combobox (design_system-c23) (recorded 2026-12-19)
+
+New `src/components/ui/Combobox.astro` primitive: an accessible
+single-select combobox for one choice from a long known list
+(12+ options). Editable type-to-filter restricted to committed
+listed values (unmatched text reverts; Escape is two-stage;
+Tab/blur or clicking away — including onto a form Submit button —
+commits a highlighted or exactly matched option before the outside
+control acts; a native form reset resyncs the field to the select
+default), DOM
+focus stays in the text input with virtual focus via
+`aria-activedescendant`, a visible `No matches` row plus a polite
+result-count status, and a quiet hairline popup matching Menu
+(absolute, no layout shift, 44px options; the popup and options
+have no transitions — the field border uses the fast motion token
+and collapses to `none` under `prefers-reduced-motion: reduce`).
+`aria-selected` tracks the committed option while the active option
+carries `.is-active`; modifier+arrow shortcuts and IME composition
+are never hijacked, and result counts include enabled options only.
+Progressive enhancement: a native `<select>` fallback (same label,
+options, help/error, required) works with no JavaScript and stays
+the visually hidden form submission store after upgrade, dispatching
+bubbling native `input`/`change` on commit. No new tokens, colors,
+fonts, or icon names (existing `caret-down` only). Lab section
+`#lab-combobox` (required 20-option Service demo with a disabled
+option, a preset-value demo, and an error demo), a `## Combobox`
+section in `docs/forms.md`, playbook chooser/Form-rule updates, and
+the catalog entry (`docs/components/combobox.md`) ship with it.
+Counts move to 28 UI primitives, 45 catalog components / 46 files,
+and a 142-file starter (52 single, 28 UI, 7 patterns, 10 sections,
+45 cards); historical values in older verification records below
+are unchanged.
+
+- **Gates:** root build 8 pages; starter build 8 pages; smoke
+  190/190 PASS (existing checks extended, no new check; browser
+  interaction count now 16 including `combobox filter & keyboard`);
+  contrast 80/80 AA; audit root PASS (54 files, 0 errors /
+  0 warnings), starter PASS (55 files, 0/0); catalog in sync
+  (45 components / 46 files); starter sync/check 142 files in sync.
+- **Browser:** `--update-snapshots` then a normal run both report
+  24/24 PASS (16 interactions + 8 visual baselines, Chrome 159).
+  Baselines actually changed (6): `home-light`, `home-dark`,
+  `home-mobile-light` (`darwin-chrome159`; homepage facts now read
+  28 primitives), `lab-tabs-light`, `lab-tabs-dark`,
+  `lab-table-light` (the new lab Combobox section shifts those
+  captures). Byte-identical on regeneration (2):
+  `form-template-light`, `form-template-dark`.
+- **Detector:** `impeccable detect src` reports 0 warnings (no
+  output); `impeccable doctor` clean (no drift found). The new
+  component produced no detector warnings.
+- **Built-site check:** root and starter `check:site` both PASS
+  (8 pages, 0 errors). The combobox carries a static accessible
+  name before JavaScript runs too: the field label has
+  `id="{fieldId}-label"` and the enhanced text input carries
+  `aria-labelledby="{fieldId}-label"`, while the label `for`
+  still initially points at the native select fallback and
+  JavaScript moves it to the text input on upgrade — so both the
+  no-JS select and the enhanced input are named in built HTML.
+  Smoke 190/190 PASS and the `combobox filter & keyboard` browser
+  test PASS (full suite 24/24) with the fix in place.
+- **Review fixes (2026-12-19):** outside pointer/focus now settles
+  (commits) instead of reverting, the listbox is labelled by the
+  visible label, `aria-selected` tracks the committed option while
+  virtual focus styles via `.is-active`, modifier+arrow and IME
+  composition are not hijacked, Enter with no active option settles
+  as leaving (exact match commits, unmatched reverts, whitespace
+  clears) then allows native submission/validation — regression-
+  tested for required-empty (no submit, text cleared) and committed
+  (submits the committed value, unmatched text reverted) — form
+  reset resyncs via
+  `setTimeout(0)` after the native reset applies its defaults (a
+  microtask would resync before defaults land), pointer hover
+  tracks the active option through one delegated listbox
+  `mousemove` listener so keyboard scrolling under a stationary
+  cursor never overrides the keyboard selection, result
+  counts include enabled options only, the static hidden input
+  carries no `required` (JavaScript transfers it on upgrade), and
+  the lab demo is a real form with Submit/Reset. The browser test
+  covers Submit `FormData`, outside-click/Tab commits, Escape
+  clear, pointer/disabled clicks, hover tracking, wrap/Alt, select events,
+  multi-instance closing, and reset. Gates rerun: smoke 190/190,
+  contrast 80/80, audit 54/55, catalog 45/46, starter 142, browser
+  24/24 (baselines unchanged).

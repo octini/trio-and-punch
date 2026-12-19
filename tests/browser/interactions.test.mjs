@@ -944,6 +944,397 @@ export default function register({ test }) {
     assert.equal(s.submitDisabled, false);
   });
 
+  test('combobox filter & keyboard', async (page) => {
+    await page.goto('/design');
+    const comboState = () => page.eval(() => {
+      const root = document.querySelector('#lab-combobox [data-ds-combobox]');
+      const input = root.querySelector('[data-ds-combobox-input]');
+      const select = root.querySelector('[data-ds-combobox-select]');
+      const listbox = root.querySelector('[data-ds-combobox-listbox]');
+      const activeId = input.getAttribute('aria-activedescendant');
+      const active = activeId ? document.getElementById(activeId) : null;
+      const options = [...listbox.querySelectorAll('[role="option"]')];
+      const coil = options.find((o) => o.dataset.value === 'coil-binding');
+      const selected = options.find((o) => o.getAttribute('aria-selected') === 'true');
+      return {
+        role: input.getAttribute('role'),
+        expanded: input.getAttribute('aria-expanded'),
+        controls: input.getAttribute('aria-controls'),
+        listboxId: listbox.id,
+        listboxLabelledBy: listbox.getAttribute('aria-labelledby'),
+        labelId: root.querySelector('label')?.id ?? null,
+        listboxHidden: listbox.hidden,
+        selectExists: !!select,
+        selectValue: select?.value ?? null,
+        inputValue: input.value,
+        inputRequired: input.required,
+        selectRequired: select.required,
+        activeDescendant: activeId,
+        activeText: active ? active.textContent.trim() : null,
+        activeSelected: active ? active.getAttribute('aria-selected') : null,
+        activeIsActive: active ? active.classList.contains('is-active') : null,
+        selectedText: selected ? selected.textContent.trim() : null,
+        visibleLabels: options.filter((o) => !o.hidden).map((o) => o.textContent.trim()),
+        coilDisabled: coil?.getAttribute('aria-disabled') ?? null,
+        status: root.querySelector('[data-ds-combobox-status]')?.textContent ?? null,
+        emptyText: root.querySelector('[data-ds-combobox-empty]')?.textContent.trim() ?? null,
+        emptyHidden: root.querySelector('[data-ds-combobox-empty]')?.hidden ?? null,
+        labelFor: root.querySelector('label')?.htmlFor ?? null,
+        href: location.href,
+      };
+    });
+    // Blur first: after a pointer commit the input may already hold
+    // focus, and a redundant focus() would fire no focus event to reopen.
+    const focusCombo = () => page.eval(() => {
+      const input = document.querySelector('#lab-combobox [data-ds-combobox-input]');
+      input.blur();
+      input.focus();
+      return true;
+    });
+    const clearCombo = () => page.eval(() => {
+      const input = document.querySelector('#lab-combobox [data-ds-combobox-input]');
+      input.focus();
+      input.value = '';
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    const waits = {
+      closed: (label) => page.waitFor(() => document.querySelector('#lab-combobox [data-ds-combobox-input]')?.getAttribute('aria-expanded') === 'false', { label }),
+      open: (label) => page.waitFor(() => document.querySelector('#lab-combobox [data-ds-combobox-input]')?.getAttribute('aria-expanded') === 'true', { label }),
+    };
+
+    let s = await comboState();
+    assert.equal(s.role, 'combobox');
+    assert.equal(s.expanded, 'false');
+    assert.equal(s.controls, s.listboxId);
+    assert.equal(s.listboxLabelledBy, 'field-lab-service-label', 'listbox is labelled by the visible label');
+    assert.equal(s.labelId, 'field-lab-service-label');
+    assert.equal(s.listboxHidden, true);
+    assert.equal(s.selectExists, true);
+    assert.equal(s.selectValue, '');
+    assert.equal(s.labelFor, 'field-lab-service');
+    assert.equal(s.inputRequired, true, 'required transfers to the visible input on upgrade');
+    assert.equal(s.selectRequired, false, 'the hidden select store drops required');
+    assert.equal(s.selectedText, null);
+
+    await focusCombo();
+    await waits.open('combobox opens on focus');
+    await page.press('Escape');
+    await waits.closed('Escape closes the combobox');
+
+    await page.press('ArrowDown');
+    await page.waitFor(() => {
+      const input = document.querySelector('#lab-combobox [data-ds-combobox-input]');
+      return input?.getAttribute('aria-expanded') === 'true' && !!input.getAttribute('aria-activedescendant');
+    }, { label: 'ArrowDown opens and activates an option' });
+    s = await comboState();
+    assert.equal(s.activeDescendant, 'field-lab-service-option-0');
+    assert.equal(s.activeText, 'Case binding');
+    // Active is virtual focus only: nothing is committed yet, so the
+    // active option is not aria-selected and carries .is-active instead.
+    assert.equal(s.activeSelected, 'false', 'active-but-uncommitted option is not aria-selected');
+    assert.equal(s.activeIsActive, true, 'active option carries the is-active class while open');
+    assert.equal(s.coilDisabled, 'true');
+
+    await page.press('ArrowDown');
+    await page.press('ArrowDown');
+    await page.press('ArrowDown');
+    await page.press('ArrowDown');
+    s = await comboState();
+    assert.equal(s.activeText, 'Lay-flat binding', 'ArrowDown skips the disabled coil-binding option');
+    assert.notEqual(s.activeDescendant, 'field-lab-service-option-4');
+
+    const hrefBefore = s.href;
+    await page.typeText('saddle');
+    await page.waitFor(() => {
+      const root = document.querySelector('#lab-combobox [data-ds-combobox]');
+      const status = root.querySelector('[data-ds-combobox-status]')?.textContent || '';
+      const visible = [...root.querySelectorAll('[role="option"]')].filter((o) => !o.hidden).map((o) => o.textContent.trim());
+      return visible.length === 1 && status.includes('result');
+    }, { label: 'typing saddle filters to one result' });
+    s = await comboState();
+    assert.deepEqual(s.visibleLabels, ['Saddle stitch']);
+    assert.match(s.status.includes('1') ? s.status : '', /result/);
+    assert.equal(s.activeText, 'Saddle stitch');
+
+    await page.press('Enter');
+    await page.waitFor(() => {
+      const root = document.querySelector('#lab-combobox [data-ds-combobox]');
+      return root.querySelector('[data-ds-combobox-input]')?.getAttribute('aria-expanded') === 'false'
+        && root.querySelector('[data-ds-combobox-select]')?.value === 'saddle-stitch';
+    }, { label: 'Enter commits saddle-stitch and closes' });
+    s = await comboState();
+    assert.equal(s.inputValue, 'Saddle stitch');
+    assert.equal(s.selectValue, 'saddle-stitch');
+    assert.equal(s.listboxHidden, true);
+    assert.equal(s.href, hrefBefore, 'Enter commits without submitting or navigating');
+    assert.equal(s.selectedText, 'Saddle stitch', 'committed option carries aria-selected');
+
+    await page.typeText('zzz');
+    await page.waitFor(() => {
+      const root = document.querySelector('#lab-combobox [data-ds-combobox]');
+      return root.querySelector('[data-ds-combobox-empty]')?.hidden === false;
+    }, { label: 'no-match filter shows the empty row' });
+    s = await comboState();
+    assert.equal(s.emptyText, 'No matches');
+    assert.equal(s.status, 'No results');
+    await page.press('Escape');
+    s = await comboState();
+    assert.equal(s.expanded, 'false');
+    assert.equal(s.inputValue, 'Saddle stitch', 'Escape reverts unmatched text to the committed label');
+    assert.equal(s.selectValue, 'saddle-stitch');
+
+    await focusCombo();
+    await page.typeText('zzz');
+    await page.waitFor(() => document.querySelector('#lab-combobox [data-ds-combobox-empty]')?.hidden === false, { label: 'unmatched text shows the empty row before Tab' });
+    await page.press('Tab');
+    await page.waitFor(() => document.querySelector('#lab-combobox [data-ds-combobox-input]')?.value === 'Saddle stitch', { label: 'Tab reverts unmatched text' });
+    s = await comboState();
+    assert.equal(s.selectValue, 'saddle-stitch');
+    assert.equal(s.expanded, 'false');
+
+    // Outside click commits a highlighted/exact match (settle on leave),
+    // it does not revert: the commit lands before the outside control acts.
+    await focusCombo();
+    await waits.open('combobox reopens on focus for outside-click commit');
+    await clearCombo();
+    await page.typeText('Perfect binding');
+    await page.waitFor(() => document.querySelector('#lab-combobox [data-ds-combobox-input]')?.getAttribute('aria-activedescendant') === 'field-lab-service-option-2', { label: 'exact text highlights Perfect binding' });
+    await page.click('#lab-combobox h2');
+    await waits.closed('outside click settles the combobox');
+    s = await comboState();
+    assert.equal(s.selectValue, 'perfect-binding', 'outside click commits the exact typed match');
+    assert.equal(s.inputValue, 'Perfect binding');
+    assert.equal(s.selectedText, 'Perfect binding');
+
+    // Tab commits a highlighted option.
+    await focusCombo();
+    await clearCombo();
+    await page.typeText('wire');
+    await page.waitFor(() => document.querySelector('#lab-combobox [data-ds-combobox-input]')?.getAttribute('aria-activedescendant') === 'field-lab-service-option-7', { label: 'typing wire highlights Wire-O binding' });
+    await page.press('Tab');
+    await page.waitFor(() => document.querySelector('#lab-combobox [data-ds-combobox-select]')?.value === 'wire-o-binding', { label: 'Tab commits the highlighted option' });
+    s = await comboState();
+    assert.equal(s.inputValue, 'Wire-O binding');
+    assert.equal(s.expanded, 'false');
+
+    // Escape is two-stage: first press closes, second press clears.
+    await focusCombo();
+    await waits.open('combobox opens for Escape clear');
+    await page.press('Escape');
+    await waits.closed('first Escape closes');
+    s = await comboState();
+    assert.equal(s.inputValue, 'Wire-O binding', 'first Escape keeps the committed value');
+    await page.press('Escape');
+    s = await comboState();
+    assert.equal(s.inputValue, '', 'second Escape clears the input');
+    assert.equal(s.selectValue, '', 'second Escape clears the select store');
+    assert.equal(s.selectedText, null);
+
+    // Pointer click on an option commits it.
+    await page.press('ArrowDown');
+    await waits.open('ArrowDown reopens after clear');
+    await page.press('ArrowDown');
+    await page.click('#field-lab-service-option-1');
+    await waits.closed('pointer click commits and closes');
+    s = await comboState();
+    assert.equal(s.selectValue, 'saddle-stitch', 'pointer click commits the clicked option');
+    assert.equal(s.inputValue, 'Saddle stitch');
+
+    // Pointer click on a disabled option changes nothing.
+    await focusCombo();
+    await waits.open('combobox opens for disabled pointer click');
+    await page.click('#field-lab-service-option-4');
+    s = await comboState();
+    assert.equal(s.selectValue, 'saddle-stitch', 'disabled option click does not change the value');
+    assert.equal(s.inputValue, 'Saddle stitch');
+    assert.equal(s.expanded, 'true', 'popup stays open after a disabled click');
+    await page.press('Escape');
+    await waits.closed('Escape closes after disabled click');
+
+    // Movement wraps; Alt+ArrowUp closes, Alt+ArrowDown opens on committed.
+    await focusCombo();
+    await waits.open('combobox opens for wrap checks');
+    await page.press('ArrowUp');
+    s = await comboState();
+    assert.equal(s.activeText, 'Scanner digitisation', 'ArrowUp from no active option wraps to the last enabled option');
+    assert.equal(s.activeDescendant, 'field-lab-service-option-19');
+    await page.press('ArrowDown');
+    s = await comboState();
+    assert.equal(s.activeText, 'Case binding', 'ArrowDown wraps past the last option to the first');
+    await page.press('ArrowUp', { modifiers: 1 });
+    await waits.closed('Alt+ArrowUp closes and reverts');
+    s = await comboState();
+    assert.equal(s.inputValue, 'Saddle stitch');
+    assert.equal(s.selectValue, 'saddle-stitch');
+    await page.press('ArrowDown', { modifiers: 1 });
+    await waits.open('Alt+ArrowDown opens');
+    s = await comboState();
+    assert.equal(s.activeText, 'Saddle stitch', 'Alt+ArrowDown activates the committed option');
+    assert.equal(s.activeSelected, 'true', 'active committed option is aria-selected');
+    assert.equal(s.activeIsActive, true);
+
+    // Modifier+arrow combos are not hijacked (native editing keeps them).
+    // Synthetic keydowns set ctrlKey/shiftKey deterministically; CDP
+    // Ctrl+ArrowDown dispatch is unreliable in this Chrome build.
+    const pressComboKey = (init) => page.eval((opts) => {
+      const input = document.querySelector('#lab-combobox [data-ds-combobox-input]');
+      return input.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, cancelable: true, ...opts }));
+    }, init);
+    assert.equal(await pressComboKey({ ctrlKey: true }), true, 'Ctrl+ArrowDown is not defaultPrevented by the combobox');
+    s = await comboState();
+    assert.equal(s.activeText, 'Saddle stitch', 'Ctrl+ArrowDown does not move the active option');
+    assert.equal(await pressComboKey({ shiftKey: true }), true, 'Shift+ArrowDown is not defaultPrevented by the combobox');
+    s = await comboState();
+    assert.equal(s.activeText, 'Saddle stitch', 'Shift+ArrowDown does not move the active option');
+    await page.press('Escape');
+    await waits.closed('Escape closes after modifier checks');
+
+    // Commits dispatch bubbling native input/change on the select, and
+    // re-committing the same value does not dispatch again.
+    await page.eval(() => {
+      const select = document.querySelector('#lab-combobox [data-ds-combobox-select]');
+      window.__comboEvents = { input: 0, change: 0 };
+      select.addEventListener('input', () => { window.__comboEvents.input += 1; });
+      select.addEventListener('change', () => { window.__comboEvents.change += 1; });
+    });
+    await focusCombo();
+    await page.press('ArrowDown');
+    await page.press('ArrowDown');
+    await page.press('ArrowDown');
+    s = await comboState();
+    assert.equal(s.activeText, 'Perfect binding');
+    assert.equal(s.activeSelected, 'false', 'Perfect binding is active but not yet committed');
+    assert.equal(s.activeIsActive, true);
+    assert.equal(s.selectedText, 'Saddle stitch', 'committed option stays aria-selected while another is active');
+    await page.press('Enter');
+    await page.waitFor(() => document.querySelector('#lab-combobox [data-ds-combobox-select]')?.value === 'perfect-binding', { label: 'Enter commits Perfect binding for event counters' });
+    let counts = await page.eval(() => window.__comboEvents);
+    assert.ok(counts.input >= 1 && counts.change >= 1, 'commit dispatches input and change on the select');
+    await focusCombo();
+    await page.press('ArrowDown');
+    await page.press('ArrowDown');
+    await page.press('ArrowDown');
+    s = await comboState();
+    assert.equal(s.activeText, 'Perfect binding', 're-commit spot reaches the committed option');
+    assert.equal(s.activeSelected, 'true', 'active committed option is aria-selected');
+    await page.press('Enter');
+    await waits.closed('re-commit of the same value closes');
+    const countsAfter = await page.eval(() => window.__comboEvents);
+    assert.deepEqual(countsAfter, counts, 're-committing the same value dispatches no further events');
+
+    // Opening a second combobox closes the first.
+    await focusCombo();
+    await waits.open('first combobox open before focusing the second');
+    await page.eval(() => {
+      document.querySelectorAll('#lab-combobox [data-ds-combobox]')[1].querySelector('[data-ds-combobox-input]').focus();
+    });
+    await page.waitFor(() => {
+      const roots = document.querySelectorAll('#lab-combobox [data-ds-combobox]');
+      return roots[0].querySelector('[data-ds-combobox-input]').getAttribute('aria-expanded') === 'false'
+        && roots[1].querySelector('[data-ds-combobox-input]').getAttribute('aria-expanded') === 'true';
+    }, { label: 'focusing the second combobox closes the first' });
+    await page.press('Escape');
+
+    // Outside click on Submit commits before the form submits: the
+    // submitted FormData carries the committed value.
+    await page.eval(() => {
+      const form = document.querySelector('[data-lab-combobox-form]');
+      window.__comboSubmit = null;
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        window.__comboSubmit = Object.fromEntries(new FormData(form).entries());
+      });
+    });
+    await focusCombo();
+    await clearCombo();
+    await page.typeText('Perfect binding');
+    await page.waitFor(() => document.querySelector('#lab-combobox [data-ds-combobox-input]')?.getAttribute('aria-activedescendant') === 'field-lab-service-option-2', { label: 'exact text highlights Perfect binding before Submit' });
+    await page.click('[data-lab-combobox-form] button[type="submit"]');
+    await page.waitFor(() => window.__comboSubmit !== null, { label: 'form submits after outside mousedown settles' });
+    let submitted = await page.eval(() => window.__comboSubmit);
+    assert.deepEqual(submitted, { 'lab-service': 'perfect-binding' }, 'FormData carries the value committed on Submit click');
+    s = await comboState();
+    assert.equal(s.selectValue, 'perfect-binding');
+
+    // Enter with the popup open but no active option closes the popup
+    // without blocking native submission.
+    await page.eval(() => { window.__comboSubmit = null; });
+    await focusCombo();
+    await waits.open('combobox opens with no active option for Enter-submit check');
+    s = await comboState();
+    assert.equal(s.activeDescendant, null, 'focus-open has no active option');
+    await page.press('Enter');
+    await page.waitFor(() => window.__comboSubmit !== null, { label: 'Enter with no active option submits natively' });
+    submitted = await page.eval(() => window.__comboSubmit);
+    assert.deepEqual(submitted, { 'lab-service': 'perfect-binding' });
+    s = await comboState();
+    assert.equal(s.expanded, 'false');
+
+    // Enter with no active option settles as leaving before native
+    // submission: required-empty blocks submit and clears the text.
+    await page.eval(() => { window.__comboSubmit = null; });
+    await focusCombo();
+    await waits.open('combobox opens to clear committed value for required-empty Enter check');
+    await page.press('Escape');
+    await page.press('Escape');
+    s = await comboState();
+    assert.equal(s.selectValue, '', 'committed value cleared before required-empty Enter check');
+    assert.equal(s.inputValue, '');
+    await focusCombo();
+    await waits.open('combobox reopens with no committed value');
+    await page.typeText('zzz');
+    await page.waitFor(() => document.querySelector('#lab-combobox [data-ds-combobox-empty]')?.hidden === false, { label: 'unmatched text shows the empty row before Enter' });
+    s = await comboState();
+    assert.equal(s.activeDescendant, null, 'unmatched text has no active option');
+    await page.press('Enter');
+    await waits.closed('Enter with unmatched text settles and closes');
+    s = await comboState();
+    assert.equal(s.inputValue, '', 'Enter settle clears unmatched text when nothing is committed');
+    assert.equal(s.selectValue, '', 'Enter settle leaves the select empty');
+    assert.equal(s.expanded, 'false');
+    assert.equal(await page.eval(() => window.__comboSubmit), null, 'required-empty Enter does not submit');
+
+    // Committed combobox + unmatched text + Enter: settles back to the
+    // committed label, then native submission carries the committed value.
+    await focusCombo();
+    await clearCombo();
+    await page.typeText('Perfect binding');
+    await page.waitFor(() => document.querySelector('#lab-combobox [data-ds-combobox-input]')?.getAttribute('aria-activedescendant') === 'field-lab-service-option-2', { label: 'exact text highlights Perfect binding for Enter commit' });
+    await page.press('Enter');
+    await page.waitFor(() => document.querySelector('#lab-combobox [data-ds-combobox-select]')?.value === 'perfect-binding', { label: 'Enter commits Perfect binding before unmatched-text check' });
+    assert.equal(await page.eval(() => window.__comboSubmit), null, 'Enter with an active option commits without submitting');
+    await page.typeText('zzz');
+    await page.waitFor(() => document.querySelector('#lab-combobox [data-ds-combobox-empty]')?.hidden === false, { label: 'unmatched suffix shows the empty row before Enter' });
+    s = await comboState();
+    assert.equal(s.activeDescendant, null, 'unmatched suffix has no active option');
+    await page.press('Enter');
+    await page.waitFor(() => window.__comboSubmit !== null, { label: 'Enter settle then submits the committed value' });
+    submitted = await page.eval(() => window.__comboSubmit);
+    assert.deepEqual(submitted, { 'lab-service': 'perfect-binding' }, 'FormData carries the committed value after Enter settle');
+    s = await comboState();
+    assert.equal(s.inputValue, 'Perfect binding', 'Enter settle reverts unmatched text to the committed label');
+    assert.equal(s.selectValue, 'perfect-binding');
+    assert.equal(s.expanded, 'false');
+
+    // Native form reset restores the select default and resyncs the field.
+    await page.click('[data-lab-combobox-form] button[type="reset"]');
+    await page.waitFor(() => {
+      const root = document.querySelector('#lab-combobox [data-ds-combobox]');
+      return root.querySelector('[data-ds-combobox-input]').value === ''
+        && root.querySelector('[data-ds-combobox-select]').value === ''
+        && root.querySelector('[role="option"][aria-selected="true"]') === null;
+    }, { label: 'form reset clears the combobox back to its default' });
+    s = await comboState();
+    assert.equal(s.selectedText, null, 'reset leaves no option selected');
+    assert.equal(s.expanded, 'false');
+    await focusCombo();
+    await waits.open('combobox reopens cleanly after reset');
+    s = await comboState();
+    assert.equal(s.activeDescendant, null, 'no stale active option after reset');
+    assert.equal(s.visibleLabels.length, 20, 'all options visible again after reset');
+    await page.press('Escape');
+  });
+
   test('reduced motion', async (page) => {
     await page.emulate({ colorScheme: 'light', reducedMotion: 'reduce' });
     await page.goto('/design');

@@ -10,6 +10,7 @@ import Icon, { type IconName } from '../components/ui/Icon.astro';
 import Input from '../components/ui/Input.astro';
 import Textarea from '../components/ui/Textarea.astro';
 import Select from '../components/ui/Select.astro';
+import Combobox from '../components/ui/Combobox.astro';
 import Checkbox from '../components/ui/Checkbox.astro';
 import RadioGroup from '../components/ui/RadioGroup.astro';
 import Switch from '../components/ui/Switch.astro';
@@ -70,6 +71,29 @@ const labTableRows = [
   { reference: 'AA-1038', client: 'Kettle & Crumb', service: 'Tables and seating', estimate: '1850', status: 'New', due: '2026-12-16' },
 ];
 
+const labServiceOptions = [
+  { value: 'case-binding', label: 'Case binding' },
+  { value: 'saddle-stitch', label: 'Saddle stitch' },
+  { value: 'perfect-binding', label: 'Perfect binding' },
+  { value: 'spiral-binding', label: 'Spiral binding' },
+  { value: 'coil-binding', label: 'Coil binding — unavailable', disabled: true },
+  { value: 'layflat-binding', label: 'Lay-flat binding' },
+  { value: 'thread-sewing', label: 'Thread sewing' },
+  { value: 'wire-o-binding', label: 'Wire-O binding' },
+  { value: 'comb-binding', label: 'Comb binding' },
+  { value: 'thermal-binding', label: 'Thermal binding' },
+  { value: 'adhesive-binding', label: 'Adhesive binding' },
+  { value: 'hardcover-case-work', label: 'Hardcover case work' },
+  { value: 'paperback-trim', label: 'Paperback trim' },
+  { value: 'book-repair', label: 'Book repair' },
+  { value: 'spine-reinforcement', label: 'Spine reinforcement' },
+  { value: 'endsheet-replacement', label: 'Endsheet replacement' },
+  { value: 'custom-slipcase', label: 'Custom slipcase' },
+  { value: 'gift-wrapping', label: 'Gift wrapping' },
+  { value: 'plateau-finishing', label: 'Plateau finishing' },
+  { value: 'scanner-digitisation', label: 'Scanner digitisation' },
+];
+
 const labTableActions: MenuItem[] = [
   { id: 'view-request', label: 'View request' },
   { id: 'edit-estimate', label: 'Edit estimate' },
@@ -91,6 +115,7 @@ const labTableActions: MenuItem[] = [
       <a class="ds-link" href="#lab-color">Foundations</a>
       <a class="ds-link" href="#lab-buttons">Components</a>
       <a class="ds-link" href="#lab-forms">Forms</a>
+      <a class="ds-link" href="#lab-combobox">Combobox</a>
       <a class="ds-link" href="#lab-states">States</a>
       <a class="ds-link" href="#lab-theming">Theming</a>
       <a class="ds-link" href="#lab-index">Index</a>
@@ -250,6 +275,22 @@ const labTableActions: MenuItem[] = [
           <Switch id="lab-switch-disabled" name="lab-switch-disabled" label="Share feedback requests" disabled help="Turned off by your administrator." />
           <Switch id="lab-switch-error" name="lab-switch-error" label="Auto-save drafts" error="Saving drafts is unavailable right now." />
         </div>
+      </div>
+    </section>
+
+    <section class="ds-lab__section" id="lab-combobox" data-lab="combobox">
+      <h2>Combobox</h2>
+      <p class="ds-lab__note">One choice from a long known list (12 or more options): type to filter, then commit a listed option — typed text never submits as a free-text value. The popup is a quiet hairline panel (paper-raised, hairline border, card radius, soft shadow) matching Menu and the fields, in both voices, and opening it shifts no layout. With JavaScript off, the same field is a native <code>&lt;select&gt;</code> with the same label, options, help or error, and required rule. Keyboard: ArrowDown and ArrowUp move the virtual highlight (disabled options are skipped, movement wraps), Enter commits the highlighted option without submitting, Escape closes first and clears on a second press, and clicking or tabbing away (including onto Submit) commits a highlighted or exactly matched option or reverts unmatched text. See <code>docs/forms.md</code>; use <code>Select</code> for shorter lists.</p>
+      <div class="ds-lab__grid">
+        <form data-lab-combobox-form class="ds-lab__combobox-form">
+          <Combobox label="Service" name="lab-service" required placeholder="Type to filter services" help="Start typing to filter. Arrow keys move, Enter picks. Options marked unavailable are skipped." options={labServiceOptions} />
+          <div class="ds-lab__row">
+            <Button type="submit" variant="secondary" size="sm">Submit</Button>
+            <Button type="reset" variant="secondary" size="sm">Reset</Button>
+          </div>
+        </form>
+        <Combobox label="Service (preset value)" name="lab-service-preset" value="saddle-stitch" placeholder="Type to filter services" help="A preset value shows its label in the field." options={labServiceOptions} />
+        <Combobox label="Service (error)" name="lab-service-error" required placeholder="Type to filter services" help="This help text is replaced by the error." error="Choose a service." options={labServiceOptions} />
       </div>
     </section>
 
@@ -706,6 +747,7 @@ const labTableActions: MenuItem[] = [
         <div><dt>Badge / Tag — ui/Badge.astro</dt><dd>Anatomy: pill + label, 2px ink border, hard offset shadow, optional leading icon for tags. States: static (no hover). Do: accent (brand coral) for emphasis, neutral for counts. Don't: use badges as buttons.</dd></div>
         <div><dt>Icon — ui/Icon.astro</dt><dd>Anatomy: curated bounded set of 60 semantic names in six groups (Navigation 12; Actions &amp; controls 21; Content &amp; media 6; Connection &amp; account 10; Status &amp; feedback 7; Data &amp; commerce 4), single Regular weight, inherits currentColor through semantic tokens, size default 20 (ladder 14/16/18/20/24). States: none of its own. Decorative by default (aria-hidden); <code>label</code> makes a standalone icon role=img with aria-label; icon-only controls name the owning control (Button ariaLabel / Menu triggerLabel) with Tooltip and 44px targets. Do: pair with visible text, one consistent meaning per icon. Don't: add icon packs, mix weights, auto-label decorative icons, or carry status by icon or colour alone. See <code>docs/icons.md</code>. <a href="#lab-icons">Icons lab</a>.</dd></div>
         <div><dt>Input / Textarea / Select — ui/</dt><dd>Anatomy: label, control, help or error. States: hover border, focus-visible ring, error border + message in <code>status-error-strong</code> (semantic status role), disabled dim. Do: always render the label. Don't: use placeholder as the label. <code>Select</code> takes a <code>placeholder</code> prop for its leading empty-value option (required stays invalid until a real choice; never add a second manual empty option). Native date, time, and file fields use <code>Input</code> types <code>date</code> / <code>time</code> / <code>datetime-local</code> / <code>file</code> with visible label and help — no custom pickers or upload widgets. See <code>docs/forms.md</code>.</dd></div>
+        <div><dt>Combobox — ui/Combobox.astro</dt><dd>Anatomy: label, type-to-filter text input (<code>role=combobox</code>, <code>aria-expanded</code>/<code>aria-controls</code>/<code>aria-autocomplete="list"</code>), quiet hairline popup listbox matching Menu, help or error. States: closed, open with virtual focus (<code>aria-activedescendant</code>, disabled options skipped), filtered with a visible “No matches” row and a polite result-count announcement, committed, error (<code>status-error-strong</code>, error replaces help), disabled. Do: use for one choice from a long known list (12 or more), committed values only, native <code>&lt;select&gt;</code> fallback with no JavaScript. Don't: accept free text, use for short lists (use <code>Select</code>), or use as a multi-select. See <code>docs/forms.md</code>. <a href="#lab-combobox">Combobox lab</a>.</dd></div>
         <div><dt>Checkbox / RadioGroup / Switch — ui/</dt><dd>Anatomy: native inputs on 44px label rows — a 20px checkbox box (check mark, or a dash in the native <code>indeterminate</code> state set by the component script), a 20px radio circle in a <code>fieldset</code>/<code>legend</code> stack with optional per-option descriptions, and a 44x24 switch track (label left, toggle right, role=switch on a native checkbox). States: hover border, checked accent fill with an ink mark/dot/knob, focus-visible 2px accent-strong ring, disabled dim, error border + message in <code>status-error-strong</code> linked via aria-describedby + aria-invalid (error replaces help). Do: full-row targets, persistent labels, fieldset/legend groups. Don't: build div checkboxes or button switches, use Switch for choices submitted with a Save button (use Checkbox), or rely on colour alone — shape and position state the value. See <code>docs/forms.md</code>. <a href="#lab-form-controls">Form controls lab</a>.</dd></div>
         <div><dt>Nav — ui/Nav.astro</dt><dd>Anatomy: semantic list of anchors. States: hover wash, active ink, current-page accent underline. Do: mark the current page. Don't: use for button actions.</dd></div>
         <div><dt>Mobile navigation — patterns/Header.astro</dt><dd>Responsive disclosure below 56rem: quiet hairline Menu/Close toggle (aria-expanded/aria-controls, 44px targets) opens an in-flow panel with stacked links (current page aria-current="page" on accent-soft/accent-strong bold) and the actions row below a hairline divider; desktop inline row unchanged at or above 56rem; no-JS fallback keeps links/actions visible with the toggle hidden; closes on Escape (focus returns), outside click, focusout, link activation, and breakpoint crossing; no focus trap, no scroll lock, no animations; ordinary nav/list/anchors, never role="menu". See docs/navigation.md. <a href="#lab-mobile-nav">Mobile navigation lab</a>.</dd></div>
@@ -748,6 +790,7 @@ const labTableActions: MenuItem[] = [
   .ds-lab__row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
   .ds-lab__toc { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; margin-bottom: var(--layout-gutter); }
   .ds-lab__grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+  .ds-lab__combobox-form { display: grid; gap: 0.75rem; align-content: start; }
   .ds-lab__note { margin: 0; font-size: var(--type-body-sm-size); line-height: var(--type-body-sm-leading); color: var(--muted); max-width: var(--measure-prose); }
   .ds-lab__menu-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; width: min(24rem, 100%); min-width: 0; padding: 0.75rem 1rem; background-color: var(--paper-raised); border: var(--border-hairline) solid var(--border); border-radius: var(--radius-card); }
   .ds-lab__band { padding: 1.5rem; border: var(--border-hairline) solid var(--border); border-radius: var(--radius-slab); background-color: var(--paper); }

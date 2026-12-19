@@ -509,7 +509,7 @@ inherits every system contract above:
   inherited and instant. The visible `data-template-note` labels
   the fictional Alder & Ash placeholder content.
 
-## Form controls (Checkbox, RadioGroup, Switch)
+## Form controls (Checkbox, RadioGroup, Switch, Combobox)
 
 `Checkbox`, `RadioGroup`, and `Switch` (`docs/forms.md`) are quiet
 native controls: Checkbox is a native `<input type="checkbox">` in a
@@ -552,6 +552,35 @@ toggles it. No ARIA overrides native semantics.
   construction. They stay quiet hairlines in both voices (no punch
   borders or shadows) in light and dark from the same semantic
   tokens; contrast is unchanged (80/80 pairs).
+- **Combobox (`docs/forms.md`).** DOM focus stays in the text input
+  (`role="combobox"`, labelled by the visible label, `aria-expanded`,
+  `aria-controls`, `aria-autocomplete="list"`); the active option is
+  virtual focus via `aria-activedescendant`, arrows wrap and skip
+  disabled options, and modifier+arrow shortcuts (Ctrl/Meta/Shift)
+  are never hijacked. `aria-selected="true"` stays on the committed
+  option while the active option is styled with `.is-active`, so
+  selection and virtual focus never overwrite each other. A hidden
+  polite status announces the enabled result count (`N results
+  available` / `No results`) and a visible `No matches` row shows
+  when the filter matches nothing. Enter commits the active option
+  without submitting (with no active option it settles as leaving —
+  committing an exact match, reverting unmatched text, or clearing
+  whitespace — then allows native submission/validation); Escape is
+  two-stage (close, then clear); Tab, blur, or
+  clicking away — including onto a form Submit button — settles by
+  committing a highlighted or exactly matched option before the
+  outside control acts, clearing on empty text, or reverting
+  unmatched text. IME composition never commits or blocks Enter.
+  With JavaScript off the field is a real native `<select>` with the
+  same label, options, help/error and required rule; on upgrade the
+  select becomes the visually hidden submission store, `required`
+  transfers to the visible input (the static hidden input is never
+  `required`), commits dispatch bubbling native `input`/`change` on
+  the select, and a native form reset resyncs the field to the
+  select default. Error sets `aria-invalid` and replaces help in
+  `aria-describedby` on both controls; the popup and options have
+  no transitions (the field border collapses to `none` under
+  `prefers-reduced-motion: reduce`).
 - **Layout and summaries.** Follow `docs/forms.md` for the single-
   column layout, fieldset grouping, and the validation + error
   summary pattern reused from the form template/AuthForm: the sample

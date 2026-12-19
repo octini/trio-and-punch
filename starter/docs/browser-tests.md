@@ -11,8 +11,8 @@ builtins and the global WebSocket client in Node 22+.
 
 ## Coverage
 
-The suite has 23 tests: 15 interactions and 8 visual baselines,
-reported as 23/23 when every test passes.
+The suite has 24 tests: 16 interactions and 8 visual baselines,
+reported as 24/24 when every test passes.
 
 Interaction tests live in `tests/browser/interactions.test.mjs`:
 
@@ -32,6 +32,7 @@ Interaction tests live in `tests/browser/interactions.test.mjs`:
 | pagination | Current page is a span with `aria-current="page"`, Previous and Next edge rules hold, page links carry labels, and no buttons sit inside the nav |
 | toast | Error toasts persist and announce assertively, success toasts announce politely, `ds:toast` dispatches work, focus pauses the countdown, and dismissal returns focus |
 | AuthForm | Empty submit shows `There is a problem`, links inline errors, moves focus to the summary, shows `Enter an email address in the format name@example.com.` for a bad address, and clears each error on edit |
+| combobox filter & keyboard | ArrowDown opens and activates without moving DOM focus (`aria-activedescendant`), disabled options are skipped, typing filters and announces the count, Enter commits to the underlying select without submitting, Escape reverts unmatched text, outside click closes, and Tab reverts unmatched text |
 | reduced motion | With `prefers-reduced-motion: reduce` emulated, motion durations zero out, transitions and the spinner animation stop, and accordion, menu, and toast changes apply instantly |
 
 Visual tests live in `tests/browser/visual.test.mjs`. The 8 visual
@@ -180,7 +181,7 @@ a generated site; the starter ships this guide only.
    `page.screenshot(name, { selector? })`. Use the selector form for
    component regions and the full-page form for templates.
 5. Run `npm run test:browser:update` first, open and review every
-   PNG baseline, then run `npm run test:browser` to confirm 23/23-style
+   PNG baseline, then run `npm run test:browser` to confirm 24/24-style
    green (your own count may differ).
 6. In CI, install Chrome or Chromium and set `CHROME_PATH` to the
    binary when it is not on the default platform path.
@@ -219,22 +220,21 @@ Do not:
 
 Recorded against Node v26.0.0 and Google Chrome 159.0.8154.113 on
 macOS (the `darwin-chrome159` baselines). The browser suite passed
-23/23 twice (15 interactions + 8 visual baselines), with no baseline
-bytes changed between runs.
+24/24 (16 interactions + 8 visual baselines), with the home baselines
+regenerated for the 28-primitives homepage facts (see `DESIGN.md`).
 
 Static gates at the same revision:
 
 - smoke: 190 checks, all passing, including the four browser checks
-- starter sync: 139 files (51 single files, 27 UI, 7 patterns, 10
-  sections, 44 cards), `starter:check` in sync
-- catalog: 44 components / 45 files, in sync
-- audit: 53 root files and 54 starter files, 0 errors / 0 warnings
+- starter sync: 142 files (52 single files, 28 UI, 7 patterns, 10
+  sections, 45 cards), `starter:check` in sync
+- catalog: 45 components / 46 files, in sync
+- audit: 54 root files and 55 starter files, 0 errors / 0 warnings
 - contrast: 80/80 AA (48 text pairs at 4.5:1 plus 32 chart pairs at
   3:1, light and dark)
 - builds: 8 pages for the root build and 8 pages for the starter
-  build, homepage facts unchanged (27 primitives, 7 patterns, 80
+  build, homepage facts current (28 primitives, 7 patterns, 80
   contrast checks)
 - doctor: clean
-- versions: 1.3.1 everywhere (`VERSION`, root `package.json`,
-  `DESIGN.md` frontmatter, `components.json` `systemVersion`)
+- versions: 1.3.1 everywhere (`VERSION`, root `package.json`, `DESIGN.md` frontmatter, `components.json` `systemVersion`)
 

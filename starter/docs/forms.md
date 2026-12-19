@@ -4,7 +4,8 @@ Quiet, native-first form controls. Every control keeps a real native
 input underneath a persistent label, links help and error text with
 `aria-describedby`, and marks errors with `aria-invalid` plus words —
 never colour alone. This guide covers `docs/forms.md` usage for
-Input, Textarea, Select, Checkbox, RadioGroup and Switch.
+Input, Textarea, Select, Combobox, Checkbox, RadioGroup and Switch
+(seven controls).
 
 ## Choose a control
 
@@ -16,6 +17,7 @@ Pick by meaning, not by looks.
 | Input | Short text, email, number, search |
 | Textarea | Long text, messages, notes |
 | Select | One choice from five or more known options |
+| Combobox | One choice from a long known list (12+), filterable by typing; committed values only |
 | Checkbox | Multi-select, consent, confirmation — including a native indeterminate parent |
 | RadioGroup | Exactly one choice from two to seven options |
 | Switch | An immediate on/off setting that saves as it is toggled |
@@ -73,6 +75,88 @@ native indeterminate state through a small initializer script that
 sets the `input.indeterminate` property when the `indeterminate` prop
 is passed.
 
+## Combobox
+
+Use `Combobox` for exactly one choice from a long known list
+(12 or more options) where typing to filter beats scrolling:
+service catalogues, product or place pickers, and other fixed sets
+too long for a plain `Select`. It is an editable type-to-filter
+combobox restricted to listed values — the only interaction model
+shipped. Typed text is a filter, never a value: only a committed
+pick (Enter, pointer, or leaving the field with a highlighted or
+exactly matched option) sets the value, and unmatched text reverts
+to the last committed label (or empties). Options may be `disabled`;
+they stay visible, are skipped during keyboard navigation, and
+cannot be committed.
+
+```astro
+---
+import Combobox from '../components/ui/Combobox.astro';
+---
+<Combobox label="Service" name="service" required
+  placeholder="Type to filter services"
+  help="Start typing to filter. Arrow keys move, Enter picks."
+  options={[
+    { value: 'case-binding', label: 'Case binding' },
+    { value: 'saddle-stitch', label: 'Saddle stitch' },
+    { value: 'coil-binding', label: 'Coil binding — unavailable', disabled: true },
+  ]} />
+```
+
+| Prop | Type | Notes |
+| --- | --- | --- |
+| `label` | `string` (required) | Persistent visible label, tied to the control by `for`/`id` |
+| `name` | `string` (required) | Form field name; the native select carries it as the submission store |
+| `options` | `ComboboxOption[]` (required) | `value`/`label` per option, optional `disabled` |
+| `id` | `string` | Field id base; defaults to `field-<name>`, deriving the select, listbox, option, help, and error ids |
+| `placeholder` | `string` | Input placeholder text; in the native fallback it also renders one leading empty-value option |
+| `value` | `string` | Preset committed value; the matching option label shows in the field |
+| `required` | `boolean` | Visible required asterisk; with a `placeholder` (or when no option is preselected) invalid until a real option is committed — without a placeholder and without a preset `value` the first option is the native value |
+| `disabled` | `boolean` | Disables the text input, chevron, and native select |
+| `help` | `string` | Help text linked with `aria-describedby` |
+| `error` | `string` | Error text; replaces help in `aria-describedby` and sets `aria-invalid` |
+| `emptyMessage` | `string` | Visible no-results row text; defaults to `No matches` |
+| `class` | `string` | Merges onto the root element |
+
+Remaining props (`...rest`) forward to the native `<select>`
+fallback. Filtering is case-insensitive substring matching on the
+trimmed option label; an empty filter shows every option. DOM
+focus stays in the text input and the active option is virtual
+focus via `aria-activedescendant`: ArrowDown/ArrowUp move (wrap,
+skip disabled), Alt+ArrowDown opens, Alt+ArrowUp closes, Enter
+commits the active option without submitting (with no active option
+it settles as leaving — committing an exact match, reverting
+unmatched text, or clearing whitespace — then allows native
+submission/validation), Escape closes first (restoring the
+committed label) and clears on a second press, Home/End/Left/Right
+keep native cursor editing, and Tab/blur — or clicking or pressing
+away onto another control, including a form Submit button — commits
+a highlighted or exactly matched option (synced to the select before
+the outside control acts), clears on empty text, or reverts unmatched
+text. A native form reset restores the select default and the field
+resyncs to it. A polite status region (never in `aria-describedby`)
+announces the result count (`N results available` / `No results`).
+The popup is a quiet hairline panel matching Menu, absolutely
+positioned so opening causes no layout shift, with 44px option
+targets; the popup and options have no transitions — the field
+border uses the fast motion token and collapses to `none` under
+`prefers-reduced-motion: reduce`.
+IME composition is guarded: nothing commits mid-composition.
+
+With JavaScript off (or before upgrade), the field is a real native
+`<select>` with the same label, options, help/error, and required
+rule. On upgrade, the select becomes visually hidden (never
+`display:none`, so form state survives) and stays the submission
+store: commits sync `select.value` and dispatch bubbling native
+`input` and `change` events on the select, the text input (which
+has no `name`) takes `required` so native validation focuses the
+visible field, and the label's `for` moves to the text input.
+
+Do use Combobox for one choice from a long known list where
+filtering helps people find the option faster. Do not use it for
+free text (use Input), for fewer than 12 options (use Select), or
+as a multi-select (use Checkbox).
+
 ## Layout and grouping
 
 Use a single column capped at the narrow container (`44rem`,
@@ -87,7 +171,11 @@ provides them.
   be left unanswered and validated. The `placeholder` prop renders one
   leading empty-value option; never add a second empty option by hand.
   A required Select is invalid until a real choice is made; an optional
-  Select stays clearable back to its placeholder.
+  Select stays clearable back to its placeholder. A Combobox
+  `placeholder` plays the same role in its native fallback, and a
+  required Combobox is invalid until an option is committed — with a
+  `placeholder` (or when no option is preselected); without a
+  placeholder and preset value the first option is selected natively.
 
 ```astro
 <Select label="Topic" name="topic" placeholder="Choose a topic" required
@@ -178,15 +266,29 @@ On an invalid submit, show an error summary and move focus to it once:
   under `prefers-reduced-motion` by construction. Light and dark
   modes come from the same semantic tokens.
 - Every row is at least 44px (`2.75rem`) tall.
+- Combobox keeps DOM focus in its text input and moves a virtual
+  highlight with `aria-activedescendant` (wrapping, skipping
+  disabled options); a hidden polite status announces result
+  counts and `No results`, and a visible `No matches` row shows
+  when the filter matches nothing. Escape is two-stage (close,
+  then clear), Tab/blur commits a highlighted or exactly matched
+  option or reverts unmatched text, opening the absolute popup
+  shifts no layout, options are 44px targets, and the popup and
+  options have no transitions (the field border uses the fast motion
+  token and collapses to `none` under `prefers-reduced-motion: reduce`).
 
 ## Verification
 
 Run the project gates after changing form controls: `npm run audit`
-on root and starter, the contrast check (`node scripts/contrast.mjs`,
-48/48), catalog build/check (`36 components, 37 files`), starter sync
-check, and both Astro builds. The lab demos live at
-`data-lab="form-controls"` on the design page; Checkbox, RadioGroup
-and Switch are catalogued with their `indeterminate`, `fieldset` and
-`legend` contracts, and the shapes above reference
+on root and starter (54 / 55 files), the contrast check
+(`node scripts/contrast.mjs`, 80/80), catalog build/check (`45
+components, 46 files`), starter sync check (142 files: 52 single,
+28 UI, 7 patterns, 10 sections, 45 cards), smoke (190 checks),
+browser tests (24/24: 16 interactions + 8 visual baselines), and
+both Astro builds (8 pages each). The lab demos live at
+`data-lab="form-controls"` and `data-lab="combobox"` on the design
+page; Checkbox, RadioGroup, Switch and Combobox are catalogued with
+their `indeterminate`, `fieldset` and `legend` contracts (Combobox:
+`options`, `emptyMessage`), and the shapes above reference
 `docs/templates/form-guide.md`, AuthForm, `aria-describedby`,
 `aria-invalid` and `role="status"`.
