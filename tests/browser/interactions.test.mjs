@@ -67,6 +67,24 @@ const focusSortFn = (caption, key) => {
 export default function register({ test }) {
   test('skip link/focus order', async (page) => {
     await page.goto('/design');
+    const fonts = await page.eval(async () => {
+      if (document.fonts && document.fonts.ready) { try { await document.fonts.ready; } catch { /* ignore */ } }
+      const h1 = document.querySelector('h1');
+      const loaded = [...document.fonts]
+        .filter((face) => face.status === 'loaded')
+        .map((face) => face.family.replace(/^['"]|['"]$/g, ''));
+      return {
+        headingFont: h1 ? getComputedStyle(h1).fontFamily : '',
+        bodyFont: getComputedStyle(document.body).fontFamily,
+        bricolageLoaded: document.fonts.check('700 16px "Bricolage Grotesque Variable"'),
+        interLoaded: document.fonts.check('400 16px "Inter Variable"'),
+        loaded: [...new Set(loaded)],
+      };
+    });
+    assert.match(fonts.headingFont, /Bricolage Grotesque Variable/, `h1 uses Bricolage Grotesque Variable (got ${fonts.headingFont})`);
+    assert.match(fonts.bodyFont, /Inter Variable/, `body uses Inter Variable (got ${fonts.bodyFont})`);
+    assert.ok(fonts.bricolageLoaded, `Bricolage Grotesque Variable face loaded (loaded: ${fonts.loaded.join(', ')})`);
+    assert.ok(fonts.interLoaded, `Inter Variable face loaded (loaded: ${fonts.loaded.join(', ')})`);
     await page.press('Tab');
     await page.waitFor(() => document.activeElement?.classList?.contains('ds-skip-link') === true, { label: 'skip link focused after Tab' });
     const info = await page.eval(() => {

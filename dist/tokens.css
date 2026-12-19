@@ -23,8 +23,8 @@
   --data-light-mint: #7fe6cb; /** Light mint. Dark-mode data-3 value; categorical series 3 at chart-safe contrast. Primitives are never consumed directly; go through semantic data roles. */
   --border-hairline: 1px; /** Quiet borders, fields, overlays, table chrome. */
   --border-punch: 2px; /** Default voice borders (Button, Card, Badge). */
-  --font-body: Inter, ui-sans-serif, system-ui, sans-serif; /** Body text and UI. */
-  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif; /** Headlines and display text. */
+  --font-body: 'Inter Variable', ui-sans-serif, system-ui, sans-serif; /** Body text and UI. Fontsource registers the variable family as Inter Variable. */
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif; /** Headlines and display text. Fontsource registers the variable family as Bricolage Grotesque Variable. */
   --ink-50: #fbf8f5; /** Dark-mode primary text. */
   --ink-300: #c4b3cc; /** Dark-mode secondary (muted) text. */
   --ink-500: #6b5a78; /** Light-mode secondary (muted) text. Passes AA on cream paper. */

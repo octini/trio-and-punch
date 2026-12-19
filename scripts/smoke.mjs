@@ -1493,7 +1493,7 @@ const checks = [
   ['rounded-card utility', out.includes('.ds\\:rounded-card')],
   ['rounded-punch utility', out.includes('.ds\\:rounded-punch')],
   ['shadow-soft utility', out.includes('.ds\\:shadow-soft')],
-  ['font-display utility', out.includes('.ds\\:font-display')],
+  ['font-display utility', out.includes('.ds\\:font-display') && css.includes('@fontsource-variable/bricolage-grotesque/index.css') && css.includes('@fontsource-variable/inter/index.css') && tokensCss.includes('Bricolage Grotesque Variable') && tokensCss.includes('Inter Variable') && out.includes('Bricolage Grotesque Variable') && out.includes('Inter Variable')],
   ['accent color value present', out.includes('--ds-color-accent') || out.includes('var(--accent')],
   ['dark variant wired', css.includes('@custom-variant dark')],
   ['punch default on Button', buttonSrc.includes('3px 3px 0 var(--ink)') && buttonSrc.includes('var(--border-punch)')],

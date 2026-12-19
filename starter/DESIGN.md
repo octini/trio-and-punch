@@ -243,7 +243,11 @@ Status handles: `ds:bg-status-error-soft`, `ds:text-status-error-strong`,
 
 Two families, both variable, both OFL, wired in `src/styles/theme.css`
 via Fontsource (`@fontsource-variable/bricolage-grotesque`,
-`@fontsource-variable/inter`):
+`@fontsource-variable/inter`). The Fontsource variable packages register
+the families as `Bricolage Grotesque Variable` and `Inter Variable`, and
+`--font-display` / `--font-body` in `tokens/tokens.json` use those exact
+names so the `@font-face` rules match — without the `Variable` suffix,
+headings and body fall back to system fonts:
 
 - **Display — Bricolage Grotesque.** Headings and the display role only.
 - **Body — Inter.** Everything else; the `html` default.
@@ -3124,3 +3128,9 @@ no preview pages, no `PreviewTrio` layout, no `preview-trio.css`.
   mentions are historical verification records, the v1.2.0 changelog
   section, motion-scale/lab history notes, and the historical benchmark
   baseline. `AGENTS.md` was not edited (protected floor; manual item).
+
+## Verification — font family tokens (recorded 2026-12-19)
+
+- **Root cause:** Fontsource's variable CSS declares `Bricolage Grotesque Variable` and `Inter Variable`; token values requested `Bricolage Grotesque` and `Inter`, so computed styles fell back to system-ui/ui-sans-serif on dev and Pages.
+- **Regression first:** browser test `skip link/focus order` failed before the fix (`h1 uses Bricolage Grotesque Variable (got "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif)`, tests/browser/interactions.test.mjs:84), then passed after the token rebuild (`PASS skip link/focus order`, filtered run 1 passed, 0 failed); all 8 visual baselines regenerated and content-changed (home light/dark/mobile, lab tabs light/dark, lab table light, form template light/dark).
+- **Gates:** smoke 190/190 PASS; browser 23/23 PASS (15 interactions + 8 snapshots, normal run after `--update-snapshots` reported 8 captured, 8 baselines updated); contrast 80/80 (`contrast: all 80 spot-checks pass AA`); starter sync 138 files (50 single) in sync; catalog 44 components / 45 files in sync; root/starter audit 53/54 files 0 errors, 0 warnings; local build 8 pages; `impeccable doctor` clean (no drift found).
