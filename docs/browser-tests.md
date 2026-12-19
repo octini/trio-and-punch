@@ -4,7 +4,7 @@ Browser tests run the built site in real Chrome and drive it through
 the Chrome DevTools Protocol (CDP). They cover keyboard, focus, ARIA,
 and pointer behaviour that source checks cannot see, plus visual
 baselines for key pages in light and dark mode. The suite is version
-1.3.0 of the system contract. No Playwright or Puppeteer dependency
+1.3.1 of the system contract. No Playwright or Puppeteer dependency
 is used — say it plainly: there is no Playwright dependency and no
 Puppeteer dependency. The harness is zero-dependency, built on Node
 builtins and the global WebSocket client in Node 22+.

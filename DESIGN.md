@@ -1,8 +1,8 @@
 ---
 name: portable-design-system
-version: 1.3.0
+version: 1.3.1
 wave: 5
-status: v1.3.0-first-public-release
+status: v1.3.1-patch-release
 source_of_truth: tokens/tokens.json
 generator: style-dictionary@4.4.0
 entry: src/styles/theme.css
@@ -10,7 +10,7 @@ fonts: [Bricolage Grotesque, Inter]
 license_notes: Bricolage Grotesque + Inter via Fontsource variable packages (OFL). No third-party design-system code or brand assets.
 ---
 
-# Design System v1.3 — Trio + Punch
+# Design System v1.3.1 — Trio + Punch
 
 Docs: `README.md` (repo quick start + five-minute new-project path) ·
 `starter/` (self-contained starter kit; canonical copies synced — see
@@ -18,7 +18,7 @@ Starter kit in the Overview below) · `AGENT_PLAYBOOK.md` (agent-facing
 operating guide) ·
 `docs/principles.md` (why) · `docs/accessibility.md` (contrast,
 focus, motion, per-component notes) · `docs/content-voice.md` (Content voice: comprehensive voice and copy playbook — voice traits, tone-by-context matrix, mechanics, message formulas, component and page-template copy, AI-tell blocklist, copy bank, QA checklist)
-· `docs/governance.md` (governance guide: SemVer/change classes, release cadence + gate checklist, Stable/Deprecated/Proposed maturity, deprecation incl. legacy motion aliases, change proposals/ownership, local exceptions register) · `docs/browser-tests.md` (browser tests guide: zero-dependency Chrome/CDP harness coverage, run commands, harness behaviour, snapshot naming, known limitations, portable recipe for generated sites) · `docs/changelog.md` (v1.3.0 first public release) · `docs/forms.md` (forms guide:
+· `docs/governance.md` (governance guide: SemVer/change classes, release cadence + gate checklist, Stable/Deprecated/Proposed maturity, deprecation incl. legacy motion aliases, change proposals/ownership, local exceptions register) · `docs/browser-tests.md` (browser tests guide: zero-dependency Chrome/CDP harness coverage, run commands, harness behaviour, snapshot naming, known limitations, portable recipe for generated sites) · `docs/changelog.md` (v1.3.1 patch release; v1.3.0 first public release) · `docs/forms.md` (forms guide:
 control chooser, grouping/layout, validation + error summary pattern,
 `Checkbox`/`RadioGroup`/`Switch`) · `docs/loading.md` (loading states guide: Button loading, Spinner, Skeleton, Progress) · `docs/alerts.md` (alerts guide: Alert persistent inline status, tones, live roles, dismiss) · `docs/theming.md` (theming guide: Base pre-paint script, meta color-scheme, ThemeToggle, dark pages/images) · `docs/icons.md` (icons guide: 60 curated Phosphor Regular names in six groups, semantic mapping, size ladder, currentColor, accessibility) · `docs/navigation.md` (mobile navigation guide: responsive Header disclosure, 56rem breakpoint, Menu/Close toggle, no-JS fallback) · `docs/table.md` (tables guide: labelled focusable scroll region, Column align/tabular, sorting announcements, selectable native checkboxes + indeterminate + `ds:table-select`, row actions quiet Menu + `ds:table-action`, state composition with Skeleton/EmptyState/ErrorState, mobile/no card reflow/no sticky default, accessibility) · `docs/brand.md` (brand guide: punch dot mark, favicon set, 1200×630 OG card, Base metadata defaults) · `docs/imagery.md` (imagery guide: evidence over decoration, real photos/screenshots/flat diagrams, quiet hairline frames, aspect ratios 16:9/2:1/3:2/4:3/1:1, alt/captions, performance/dark mode) · `docs/data-viz.md` (data visualization guide: chart chooser/rules, `data-1`/`data-2`/`data-3`/`data-neutral`/`data-seq-1`–`data-seq-4` roles at 3:1, max 3 series + Other, direct labels, accessible data table) · `docs/content-primitives.md` (content primitives guide: Avatar/Divider/Link/Figure, `.ds-link`, `.ds-figure`/`.ds-media`, accessibility) · `scripts/audit.mjs` (portable
 source audit; `npm run audit`) · `docs/definition-of-done.md`
@@ -35,7 +35,7 @@ Props via `scripts/build-catalog.mjs`; `npm run catalog:build` /
 `scripts/benchmark.mjs` (benchmark harness; `npm run benchmark`). Homepage: `src/pages/index.astro`
 (route `/`). Lab + component index: `src/pages/design.astro`
 (route `/design`). Section recipes: `src/sections/` (10 recipes built from existing components/tokens); showcase `src/pages/sections.astro` (route `/sections`, labelled Tidewater Books sample copy). Marketing landing template: `src/pages/templates/marketing.astro` (route `/templates/marketing`, labelled Harborline Bicycle Works sample copy; agent card `docs/templates/marketing-landing.md`). Content/docs template: `src/pages/templates/content.astro` (route `/templates/content`, labelled Fieldnote sample copy; agent card `docs/templates/content-guide.md`); `.ds-prose` prose styles live in `src/styles/theme.css`. Form page template: `src/pages/templates/form.astro` (route `/templates/form`, labelled Alder & Ash Woodworking sample copy; agent card `docs/templates/form-guide.md`). Data-list page template: `src/pages/templates/data-list.astro` (route `/templates/data-list`, labelled Alder & Ash Woodworking sample copy; agent card `docs/templates/data-list-guide.md`). 404/error page template: `src/pages/templates/404.astro` (route `/templates/404`, labelled Alder & Ash Woodworking sample copy; agent card `docs/templates/404-guide.md`). Copy-in set: see
-AGENTS.md (public agent instructions, v1.3.0) and `VERSION`.
+AGENTS.md (public agent instructions, v1.3.1) and `VERSION`.
 
 ## Overview
 
@@ -51,7 +51,7 @@ Tabs, Accordion, Breadcrumbs, Pagination, Toast, Menu, and the
 homepage route (see docs/changelog.md). `AGENT_PLAYBOOK.md` is the agent operating guide (workflow, component chooser, forbidden tells, done checklist).
 
 **Starter kit.** `starter/` is a self-contained new-project kit at
-version 1.3.0 of the system: its own `package.json`, token source,
+version 1.3.1 of the system: its own `package.json`, token source,
 theme, components, patterns, section recipes, docs, playbook, and three starter-unique pages (`/`
 overview, `/guide` with breadcrumbs/table/accordion, `/contact` with a
 plain labelled form) plus the synced marketing, content, form, data-list, and 404 template routes
@@ -1706,7 +1706,7 @@ SemVer + release when ready + human changelog):
   `PATCH` for backward-compatible fixes (corrected values,
   contrast/focus/layout fixes, doc/copy corrections within the
   existing API, no new public contract). Current version is
-  `1.3.0`. Version stamps move together at release: `VERSION`,
+  `1.3.1`. Version stamps move together at release: `VERSION`,
   root `package.json` (+ lock root fields), `DESIGN.md`
   frontmatter, `docs/changelog.md` dated heading,
   `components.json` `systemVersion`, homepage/lab stamps.
@@ -3134,3 +3134,13 @@ no preview pages, no `PreviewTrio` layout, no `preview-trio.css`.
 - **Root cause:** Fontsource's variable CSS declares `Bricolage Grotesque Variable` and `Inter Variable`; token values requested `Bricolage Grotesque` and `Inter`, so computed styles fell back to system-ui/ui-sans-serif on dev and Pages.
 - **Regression first:** browser test `skip link/focus order` failed before the fix (`h1 uses Bricolage Grotesque Variable (got "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif)`, tests/browser/interactions.test.mjs:84), then passed after the token rebuild (`PASS skip link/focus order`, filtered run 1 passed, 0 failed); all 8 visual baselines regenerated and content-changed (home light/dark/mobile, lab tabs light/dark, lab table light, form template light/dark).
 - **Gates:** smoke 190/190 PASS; browser 23/23 PASS (15 interactions + 8 snapshots, normal run after `--update-snapshots` reported 8 captured, 8 baselines updated); contrast 80/80 (`contrast: all 80 spot-checks pass AA`); starter sync 138 files (50 single) in sync; catalog 44 components / 45 files in sync; root/starter audit 53/54 files 0 errors, 0 warnings; local build 8 pages; `impeccable doctor` clean (no drift found).
+
+## Verification — v1.3.1 patch release (recorded 2026-12-19)
+
+- Version stamps read 1.3.1: `VERSION`, root `package.json` and `package-lock.json` root fields, `starter/package.json`, `DESIGN.md` frontmatter, `docs/changelog.md` dated v1.3.1 heading, `components.json` `systemVersion` and the Footer catalog card/example, homepage and design-lab version labels. `AGENTS.md` was not edited (protected floor; still v1.3.0, residual manual update).
+- Catalog in sync: 44 components / 45 files. Starter in sync: 138 files (50 single, 27 UI, 7 patterns, 10 sections, 44 cards).
+- `./node_modules/.bin/jiti scripts/smoke.mjs` 190/190 PASS; `./node_modules/.bin/jiti scripts/contrast.mjs` 80/80 AA.
+- `./node_modules/.bin/jiti scripts/browser-test.mjs --update-snapshots` regenerated visual baselines for the v1.3.1 visible labels; normal `./node_modules/.bin/jiti scripts/browser-test.mjs` 23/23 PASS (15 interactions + 8 visual baselines).
+- `./node_modules/.bin/jiti scripts/audit.mjs` root PASS (53 files, 0/0); `--root starter` PASS (54 files, 0/0).
+- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root); `./node_modules/.bin/astro build --root starter` exit 0 — 8 pages (starter).
+- `./node_modules/.bin/impeccable doctor` clean.

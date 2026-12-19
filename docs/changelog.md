@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## v1.3.1 — 2026-12-19
+
+PATCH release collecting the post-v1.3.0 fixes on `main`; no new components or layout/token contract changes beyond the Fontsource family-name token correction.
 
 - **Font token fix.** `tokens/tokens.json` now uses the Fontsource variable family names `Bricolage Grotesque Variable` and `Inter Variable` so headings and body render in the bundled fonts instead of system fallbacks. Added browser assertions in `skip link/focus order`, tightened the smoke font check, rebuilt `dist/tokens.css`, synced the starter, and regenerated the 8 visual baselines.
 - **CI + Pages follow-ups.** CI builds before running smoke (smoke inspects `build/design/index.html`); `deploy.yml` no longer attempts to create the Pages site with a workflow token, and README documents enabling Pages once in Settings → Pages → Source: GitHub Actions.

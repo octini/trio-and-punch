@@ -53,7 +53,7 @@
 
 ```astro
 import Footer from '../components/patterns/Footer.astro';
-<Footer note="Trio + Punch design system, version 1.3.0.">
+<Footer note="Trio + Punch design system, version 1.3.1.">
   <a href="/guide">Guide</a>
   <a href="/design">Component lab</a>
 </Footer>
