@@ -247,7 +247,7 @@ if (errors.length > 0) {
   });
 
   const versionPath = join(repoRoot, 'VERSION');
-  const systemVersion = existsSync(versionPath) ? readFileSync(versionPath, 'utf8').trim() || '1.3.1' : '1.3.1';
+  const systemVersion = existsSync(versionPath) ? readFileSync(versionPath, 'utf8').trim() || '1.4.0' : '1.4.0';
 
   const components = sorted.map((entry) => {
     const slug = slugify(entry.name);

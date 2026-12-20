@@ -7,7 +7,7 @@ accessible components. Everything is driven by one token source, so the
 whole kit — pages, components, docs, and agent playbook — copies into a
 new project without dragging a framework along.
 
-Current release: v1.3.1 (patch release; v1.3.0 was the first public release).
+Current release: v1.4.0 (minor release; v1.3.0 was the first public release).
 
 ## Quick start (this repo)
 

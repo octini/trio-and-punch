@@ -100,14 +100,14 @@ const labTableActions: MenuItem[] = [
   { id: 'archive-request', label: 'Archive request', danger: true, separatorBefore: true },
 ];
 ---
-<Base title="Design lab — v1.3.1">
+<Base title="Design lab — v1.4.0">
   <Header brandLabel="Trio + Punch" brandHref="/design" items={navItems}>
     <span slot="actions"><Button size="sm" href="#lab-index">Index</Button></span>
   </Header>
 
   <main id="main-content" tabindex="-1" class="ds-lab">
     <PageHeader
-      eyebrow="Design system v1.3.1"
+      eyebrow="Design system v1.4.0"
       title="Component lab"
       lede="Every primitive and pattern with its variants in the portfolio trio, punch voice by default. Tab through to check focus rings; hover and press to check feedback."
     />
@@ -777,7 +777,7 @@ const labTableActions: MenuItem[] = [
 
   <script>document.querySelectorAll('[data-motion-replay]').forEach((button) => { button.addEventListener('click', () => { const sample = button.closest('[data-motion-sample]'); if (!sample) return; sample.classList.remove('is-playing'); void sample.offsetWidth; sample.classList.add('is-playing'); }); });</script>
   <script>document.querySelectorAll('[data-toast-demo]').forEach((button) => { button.addEventListener('click', () => { const status = button.getAttribute('data-toast-demo') || 'info'; const messages = { success: { title: 'Changes saved', message: 'Your profile is up to date.' }, info: { title: 'Copied to clipboard', message: 'The link is ready to share.' }, error: { title: "Couldn't send invite", message: 'Check the email address and try again.' } }; const detail = { status, ...(messages[status] || messages.info) }; document.dispatchEvent(new CustomEvent('ds:toast', { detail })); }); });</script>
-  <script>document.addEventListener('ds:menu-select', (event) => { const status = document.querySelector('[data-menu-status]'); if (status) { const detail = event.detail || {}; status.textContent = 'Selected: ' + (detail.label || 'action'); } });</script><Footer note="Design system v1.3.1 — original synthesis, MIT Phosphor icons.">
+  <script>document.addEventListener('ds:menu-select', (event) => { const status = document.querySelector('[data-menu-status]'); if (status) { const detail = event.detail || {}; status.textContent = 'Selected: ' + (detail.label || 'action'); } });</script><Footer note="Design system v1.4.0 — original synthesis, MIT Phosphor icons.">
     <a href="/sections">Section recipes</a>
     <a href="/templates/marketing">Marketing template</a>
   </Footer>

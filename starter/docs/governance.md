@@ -1,6 +1,6 @@
 # Governance
 
-This guide is the lightweight contract for a long-lived portable copy-in system. It states how versions change, how releases ship, how components mature and retire, and how decisions are recorded. The governed artifacts are the copy-in set: tokens, components, patterns, sections, templates, docs and guides, public brand assets, and the starter. The system is governed through written decisions and gates, not ceremony. The current version is `1.3.1`.
+This guide is the lightweight contract for a long-lived portable copy-in system. It states how versions change, how releases ship, how components mature and retire, and how decisions are recorded. The governed artifacts are the copy-in set: tokens, components, patterns, sections, templates, docs and guides, public brand assets, and the starter. The system is governed through written decisions and gates, not ceremony. The current version is `1.4.0`.
 
 Read this guide with `DESIGN.md` for the design contract and `docs/definition-of-done.md` for the gate sequence and checklists. Where this guide and a recorded decision disagree, the latest recorded decision wins and the older statement receives a dated note. Historical decisions are never silently rewritten.
 
@@ -10,7 +10,7 @@ register, without changing the shared rules in this guide.
 
 ## Versioning
 
-Versions follow Semantic Versioning (`SemVer`). A version has the form `MAJOR.MINOR.PATCH`. The current version is `1.3.1`. `v1.3.0` is the first public release; `v1.3.1` is the current patch release; `v1.1` and `v1.2` were internal iterations.
+Versions follow Semantic Versioning (`SemVer`). A version has the form `MAJOR.MINOR.PATCH`. The current version is `1.4.0`. `v1.3.0` is the first public release; `v1.3.1` is the patch release; `v1.4.0` is the current minor release; `v1.1` and `v1.2` were internal iterations.
 
 | Change class | Version | Examples |
 |---|---|---|
@@ -112,7 +112,7 @@ Deprecation checklist for the announcement release:
 
 No new code, tokens, or components use these aliases. Smoke keeps verifying the aliases until removal. Removal is no earlier than `v2.0.0`. The changelog carries a migration note at removal. No new aliases are added without this same policy.
 
-Timeline: `v1.3.1 (current) → v1.x minor deprecation window → v2.0.0 removal`
+Timeline: `v1.4.0 (current) → v1.x minor deprecation window → v2.0.0 removal`
 
 ## Change proposals
 
@@ -217,7 +217,7 @@ Do not:
 This guide ships as a docs-only governance change. Verify:
 
 - `docs/governance.md` is synced to the starter by the sync script
-- Current version stamps read `1.3.1` (patch release; v1.3.0 was the first public release)
+- Current version stamps read `1.4.0` (minor release; v1.3.0 was the first public release; v1.3.1 was the patch release)
 - `npm run smoke` passes after the governance checks are added (190/190)
 - `npm run test:browser` reports 23/23 (15 interactions + 8 visual baselines; see `docs/browser-tests.md`)
 - `npm run catalog:check` reports 44 components / 45 files

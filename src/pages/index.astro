@@ -1,5 +1,5 @@
 ---
-// Homepage route `/` (v1.3.1). Static page over the v1.3.1 system: existing
+// Homepage route `/` (v1.4.0). Static page over the v1.4.0 system: existing
 // Base/Header/Footer/Button/Badge/Icon only, semantic tokens only, no
 // new JS, no new tokens, no external assets.
 import Base from '../layouts/Base.astro';
@@ -24,7 +24,7 @@ const swatches = [
   { name: 'mint', label: 'mint', token: '--support-2' },
 ];
 ---
-<Base title="Trio + Punch — Design system v1.3.1">
+<Base title="Trio + Punch — Design system v1.4.0">
   <Header brandLabel="Trio + Punch" brandHref="/" items={navItems}>
     <span slot="actions"><Button size="sm" href="/design">Open lab</Button></span>
   </Header>
@@ -33,7 +33,7 @@ const swatches = [
       <div class="ds-home__inner">
         <div class="ds-home__hero-grid">
           <div>
-            <p class="ds-home__eyebrow">Portable design system <span aria-hidden="true">·</span> v1.3.1</p>
+            <p class="ds-home__eyebrow">Portable design system <span aria-hidden="true">·</span> v1.4.0</p>
             <h1 id="home-title" class="ds-home__title">Warm paper, plum ink, and a little punch.</h1>
             <p class="ds-home__lede">An original design system built on cream paper and plum ink, one coral accent, periwinkle and mint supports, and a punch voice that shows up in the borders. Accessible by default, portable by design.</p>
             <div class="ds-home__actions">
@@ -234,7 +234,7 @@ npm run dev        # → /design</code></pre>
       </div>
     </section>
   </main>
-  <Footer note="Design system v1.3.1 — original synthesis, MIT Phosphor icons.">
+  <Footer note="Design system v1.4.0 — original synthesis, MIT Phosphor icons.">
     <a href="/design">Design lab</a>
     <a href="/sections">Sections</a>
     <a href="/templates/marketing">Marketing</a>
