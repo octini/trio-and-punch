@@ -12,118 +12,61 @@ license_notes: Bricolage Grotesque + Inter via Fontsource variable packages (OFL
 
 # Design System v1.4 — Trio + Punch
 
-Docs: `README.md` (repo quick start + five-minute new-project path) ·
-`starter/` (self-contained starter kit; canonical copies synced — see
-Starter kit in the Overview below) · `AGENT_PLAYBOOK.md` (agent-facing
-operating guide) ·
-`docs/principles.md` (why) · `docs/accessibility.md` (contrast,
-focus, motion, per-component notes) · `docs/content-voice.md` (Content voice: comprehensive voice and copy playbook — voice traits, tone-by-context matrix, mechanics, message formulas, component and page-template copy, AI-tell blocklist, copy bank, QA checklist)
-· `docs/governance.md` (governance guide: SemVer/change classes, release cadence + gate checklist, Stable/Deprecated/Proposed maturity, deprecation incl. legacy motion aliases, change proposals/ownership, local exceptions register) · `docs/browser-tests.md` (browser tests guide: zero-dependency Chrome/CDP harness coverage, run commands, harness behaviour, snapshot naming, known limitations, portable recipe for generated sites) · `docs/changelog.md` (v1.4.0 current minor release; v1.3.1 patch; v1.3.0 first public release) · `docs/forms.md` (forms guide:
-control chooser, grouping/layout, validation + error summary pattern,
-`Checkbox`/`RadioGroup`/`Switch`) · `docs/loading.md` (loading states guide: Button loading, Spinner, Skeleton, Progress) · `docs/alerts.md` (alerts guide: Alert persistent inline status, tones, live roles, dismiss) · `docs/theming.md` (theming guide: Base pre-paint script, meta color-scheme, ThemeToggle, dark pages/images) · `docs/icons.md` (icons guide: 60 curated Phosphor Regular names in six groups, semantic mapping, size ladder, currentColor, accessibility) · `docs/navigation.md` (mobile navigation guide: responsive Header disclosure, 56rem breakpoint, Menu/Close toggle, no-JS fallback) · `docs/table.md` (tables guide: labelled focusable scroll region, Column align/tabular, sorting announcements, selectable native checkboxes + indeterminate + `ds:table-select`, row actions quiet Menu + `ds:table-action`, state composition with Skeleton/EmptyState/ErrorState, mobile/no card reflow/no sticky default, accessibility) · `docs/brand.md` (brand guide: punch dot mark, favicon set, 1200×630 OG card, Base metadata defaults) · `docs/imagery.md` (imagery guide: evidence over decoration, real photos/screenshots/flat diagrams, quiet hairline frames, aspect ratios 16:9/2:1/3:2/4:3/1:1, alt/captions, performance/dark mode) · `docs/data-viz.md` (data visualization guide: chart chooser/rules, `data-1`/`data-2`/`data-3`/`data-neutral`/`data-seq-1`–`data-seq-4` roles at 3:1, max 3 series + Other, direct labels, accessible data table) · `docs/content-primitives.md` (content primitives guide: Avatar/Divider/Link/Figure, `.ds-link`, `.ds-figure`/`.ds-media`, accessibility) · `scripts/audit.mjs` (portable
-source audit; `npm run audit`) · `docs/definition-of-done.md`
-(automated gates, manual accessibility + visual checklists, AI audit
-loop) · `docs/site-quality.md` (generated-site quality scorecard: Nielsen
-10 heuristics /40, Impeccable detect + critique workflow, detector triage
-with deliberate Trio + Punch exemptions, recording template) ·
-`components.json` (generated machine catalog) · `docs/components/` (44
-generated agent cards covering UI, patterns, and section recipes; source `catalog/components.meta.json` + Astro
-Props via `scripts/build-catalog.mjs`; `npm run catalog:build` /
-`npm run catalog:check`) ·
-`benchmarks/README.md` (fresh-project benchmark protocol) ·
-`benchmarks/rubric.md` (benchmark scoring rubric) ·
-`benchmarks/briefs/` (the 4 benchmark briefs) ·
-`benchmarks/results/2026-12-18-baseline.md` (benchmark baseline results) ·
-`benchmarks/results/2026-12-19-v1.4.md` (v1.4 rerun results) ·
-`scripts/benchmark.mjs` (benchmark harness; `npm run benchmark`). Homepage: `src/pages/index.astro`
-(route `/`). Lab + component index: `src/pages/design.astro`
-(route `/design`). Section recipes: `src/sections/` (10 recipes built from existing components/tokens); showcase `src/pages/sections.astro` (route `/sections`, labelled Tidewater Books sample copy). Marketing landing template: `src/pages/templates/marketing.astro` (route `/templates/marketing`, labelled Harborline Bicycle Works sample copy; agent card `docs/templates/marketing-landing.md`). Content/docs template: `src/pages/templates/content.astro` (route `/templates/content`, labelled Fieldnote sample copy; agent card `docs/templates/content-guide.md`); `.ds-prose` prose styles live in `src/styles/theme.css`. Form page template: `src/pages/templates/form.astro` (route `/templates/form`, labelled Alder & Ash Woodworking sample copy; agent card `docs/templates/form-guide.md`). Data-list page template: `src/pages/templates/data-list.astro` (route `/templates/data-list`, labelled Alder & Ash Woodworking sample copy; agent card `docs/templates/data-list-guide.md`). 404/error page template: `src/pages/templates/404.astro` (route `/templates/404`, labelled Alder & Ash Woodworking sample copy; agent card `docs/templates/404-guide.md`). Copy-in set: see
-AGENTS.md (public agent instructions; current-release line pending manual update after v1.4.0 due protected-floor rule) and `VERSION`.
+Docs and sources (this file is the current contract; guides hold depth):
+
+- `README.md` · `starter/` (synced kit, 142 files) · `AGENT_PLAYBOOK.md` ·
+  `AGENTS.md` · `VERSION`
+- Why/access: `docs/principles.md` · `docs/accessibility.md` (contrast, focus,
+  motion, per-component notes) · `docs/content-voice.md` ·
+  `docs/governance.md` · `docs/definition-of-done.md` · `docs/site-quality.md` ·
+  `docs/browser-tests.md`
+- Guides: `docs/forms.md` · `docs/loading.md` · `docs/alerts.md` ·
+  `docs/theming.md` · `docs/icons.md` · `docs/navigation.md` · `docs/table.md` ·
+  `docs/brand.md` · `docs/imagery.md` · `docs/data-viz.md` ·
+  `docs/content-primitives.md`
+- Catalog: `components.json` + `docs/components/` cards (45 entries; source
+  `catalog/components.meta.json` + Astro Props via
+  `scripts/build-catalog.mjs`) · template cards `docs/templates/*-guide.md`
+- Tooling: `scripts/audit.mjs` · `scripts/check-site.mjs` ·
+  `scripts/benchmark.mjs` + `benchmarks/` (protocol, rubric, 4 briefs, results
+  incl. `benchmarks/results/2026-12-18-baseline.md` and
+  `benchmarks/results/2026-12-19-v1.4.md`)
+- Routes: `/` (`src/pages/index.astro`) · `/design` lab · `/sections` showcase
+  · templates `src/pages/templates/{marketing,content,form,data-list,404}.astro`
+- History (repo root only, never synced): `docs/history/verification-log.md` ·
+  `docs/history/changelog-archive.md`. Current notes: `docs/changelog.md`.
 
 ## Overview
 
-Original, portable design system. Voice: **cream paper, portfolio trio,
-punch frames**. Warm-cream surfaces carry the layout; coral carries
-every action, periwinkle and mint mark supporting fills. Punch is
-the default on in-page controls (Button, Card, Badge, Tabs,
-Accordion, Menu triggers, Pagination current page, Alert) — 2px ink
-borders and a small hard offset shadow. Calm sections opt back
-into quiet (hairlines, soft/no shadow) with one wrapper. v1.1 locked the core primitives, patterns, lab, and docs;
-v1.2 added the motion scale, skip-link/focus-order, density position,
-Tabs, Accordion, Breadcrumbs, Pagination, Toast, Menu, and the
-homepage route (see docs/changelog.md). `AGENT_PLAYBOOK.md` is the agent operating guide (workflow, component chooser, forbidden tells, done checklist).
+Original portable system: warm cream paper, plum ink, coral action,
+periwinkle/mint supports. Punch is the in-page default (Button, Card, Badge,
+Tabs, Accordion, Menu trigger, Pagination current, Alert): 2px ink borders,
+small hard offset shadow. Calm regions opt into quiet via one
+`data-voice="quiet"` wrapper (hairlines, soft/no shadow). v1.4.0 is current
+(see `docs/changelog.md`); `AGENT_PLAYBOOK.md` is the agent operating guide.
 
-**Starter kit.** `starter/` is a self-contained new-project kit at
-version 1.4.0 of the system: its own `package.json`, token source,
-theme, components, patterns, section recipes, docs, playbook, and three starter-unique pages (`/`
-overview, `/guide` with breadcrumbs/table/accordion, `/contact` with a
-plain labelled form) plus the synced marketing, content, form, data-list, and 404 template routes
-(`/templates/marketing`, `/templates/content`, `/templates/form`, `/templates/data-list`, `/templates/404`) — eight pages when built — each rendering through `Base` + `Header` +
-`PageHeader` + `Footer` with one h1 per page. Canonical files are
-copied byte-for-byte into `starter/` by `scripts/sync-starter.mjs`
-(`npm run starter:sync`): the 52 single files (`tokens/tokens.json`,
-`dist/tokens.css`, `sd.config.js`, `astro.config.mjs`,
-`scripts/assemble-tokens.mjs`, `scripts/contrast.mjs`,
-`scripts/audit.mjs`, `scripts/check-site.mjs`, `docs/definition-of-done.md`,
-`docs/governance.md`,
-`docs/browser-tests.md`,
-`docs/site-quality.md`,
-`src/styles/theme.css`, `src/layouts/Base.astro`, `components.json`,
-`AGENT_PLAYBOOK.md`,
-`DESIGN.md`, `VERSION`, `docs/principles.md`, `docs/accessibility.md`,
-`docs/content-voice.md`, `docs/changelog.md`,
-`docs/forms.md`,
-`docs/loading.md`,
-`docs/alerts.md`,
-`docs/theming.md`,
-`docs/icons.md`,
-`docs/navigation.md`,
-`docs/table.md`,
-`docs/brand.md`,
-`docs/imagery.md`,
-`docs/data-viz.md`,
-`docs/content-primitives.md`,
-`public/favicon.svg`, `public/favicon.ico`, `public/apple-touch-icon.png`, `public/icon-192.png`, `public/icon-512.png`, `public/icon-maskable-512.png`, `public/site.webmanifest`, `public/og-card.svg`, `public/og-card.png`,
-`src/pages/templates/marketing.astro`,
-`docs/templates/marketing-landing.md`,
-`src/pages/templates/content.astro`,
-`docs/templates/content-guide.md`,
-`src/pages/templates/form.astro`,
-`docs/templates/form-guide.md`,
-`src/pages/templates/data-list.astro`,
-`docs/templates/data-list-guide.md`,
-`src/pages/templates/404.astro`,
-`docs/templates/404-guide.md`) plus every file in
-`src/components/ui/`, `src/components/patterns/`, and `src/sections/` plus the 45
-generated cards in `docs/components/` — 142 files at this sync (52
-single files + 28 UI + 7 patterns + 10 sections + 45 cards, including
-the marketing, content, form, data-list, and 404 template routes and their docs cards, the portable audit
-script, and the definition-of-done checklist).
-Starter-unique files (`package.json`, `.gitignore`, `README.md`,
-`src/pages/*`) are never overwritten by the sync. Edit canonical
-sources in the repo root, then re-run the sync; never hand-edit synced
-copies in `starter/`. `npm run starter:check` verifies parity without
-writing, and smoke asserts the same byte-for-byte parity plus the
-starter package, pages shell/token rules, and the root README
-new-project path.
+Starter: `starter/` is a self-contained v1.4.0 kit (own `package.json`, tokens,
+theme, components, patterns, sections, docs, playbook; starter-unique `/`,
+`/guide`, `/contact` plus synced template routes — 8 pages built). Sync is
+byte-for-byte from canonical root files via `npm run starter:sync`; never
+hand-edit synced copies. `npm run starter:check` verifies parity.
 
-Rules that survive every wave:
+Current counts (v1.4.0): 28 UI primitives · 7 patterns · 10 section recipes ·
+5 page templates · 45 catalog entries total: 28 UI + 7 patterns + 10 sections
+(45 components / 46 files) · 142 synced files (52 single) · smoke 190/190 ·
+contrast 80/80 AA · browser 24/24 (16 interactions + 8 visual baselines) ·
+audit root 54, starter 55, both 0/0 · root/starter builds 8 pages each.
+
+Invariants:
 
 1. `tokens/tokens.json` (DTCG) is the only source of truth. Never hand-edit
    `dist/tokens.css`; rebuild with `npm run tokens:build`.
-2. Components consume **semantic** tokens only (`paper`, `ink`, `accent`,
-   `support-1`, `support-2`…), never primitives (`paper-50`, `accent-300`).
-3. Every color ships a light + dark pair (status roles included). Dark mode is class-based
-   (`.dark` on `<html>`). Every fill passes AA in both modes, resting
-   and hover alike — no transient exceptions.
-4. Max two font families. Trio for brand/surfaces/action: the coral
-   ramp is the single knob, supports stay fixed, no brand hue outside
-   the trio. Semantic status roles are the only exception — error and
-   warning have dedicated ramps, success/info reuse support soft tints;
-   status hues are meaning-only, never decorative/brand, and never move
-   with the knob. Two border widths
-   (hairline quiet, punch default), one soft shadow, one bounded motion
-   scale (fast/base/slow + ease-out; ease-in reserved for exits).
+2. Semantic tokens only (`paper`, `ink`, `accent`, `support-1`…), never
+   primitives (`paper-50`, `accent-300`) in components.
+3. Every colour ships light+dark pairs (status included); dark is class-based
+   (`.dark` on `<html>`). Every fill passes AA both modes, resting+hover.
+4. Max two fonts. Brand trio closed except semantic status roles; supports
+   fixed. Two border widths, one soft shadow, one bounded motion scale.
 
 ## Colors
 
@@ -132,3344 +75,969 @@ Base scale (cream paper, plum ink):
 | Role | Light | Dark |
 |---|---|---|
 | `paper` (page) | `#fbf8f5` | `#241a2e` |
-| `paper-raised` (cards, slabs) | `#ffffff` | `#332539` |
-| `ink` (primary text) | `#30203a` | `#fbf8f5` |
+| `paper-raised` (cards) | `#ffffff` | `#332539` |
+| `ink` (text) | `#30203a` | `#fbf8f5` |
 | `muted` (secondary text) | `#6b5a78` | `#c4b3cc` |
 | `border` (quiet lines) | `#e3d2cc` | `#4a3a56` |
 
-Accent ramp (coral, 8 steps — the amp knob):
+Accent ramp (coral, the amp knob): `100 #ffdbe4` → `200 #ffb3c6` →
+`300 #ff708f` (core) → `400 #f06085` → `500 #b81f4d` → `600 #9c1743` →
+`700 #7a0e35` → `800 #57233a` (dark soft background). Light `accent` = 300,
+dark `accent` = 300, plum text on top both modes. `accent-strong` is hover
+fill + accent text (700 light / 200 dark); primary hover pairs strong fill
+with `paper` text. `accent-soft` = tint (100/800); `accent-ink` = text on
+solid accent (plum `#30203a` / deep plum `#241a2e`). Brand text, borders,
+focus rings, links use `accent-strong`, never the coral fill.
 
-`100 #ffdbe4` → `200 #ffb3c6` → `300 #ff708f` (core) →
-`400 #f06085` → `500 #b81f4d` → `600 #9c1743` → `700 #7a0e35` →
-`800 #57233a` (dark soft background)
-
-Semantic mapping: light `accent` = ramp `300`, dark `accent` = ramp
-`300` (plum text on top both modes: 5.72:1 / 6.31:1).
-`accent-strong` is the hover fill and the accent text color (`700`
-light / `200` dark) — darkened past the Wave 4 preview value so the
-resting pair AND the hover pair both pass AA. Primary-button hover
-pairs the strong fill with `paper` text (10.22:1 / 9.92:1).
-`accent-soft` is the tinted background (`100` light / `800` dark), and
-`accent-ink` the text on solid accent fills (plum `#30203a` light /
-deep plum `#241a2e` dark).
-
-Supports (fixed — the knob never moves them):
+Supports (fixed; knob never moves them):
 
 | Token | Value | Pairs with |
 |---|---|---|
-| `support-1` (periwinkle) | `#7894ed` | `accent-ink` (5.21:1 / 5.75:1) |
-| `support-1-soft` | `#dde5fd` | `accent-ink` (11.99:1 / 13.23:1) |
-| `support-2` (mint) | `#66dfbf` | `accent-ink` (9.24:1 / 10.20:1) |
-| `support-2-soft` | `#d3f5e8` | `accent-ink` (12.92:1 / 13.23:1+) |
-
-Brand text, borders, focus rings, and links use `accent-strong`,
-never the coral fill, so small text always passes: berry on cream
-10.22:1, pale pink on deep plum 9.92:1. Status text/borders are
-separate: error text/borders use `status-error-strong`, warning text
-uses `status-warning-strong` (see Status colors). Purple/yellow never
-entered the brand token set.
+| `support-1` (periwinkle) | `#7894ed` | `accent-ink` |
+| `support-1-soft` | `#dde5fd` | `accent-ink` |
+| `support-2` (mint) | `#66dfbf` | `accent-ink` |
+| `support-2-soft` | `#d3f5e8` | `accent-ink` |
 
 ### Status colors
 
-Seven semantic status tokens (light + dark pairs; success/info values
-are identical in both modes via the support soft primitives).
-Status hues are semantic-only: meaning only, never decorative, never
-brand, and never moved by the amp knob.
+Seven semantic tokens, light+dark pairs (success/info reuse support softs,
+identical both modes). Meaning-only: never decorative/brand, never moved by
+the amp knob, never colour alone — always icon + visible status word/title.
 
 | Token | Light | Dark | Use |
 |---|---|---|---|
-| `status-error-soft` | `#fbe4e0` | `#4b2524` | Error tint background (chips, summaries); pair with `status-error-strong` |
-| `status-error-strong` | `#9f2a24` | `#ffb4a8` | Error text/borders/titles, danger outline, Menu danger |
-| `status-error` | `#c0392b` | `#ff8a7a` | Solid fill for `danger-solid` final confirmation only; paper text on top |
-| `status-warning-soft` | `#fbf0d2` | `#46351a` | Warning tint background; pair with `status-warning-strong` |
-| `status-warning-strong` | `#7a5200` | `#f2c96d` | Warning text/borders (warning is never used for errors) |
-| `status-success-soft` | `#d3f5e8` (= support-2-soft) | `#d3f5e8` | Success chip; `accent-ink` text + icon + status word |
-| `status-info-soft` | `#dde5fd` (= support-1-soft) | `#dde5fd` | Info chip; `accent-ink` text + icon + status word |
+| `status-error-soft` | `#fbe4e0` | `#4b2524` | Error tint bg; pair `status-error-strong` |
+| `status-error-strong` | `#9f2a24` | `#ffb4a8` | Error text/borders, `danger` outline |
+| `status-error` | `#c0392b` | `#ff8a7a` | `danger-solid` final confirmation only |
+| `status-warning-soft` | `#fbf0d2` | `#46351a` | Warning tint bg |
+| `status-warning-strong` | `#7a5200` | `#f2c96d` | Warning text/borders (never for errors) |
+| `status-success-soft` | `#d3f5e8` | `#d3f5e8` | Success chip; `accent-ink` + icon + word |
+| `status-info-soft` | `#dde5fd` | `#dde5fd` | Info chip; `accent-ink` + icon + word |
 
-Status rules:
-
-- Semantic-only, never decorative or brand. The trio stays closed for
-  brand/surfaces/action; success/info reuse the mint/periwinkle soft
-  tints under status names, error/danger and warning use dedicated
-  ramps.
-- Never color alone: pair every status color with an icon + a visible
-  status word/title (WCAG 1.4.1); keep body text neutral (`ink`/
-  `muted` on paper). Non-text status cues (borders, icons) also meet
-  contrast (see `docs/accessibility.md`).
-- Warning ≠ error: use warning tokens only for warnings/cautions.
-- Error/danger is outline by default (`danger`); solid `status-error`
-  (`danger-solid`) appears only at the final confirmation step.
-- Alert/banner surface direction: paper card + tinted chip with a
-  status word (the recipe the status-color lab demonstrates).
-- All status text pairs are checked at ≥4.5:1 in both modes by
-  `scripts/contrast.mjs` (80/80 pairs: 48 text pairs at ≥4.5:1 plus 32 chart pairs at ≥3:1): error-strong 7.01:1/9.78:1 on
-  paper, 6.10:1/7.77:1 on status-error-soft; paper on status-error
-  5.14:1/7.26:1; warning-strong 6.54:1/10.58:1 on paper,
-  6.10:1/7.48:1 on status-warning-soft; accent-ink on
-  status-success-soft 12.92:1/14.26:1, on status-info-soft
-  11.99:1/13.23:1 (light/dark). The text pairs also cover muted on
-  paper-raised (6.25:1/7.28:1), accent-strong on paper-raised
-  (10.82:1/8.55:1), paper on ink (14.24:1/15.72:1), and paper on
-  status-error-strong (danger-solid hover, 7.01:1/9.78:1) (light/dark).
-- Button danger variants carry the same rule into actions: `danger`
-  outline first, `danger-solid` only to confirm an irreversible step.
-
-Tailwind handles: `ds:bg-status-error-soft`,
-`ds:text-status-error-strong`, `ds:bg-status-error`,
-`ds:bg-status-warning-soft`, `ds:text-status-warning-strong`,
-`ds:bg-status-success-soft`, `ds:bg-status-info-soft`.
+Rules: warning ≠ error; `danger` outline is the destructive default,
+`danger-solid` (solid `status-error`) only at final confirmation; body text
+stays neutral (`ink`/`muted`); alert/banner recipe is paper card + tinted
+chip with status word. All pairs checked ≥4.5:1 both modes (80/80: 48 text
+at 4.5:1 + 32 chart at 3:1) by `scripts/contrast.mjs`; live ratios in
+`docs/accessibility.md`.
 
 ### Amp / tone the accent (single-knob path)
 
-Open `tokens/tokens.json`, find `semantic.light.accent` and
-`semantic.dark.accent`, and move each one step along the coral ramp:
+In `tokens/tokens.json` move `semantic.light.accent` + `semantic.dark.accent`
+one step together along the ramp: amp up light 300→400, dark 300→200; tone
+down light 300→200, dark 300→400. Then `npm run tokens:build` +
+`npm run contrast`; step back if below 4.5:1. Never add a brand hue outside
+the trio; never move supports or status ramps.
 
-- **Amp up:** light `300 → 400`, dark `300 → 200`. Louder, same hue.
-- **Tone down:** light `300 → 200`, dark `300 → 400`. Quieter, same hue.
-- Keep the pair in step (both move the same direction) so modes stay in
-  balance, then run `npm run tokens:build` and `node scripts/contrast.mjs`.
-  If contrast drops below 4.5:1, step back — the script fails loudly
-  (80/80 pairs, resting + hover, light + dark, status and chart pairs included).
-- Never add a brand hue outside the trio. Never move the supports or
-  the semantic status ramps — status colors are meaning-only, not
-  decorative, and are not part of the amp knob.
-
-Tailwind handles: `ds:bg-accent`, `ds:text-accent-strong`,
-`ds:bg-accent-soft`, `ds:text-accent-ink`, `ds:bg-support-1`,
-`ds:bg-support-1-soft`, `ds:bg-support-2`, `ds:bg-support-2-soft`,
-`ds:border-border`, `ds:bg-paper`, `ds:bg-paper-raised`, `ds:text-muted`.
-Status handles: `ds:bg-status-error-soft`, `ds:text-status-error-strong`,
-`ds:bg-status-error`, `ds:bg-status-warning-soft`,
-`ds:text-status-warning-strong`, `ds:bg-status-success-soft`,
-`ds:bg-status-info-soft`.
+Tailwind: `ds:bg-accent`, `ds:text-accent-strong`, `ds:bg-accent-soft`,
+`ds:text-accent-ink`, `ds:bg-support-1/-soft`, `ds:bg-support-2/-soft`,
+`ds:border-border`, `ds:bg-paper(-raised)`, `ds:text-muted`; status handles
+`ds:bg/text-status-*` mirror the tokens above.
 
 ## Typography
 
-Two families, both variable, both OFL, wired in `src/styles/theme.css`
-via Fontsource (`@fontsource-variable/bricolage-grotesque`,
-`@fontsource-variable/inter`). The Fontsource variable packages register
-the families as `Bricolage Grotesque Variable` and `Inter Variable`, and
-`--font-display` / `--font-body` in `tokens/tokens.json` use those exact
-names so the `@font-face` rules match — without the `Variable` suffix,
-headings and body fall back to system fonts:
+Two variable OFL families via Fontsource in `theme.css`
+(`@fontsource-variable/bricolage-grotesque`, `@fontsource-variable/inter`),
+registered as `Bricolage Grotesque Variable` / `Inter Variable` — token
+`--font-display`/`--font-body` use those exact names or text falls back to
+system fonts. Display (Bricolage) for headings/display only; body (Inter) for
+everything else (`html` default). Role-based: eight roles bundle family,
+weight, size (`--type-<role>-size`), leading, tracking in `dist/tokens.css`
+(source: `type` group). Components use role vars/classes — never raw
+`font-size`/`line-height`/`letter-spacing` (smoke-enforced).
 
-- **Display — Bricolage Grotesque.** Headings and the display role only.
-- **Body — Inter.** Everything else; the `html` default.
-
-Type is role-based: eight roles bundle family (by class), weight, size,
-leading, and tracking as generated `--type-<role>-*` vars in
-`dist/tokens.css` (source: the `type` group in `tokens/tokens.json`).
-Components consume role vars — never raw `font-size`, `line-height`, or
-`letter-spacing` literals (asserted by `scripts/smoke.mjs`).
-
-| Role | Family | Weight | Size | Leading | Tracking | Use |
+| Role | Fam | Wt | Size | Lead | Track | Use |
 |---|---|---|---|---|---|---|
-| `display` | Bricolage | 700 | `clamp(2.5rem, 1.95rem + 2.7vw, 4rem)` | 1.05 | -0.02em | Hero display (`.ds-display`) |
-| `h1` | Bricolage | 700 | `clamp(1.75rem, 1.55rem + 0.95vw, 2.25rem)` | 1.15 | -0.015em | Page `h1` (PageHeader title) |
-| `h2` | Bricolage | 700 | `clamp(1.375rem, 1.25rem + 0.6vw, 1.75rem)` | 1.2 | -0.01em | Section `h2` |
-| `h3` | Bricolage | 700 | `1.125rem` | 1.3 | -0.005em | Card / Modal / Empty / Error titles |
-| `body` | Inter | 400 | `1rem` | 1.6 | 0 | Prose copy, ledes |
-| `body-sm` | Inter | 400 | `0.875rem` | 1.55 | 0 | Controls, labels, help/errors, table body |
-| `caption` | Inter | 400 | `0.75rem` | 1.4 | 0 | Badges, tooltips, metadata |
-| `eyebrow` | Inter | 600 | `0.75rem` | 1.4 | 0.06em | Uppercase labels (`.ds-type-eyebrow`) |
+| `display` | Bricolage | 700 | `clamp(2.5rem,1.95rem+2.7vw,4rem)` | 1.05 | -0.02em | Hero (`.ds-display`) |
+| `h1` | Bricolage | 700 | `clamp(1.75rem,1.55rem+0.95vw,2.25rem)` | 1.15 | -0.015em | Page h1 |
+| `h2` | Bricolage | 700 | `clamp(1.375rem,1.25rem+0.6vw,1.75rem)` | 1.2 | -0.01em | Section h2 |
+| `h3` | Bricolage | 700 | `1.125rem` | 1.3 | -0.005em | Card/Modal/Empty titles |
+| `body` | Inter | 400 | `1rem` | 1.6 | 0 | Prose, ledes |
+| `body-sm` | Inter | 400 | `0.875rem` | 1.55 | 0 | Controls, labels, tables |
+| `caption` | Inter | 400 | `0.75rem` | 1.4 | 0 | Badges, tooltips, meta |
+| `eyebrow` | Inter | 600 | `0.75rem` | 1.4 | 0.06em | Uppercase labels |
 
-Generated vars follow the pattern `--type-<role>-size`, `-weight`,
-`-leading`, `-tracking` for every role above. Measures cap readable
-line length: `--measure-prose: 65ch` and `--measure-lede: 55ch`
-(source: the `measure` group in `tokens/tokens.json`).
+Measures: `--measure-prose: 65ch`, `--measure-lede: 55ch`. Access:
+`.ds-type-{display,h1,h2,h3,body,body-sm,caption,eyebrow}` +
+`.ds-measure-{prose,lede}` in `@layer components`; bare `h1/h2/h3` carry
+roles (balance wrap); Tailwind `ds:font-display`, `ds:font-sans`,
+`ds:text-<role>`, `ds:max-w-{prose,lede}`.
 
-Access paths:
-
-- Semantic classes in `@layer components`: `.ds-type-display`,
-  `.ds-type-h1`, `.ds-type-h2`, `.ds-type-h3`, `.ds-type-body`,
-  `.ds-type-body-sm`, `.ds-type-caption`, `.ds-type-eyebrow` (components
-  layer, so a role class overrides base element styles), plus
-  `.ds-measure-prose` / `.ds-measure-lede`.
-- Base styles: bare `h1`/`h2`/`h3` carry their roles (display family,
-  `text-wrap: balance`); `.ds-display` carries the display role.
-- Tailwind handles: `ds:font-display`, `ds:font-sans` (= Inter body),
-  `ds:text-display`, `ds:text-h1`, `ds:text-h2`, `ds:text-h3`,
-  `ds:text-body`, `ds:text-body-sm`, `ds:text-caption`,
-  `ds:text-eyebrow`, `ds:max-w-prose`, `ds:max-w-lede`.
-
-Rules:
-
-- Rem only. Fluid `clamp()` for display/h1/h2 sizes; body and body-sm
-  are fixed rem (body never drops below 16px); h3 is fixed.
-- Headings carry `text-wrap: balance`. Semantic heading levels stay
-  semantic: one `h1` per page, no skipped levels, never pick a heading
-  tag for its visual size — apply a role class/var instead. Important
-  text is never truncated.
-- Prose caps at `--measure-prose` (65ch); ledes at `--measure-lede`
-  (55ch). Sizes stay zoom/reflow-safe at 200% (rem units, wrapping
-  measures, no fixed-height text crops).
-- Component-specific weights stay explicit where a role weight does
-  not fit (e.g. Button labels 600, Toast title 700); sizes, leading,
-  and tracking always come from role vars.
+Rules: rem only; fluid `clamp()` for display/h1/h2; body never below 16px.
+One h1 per page, no skipped levels, never pick a tag for visual size — apply
+a role class. Important text never truncated. Component weights may stay
+explicit (e.g. Button 600, Toast title 700); sizes/leading/tracking always
+from role vars. Zoom/reflow-safe at 200%.
 
 ## Layout
 
-Single global entry: `src/styles/theme.css`, imported once per Astro Layout:
+Single entry `src/styles/theme.css` (imported once per Layout); `@layer base`
+sets `paper`/`ink` so unstyled markup reads correctly both modes. Spacing is
+Tailwind's 4px scale (not duplicated as tokens; see Density). Layout tokens
+(`layout` group → `--layout-*` in `dist/tokens.css`); text measure stays a
+typography token, layout never overrides it.
 
-```astro
----
-import '../styles/theme.css';
----
-```
-
-Page background and body text come from `@layer base` (`paper` / `ink`),
-so unstyled markup already reads correctly in both modes. Space/scale
-utilities are the Tailwind defaults (4px base); spacing is intentionally
-not duplicated as tokens (see Density).
-
-Page layout ships as a `layout` token group in `tokens/tokens.json`
-(`--layout-breakpoint-*`, `--layout-container-*`, `--layout-gutter`,
-`--layout-section`, `--layout-section-compact` in `dist/tokens.css`;
-regenerate with `npm run tokens:build`). Text measure stays a typography
-token (`--measure-prose` / `--measure-lede`) — layout never overrides it.
-
-### Breakpoints
-
-Content-driven, never device-named:
+Breakpoints (content-driven, never device-named):
 
 | Token | Value | Use |
 |---|---|---|
-| `--layout-breakpoint-sm` | 40rem | First layout shift (stacking, wrapping) |
-| `--layout-breakpoint-md` | 56rem | Two-column grids collapse; homepage split rows stack |
-| `--layout-breakpoint-lg` | 72rem | Full page container width reached |
+| `--layout-breakpoint-sm` | 40rem | First shift (stack/wrap) |
+| `--layout-breakpoint-md` | 56rem | 2-col collapse; homepage split stacks |
+| `--layout-breakpoint-lg` | 72rem | Full page width |
 
-`theme.css` maps the same values to Tailwind v4 `--breakpoint-sm/md/lg`
-theme keys as literal rem values (custom properties cannot be used
-inside media queries — Tailwind emits these into `@media` conditions,
-and the production minifier rejects `var()` there; keep the literals in
-step with the `layout.breakpoint` tokens). Verified responsive utility
-syntax in this prefixed setup is prefix-first, breakpoint second:
+`theme.css` mirrors these as literal rem Tailwind `--breakpoint-*` keys
+(vars unusable in media queries; keep in step). Prefixed responsive syntax
+is `ds:md:col-span-8` (smoke-verified; `md:ds:` does not compile).
+Hand-written queries use resolved rem + token comment. Prefer container
+queries inside reusable components; viewport breakpoints for page layout.
 
-```html
-<div class="ds:col-span-12 ds:md:col-span-8">…</div>
-```
+Containers/gutters: `--layout-container-page` 72rem (page frame),
+`--layout-container-narrow` 44rem (PageHeader/readers),
+`--layout-container-form` 28rem (forms/modals), `--layout-gutter`
+`clamp(1rem,3vw,2rem)`. Section rhythm: `--layout-section`
+`clamp(2.5rem,6vw,4rem)`, `--layout-section-compact` `clamp(1.5rem,3vw,2.5rem)`.
 
-(`ds:md:col-span-8` compiles to `.ds\:md\:col-span-8` at `md` and up —
-asserted by `scripts/smoke.mjs`; `md:ds:col-span-8` does not compile.)
-Hand-written media queries use the resolved rem values with a comment
-naming the token (e.g. `/* 56rem = --layout-breakpoint-md */`). Prefer
-container queries for component-internal responsiveness when a component
-is reused at different widths; viewport breakpoints are for page layout.
+Primitives (`@layer components`, mobile-first): `.ds-container` (page+gutter),
+`.ds-container--{narrow,form,full}`, `.ds-section(/--compact)`, `.ds-grid`
+(12 fluid cols), `.ds-grid--auto` (auto-fit `minmax(16rem,1fr)`), `.ds-stack`
+(`--sm`/default/`--lg`/`--xl` = 0.5/1/1.5/2rem). One container per section,
+never nested; full-bleed bg on outer section, container inside; no invented
+max-widths or negative-margin breakouts.
 
-### Containers & gutters
-
-| Token | Value | Use |
-|---|---|---|
-| `--layout-container-page` | 72rem | Page frame (Header/Footer/homepage/lab inners) |
-| `--layout-container-narrow` | 44rem | Reading-width openers (PageHeader) |
-| `--layout-container-form` | 28rem | Forms and modals (AuthForm, Modal panel) |
-| `--layout-gutter` | `clamp(1rem, 3vw, 2rem)` | Fluid inline page padding |
-
-Rules: one container per section, never nested; a full-bleed background
-goes on the outer section element with the container inside it; no
-negative-margin breakouts and no invented max widths. Migrated
-consumers: Header/Footer inners (`page` + gutter), PageHeader
-(`narrow`), AuthForm/Modal (`form`), homepage `.ds-home__inner` (`page`
-+ gutter + section rhythm), lab `.ds-lab` (`page` + gutter).
-
-### Section rhythm
-
-| Token | Value | Use |
-|---|---|---|
-| `--layout-section` | `clamp(2.5rem, 6vw, 4rem)` | Default vertical section padding |
-| `--layout-section-compact` | `clamp(1.5rem, 3vw, 2.5rem)` | Denser bands between related sections |
-
-### Layout primitives
-
-Mobile-first classes in `@layer components` (`theme.css`):
-
-| Class | Effect | Use |
-|---|---|---|
-| `.ds-container` | `max-width: page`, centered, gutter padding | Page frame inside a section |
-| `.ds-container--narrow` / `--form` / `--full` | 44rem / 28rem / none | Reading openers, forms, edge-to-edge bands |
-| `.ds-section` / `.ds-section--compact` | Section rhythm padding-block | Vertical rhythm between bands |
-| `.ds-grid` | 12 fluid columns, gutter gap | Page grids; span children per breakpoint |
-| `.ds-grid--auto` | `auto-fit` minmax(16rem, 1fr) columns | Card rows that reflow without breakpoints |
-| `.ds-stack` (`--sm` / default / `--lg` / `--xl`) | Vertical flex stack, 0.5 / 1 / 1.5 / 2rem gaps | Form rows, grouped content |
-
-One container per section; never nest containers; text measure stays
-`--measure-*` even inside wide containers. Sticky-header clearance
-(`scroll-padding-top: 5rem`) is unchanged.
-
-Skip link + focus order: `src/layouts/Base.astro` renders
-`<a class="ds-skip-link" href="#main-content">Skip to main content</a>`
-as the first element in `<body>` — the first focusable element on every
-page. It is hidden off-screen with a transform (never `display: none`,
-so it stays in the tab order) and appears as a punch pill on focus. Every
-page must provide the target: `<main id="main-content" tabindex="-1">`.
-`html { scroll-padding-top: 5rem; }` in `@layer base` clears the sticky
-header (~3.5rem) so jumped-to focus is never obscured (WCAG 2.4.11),
-and `#main-content:focus { outline: none; }` suppresses a ring on the
-programmatic target itself.
+Skip link/focus: `Base.astro` renders `.ds-skip-link` first in `<body>`
+(hidden by transform, never `display:none`) as a punch pill on focus. Every
+page provides `<main id="main-content" tabindex="-1">`;
+`scroll-padding-top: 5rem` clears the sticky header (WCAG 2.4.11);
+`#main-content:focus { outline: none }` suppresses the programmatic ring.
 
 ## Section recipes
 
-An approved library of 10 recipes in `src/sections/` built only from
-existing UI primitives, patterns, and semantic tokens — no new
-tokens, colors, fonts, or motion. Recipes are static server-rendered
-compositions (no JS of their own; interactive primitives they compose
-keep their existing scripts and reduced-motion guards) and carry a
-`data-recipe` marker (`hero-split`, `feature-rows`, `pricing-plans`,
-`cta-band`, `footer-columns`, and so on). The showcase route
-`/sections` (`src/pages/sections.astro`) composes all 10 on one page
-with clearly labelled fictional Tidewater Books sample copy — replace
-facts, quotes, numbers, prices, and plans with real content before
-publishing; real pages pick only the sections that earn their place.
+10 static recipes in `src/sections/` from existing primitives only (no new
+tokens/fonts/motion; no own JS; `data-recipe` markers). Showcase `/sections`
+composes all 10 with labelled fictional Tidewater Books copy — replace facts,
+quotes, numbers, prices before publishing; real pages pick only sections
+that earn their place.
 
-| Recipe | File | Job | Key props / slots / contracts |
-|---|---|---|---|
-| HeroSplit | `src/sections/HeroSplit.astro` | Split hero when a real visual exists | 7/5 split at `md`; `visual` slot rendered only when supplied (solo copy column otherwise, no placeholder); `headingLevel` 1/2 (default 1); eyebrow/title/lede, primary + optional secondary Button, `facts` row; `data-recipe="hero-split"` |
-| HeroStatement | `src/sections/HeroStatement.astro` | Typographic hero with no visual | Left-aligned display type, same actions + `facts` list contract as HeroSplit, `headingLevel` default 1; no slot, no placeholder art |
-| FeatureRows | `src/sections/FeatureRows.astro` | Editorial feature rows | `items` of `FeatureItem` (label/title/body/detail) as hairline rows (`h3` row headings); recommend max 5; never a grid of 3 identical cards |
-| QuoteSection | `src/sections/QuoteSection.astro` | Single pull quote | Semantic `figure` with `blockquote` + `figcaption`; `quote` plus name and optional role/org; one per page, no carousel |
-| StatsStrip | `src/sections/StatsStrip.astro` | Compact stats band | `items` of `StatItem` (value/label/note), max 4, real numbers only; values in `tabular-nums` |
-| PricingPlans | `src/sections/PricingPlans.astro` | Pricing plans | `plans` of `Plan` (name/price/period/description/features/ctaLabel/ctaHref/`recommended`); 2–3 plans, max 1 recommended; quiet cards plus one punch recommended card with accent `Badge` ("Recommended") and the only primary Button; tabular prices |
-| FaqSection | `src/sections/FaqSection.astro` | FAQ section wrapper | Quiet editorial heading block above the consumer's `Accordion` in the default slot; `voice` prop defaults to quiet (`data-voice`); 5–8 items recommended |
-| FormCta | `src/sections/FormCta.astro` | Compact contact CTA | Fixed Name / Email address / Message form in a quiet Card (`Input`/`Textarea`/`Button`); visible labels, `required`, autocomplete, unique generated ids, `action` prop posting via `method="post"`; submit never disabled |
-| CtaBand | `src/sections/CtaBand.astro` | Full-bleed ink call-to-action band | `var(--ink)` ground with `var(--paper)` text (AA in both modes); one primary `Button` plus optional paper text link; paper focus ring on ink (`outline-color: var(--paper)`); once per page, before the footer |
-| FooterColumns | `src/sections/FooterColumns.astro` | Multi-column structural footer | `brandLabel`/`blurb` plus `columns` (title/`links`) rendered as labelled navs (`aria-label={column.title}`), optional `note` + `bottomLinks`; quiet hairline footer alongside the compact `Footer` pattern |
+| Recipe | File | Job / contract |
+|---|---|---|
+| HeroSplit | `src/sections/HeroSplit.astro` | 7/5 split at `md`; `visual` slot only if supplied (no placeholder); `headingLevel` 1/2 default 1; eyebrow/title/lede, primary+optional secondary, `facts` |
+| HeroStatement | `src/sections/HeroStatement.astro` | Typographic hero, no visual; same actions/`facts`, `headingLevel` default 1 |
+| FeatureRows | `src/sections/FeatureRows.astro` | `items` (label/title/body/detail) hairline rows, h3 headings; max 5 recommended; never 3 identical cards |
+| QuoteSection | `src/sections/QuoteSection.astro` | `figure`+`blockquote`+`figcaption`; quote + name/role; one per page, no carousel |
+| StatsStrip | `src/sections/StatsStrip.astro` | `items` (value/label/note), max 4, real numbers, tabular-nums |
+| PricingPlans | `src/sections/PricingPlans.astro` | `plans` 2–3, max 1 `recommended` (punch card, accent Badge, only primary Button); tabular prices |
+| FaqSection | `src/sections/FaqSection.astro` | Quiet heading above consumer `Accordion` slot; `voice` defaults quiet; 5–8 items |
+| FormCta | `src/sections/FormCta.astro` | Name/Email/Message in quiet Card; labels, `required`, autocomplete, unique ids, `action` POST; submit never disabled |
+| CtaBand | `src/sections/CtaBand.astro` | Ink band (`--ink`/`--paper`, AA both modes); one primary + optional paper link; paper focus ring; once per page |
+| FooterColumns | `src/sections/FooterColumns.astro` | `brandLabel`/`blurb`/`columns` as labelled navs, optional `note`/`bottomLinks`; quiet |
 
-Composition rules:
-
-- One job per section. Default order: hero → feature/proof rows →
-  quote/stats (real content only) → pricing → FAQ (5–8 items) → form
-  CTA or CTA band → footer. Omit any section with nothing real to say.
-- One primary action per section; use the same primary label in the
-  hero and the closing CTA when both are present. Coral stays scarce:
-  heroes, rows, forms, and plans stay quiet by default, with punch
-  only on the recommended pricing card (or the single ink band).
-- One ink band (`CtaBand`, or the homepage Start band) per page; no
-  alternating section backgrounds, no 3 identical cards in a row, one
-  quote per page (no carousel), stats are real numbers only.
-- Mobile-first and 360px-safe (single column stacking); light/dark
-  come from semantic tokens; reduced motion is inherited from the
-  composed primitives — recipes add no custom animation.
-- Heading semantics stay semantic: hero recipes take `headingLevel`
-  (default 1) and a page keeps exactly one h1; `FooterColumns` stays
-  quiet and never competes with `CtaBand`.
-- Sample copy is labelled and replaced before publishing. Recipes are
-  catalog category `section` (45 catalog entries total: 28 UI + 7
-  patterns + 10 sections, 45 `docs/components/` cards) and the starter
-  sync includes `src/sections/` (142 synced files, including the
-  marketing, content, form, and data-list template pages and their docs cards plus the audit script and
-  definition-of-done checklist — see Page templates).
+Composition: one job/section; default hero → features/proof →
+quote/stats (real only) → pricing → FAQ → form CTA or CTA band → footer.
+One primary action/section (same label hero + closing CTA); coral scarce
+(quiet default, punch only recommended card or ink band); one ink band/page;
+mobile-first 360px-safe; heading semantics kept (one h1). Catalog category
+`section` (45 entries); synced in starter.
 
 ## Page templates
 
-Four approved copyable page templates live here: the marketing
-landing template at `src/pages/templates/marketing.astro` (route
-`/templates/marketing`), synced byte-for-byte to
-`starter/src/pages/templates/marketing.astro` with its agent card
-`docs/templates/marketing-landing.md` (also synced), the
-content/docs template at `src/pages/templates/content.astro`
-(route `/templates/content`, Fieldnote sample copy; agent card
-`docs/templates/content-guide.md`, also synced — see
-`## Prose + content template` below), the form template at
-`src/pages/templates/form.astro` (route `/templates/form`, Alder &
-Ash Woodworking sample copy; agent card
-`docs/templates/form-guide.md`, also synced — see
-`## Form page template` below), and the data-list template at
-`src/pages/templates/data-list.astro` (route `/templates/data-list`,
-Alder & Ash Woodworking sample copy; agent card
-`docs/templates/data-list-guide.md`, also synced — see
-`## Data-list page template` below), and the 404/error template at
-`src/pages/templates/404.astro` (route `/templates/404`, Alder &
-Ash Woodworking sample copy; agent card
-`docs/templates/404-guide.md`, also synced — see
-`## 404 / error page template` below). They are page templates, not
-components: the catalog is 45 components / 46 files
-(45 `docs/components/` cards; the error-state card was regenerated
-for the widened `headingLevel`), the starter sync is 142 files (52 single incl. `docs/forms.md`, `docs/loading.md`, `docs/alerts.md`, `docs/theming.md`, `docs/icons.md`, and `docs/navigation.md`, `docs/table.md`, `docs/brand.md`, `docs/imagery.md`, `docs/data-viz.md`, `docs/content-primitives.md`, `docs/governance.md`, `docs/browser-tests.md`, `docs/site-quality.md` + 9 public brand assets, the audit script, the built-site check script (`scripts/check-site.mjs`) + definition-of-done checklist +
-28 UI + 7 patterns + 10 sections + 45 cards), and both the root
-and starter builds are 8 pages (`/`, `/design`, `/sections`,
-`/templates/content`, `/templates/form`, `/templates/data-list`,
-`/templates/404`, `/templates/marketing` in this repo; `/`, `/guide`,
-`/contact`, `/templates/marketing`, `/templates/content`,
-`/templates/form`, `/templates/data-list`, `/templates/404` in the
-starter). Smoke is 190 checks
-(+4 browser checks over 186: browser harness contract / browser interaction coverage / browser visual snapshots / browser docs and starter sync; the 186 included +4 governance checks over 182: governance versioning and semver / governance maturity and deprecation / governance proposal and exceptions / governance docs and starter sync; the 182 included +4 content primitives checks over 178: avatar and divider contract / link and figure styles / content primitives lab and docs / content primitives catalog and starter sync; the 178 included +4 imagery and data-viz checks over 174: imagery policy and ratios / data-viz tokens and contrast / chart accessibility and table alternative / imagery and data-viz docs and starter sync; the 174 included +4 content voice checks over 170: content voice guide sections and mechanics / content voice formulas and canonical examples / content blocklist and copy bank / content voice starter sync and docs links; the 170 included +4 brand checks over 166: brand assets complete and local / base metadata defaults and no-fouc / brand guide and lab showcase / brand assets and starter sync; the 166 included +4 table checks over 162: table scroll region and column props / table selection contract / table row actions and sort status / table docs, catalog and starter sync; the 162 included +4 mobile navigation checks over 158: mobile nav disclosure contract / mobile nav script and responsive css / navigation docs and lab / mobile nav catalog and starter sync; the 158 included +4 icons checks over 154: icon set bounded and registered / icon accessibility contract / icon docs and lab gallery / icons catalog and starter sync; the 154 included +4 theming checks over 150: theme toggle component contract / base no-fouc theming / theming lab and docs / theming catalog and starter sync; the 150 included +4 alert checks over 146, and the 146 included +4 loading checks over 142).
+Five copyable templates (not components; catalog stays 45/46, starter 142
+files/52 single, builds 8 pages, smoke 190), synced byte-for-byte with cards
+in `docs/templates/`:
 
-Sample content: fictional “Harborline Bicycle Works” (a Halifax
-neighbourhood repair shop), visibly labelled — the notice strip
-carries `data-template-note`, the footer note repeats the sample
-warning, and the quote attribution is “Sample testimonial” with the
-role “Replace with a real quote and attribution before publishing”.
-No fake proof, logos, or statistics are presented as real.
+| Template | Route | File | Card | Sample |
+|---|---|---|---|---|
+| Marketing landing | `/templates/marketing` | `src/pages/templates/marketing.astro` | `docs/templates/marketing-landing.md` | Harborline Bicycle Works |
+| Content/docs | `/templates/content` | `src/pages/templates/content.astro` | `docs/templates/content-guide.md` | Fieldnote |
+| Form | `/templates/form` | `src/pages/templates/form.astro` | `docs/templates/form-guide.md` | Alder & Ash Woodworking |
+| Data-list | `/templates/data-list` | `src/pages/templates/data-list.astro` | `docs/templates/data-list-guide.md` | Alder & Ash Woodworking |
+| 404/error | `/templates/404` | `src/pages/templates/404.astro` | `docs/templates/404-guide.md` | Alder & Ash Woodworking |
 
-Approved 7-band composition: `Header` → `HeroSplit` (single h1;
-quiet “Service menu” Card visual with sample prices) → `FeatureRows`
-(3 editorial rows) → `QuoteSection` → `PricingPlans` (3 plans;
-Season care `recommended`, the only punch card/primary Button) →
-`FaqSection` + `Accordion` (5 questions, `headingLevel` 3) →
-`FormCta` → `FooterColumns`. Why: one conversion point (the form
-action repeated from header/hero/plans), no duplicated asks.
-`StatsStrip`, `CtaBand`, and `HeroStatement` are not used in this
-template; they remain library variants in `src/sections/` for
-campaign/launch pages. This complements the homepage, which is the
-system identity showcase, and the `/sections` showcase, which wires
-every recipe onto one page for review — real pages pick only what
-earns its place, and this template is the lean default.
-
-Contract and adaptation: one copyable file; every link is a
-self-contained `#` anchor (no root hrefs, no external assets);
-no custom JavaScript; scoped CSS only for the sample notice, the
-hero service-menu list, and its badges, written with semantic tokens
-and type-role classes (no raw font-size/line-height/letter-spacing,
-no hard hex, no bare ms durations, no transitions/animations).
-Copy the file to the target route, replace the brand/nav/action,
-hero copy/facts/menu, feature rows, quote, pricing plans, FAQ
-questions and answers, and links; point the `FormCta` `action` (the
-sample ships `#`) at a real endpoint; update the `Base` title; keep
-form labels, `required`, autocomplete, unique ids, and heading
-order (hero h1 → card h2 → section h2s → row/plan/accordion h3);
-keep the visible sample notice until the copy is real, then remove
-it. Follow `docs/templates/marketing-landing.md` step by step and
-run `npm run build`. Accessibility is inherited/preserved: Base skip
-link, `<main id="main-content" tabindex="-1">`, one h1, landmarks,
-real Buttons/anchors, Accordion APG semantics, labelled form fields,
-focus rings, token contrast, mobile-first stacking, and reduced
-motion with no custom motion.
+Marketing sample: fictional "Harborline Bicycle Works" repair shop, labelled
+(`data-template-note`, footer note, "Sample testimonial" attribution). No
+fake proof as real. Approved 7-band composition: Header → HeroSplit (single
+h1; quiet "Service menu" Card) → FeatureRows (3) → QuoteSection →
+PricingPlans (3; Season care recommended, only punch/primary) → FaqSection +
+Accordion (5, `headingLevel` 3) → FormCta → FooterColumns. One conversion
+point; StatsStrip/CtaBand/HeroStatement stay library variants. Adaptation:
+copy file, replace brand/copy/plans/FAQ/links, point FormCta `action` (sample
+`#`) at a real endpoint, update Base title, keep labels/`required`/
+autocomplete/ids/heading order, remove sample notice when real. Links are
+self `#` anchors; no custom JS; scoped CSS token/type-role only. Follow
+`docs/templates/marketing-landing.md`; run `npm run build`.
 
 ## Prose + content template
 
-`.ds-prose` is the fixed quiet read mode for long-form content,
-implemented in `src/styles/theme.css` inside `@layer components`.
-It adds no new tokens, colours, fonts, or motion, and no smooth
-scrolling; reduced-motion safety is automatic (anchors jump
-instantly and the class declares no transitions or animations).
+`.ds-prose` (`theme.css`, `@layer components`) is the fixed quiet read mode:
+no new tokens/fonts/motion/smooth-scroll. Text children cap at
+`--measure-prose` (65ch); wide blocks (`pre`, `figure`, `.ds-tablewrap`, raw
+`table`) may use 100%. h2/h3 take their roles, h4 display face at body vars;
+`id` headings get `scroll-margin-top: 5rem`. Both voices quiet (hairlines,
+no punch/shadow). Links `accent-strong` underlined (thicken on hover), 2px
+focus ring. Inline code: system mono at 0.9em on `paper-raised`, hairline,
+`radius-sm`. `pre`: `paper-raised`, `radius-card`, `overflow-x:auto`,
+focusable labelled region (`tabindex=0`, `role=region`) with focus ring.
+Blockquote: neutral hairline inline-start rule. `figcaption` muted; raw
+`table` hairline rows; `hr` hairline. Mono stack
+(`ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`) is code-only,
+not a brand font. Note: Tailwind preflight strips list markers — content
+lists use `.ds-prose` or restore `list-style` explicitly.
 
-Contract:
-
-- Text children (headings, paragraphs, lists, blockquotes, `hr`)
-  cap at `var(--measure-prose)` — a 65ch measure. Wide blocks
-  (`pre`, `figure`, `.ds-tablewrap`, raw `table`) may use 100% of
-  the reading column.
-- h2 takes the h2 type role, h3 the h3 role, and h4 the display
-  face with body-role vars. Headings with an `id` get
-  `scroll-margin-top: 5rem`, so an anchored heading clears the
-  sticky header.
-- Both voices stay quiet inside prose: hairline surfaces, no punch
-  borders or shadows. Links use `accent-strong` with an underline
-  (thickening on hover) and a 2px `accent-strong` focus ring.
-- Inline code uses the system monospace stack at a relative
-  `0.9em` size on `paper-raised` with a hairline border and
-  `radius-sm`. `pre` blocks sit on `paper-raised` with a hairline
-  border and `radius-card`, scroll horizontally (`overflow-x: auto`),
-  and are focusable regions (`tabindex="0"`, `role="region"`, an
-  accessible label) with a visible focus ring; code inside `pre`
-  resets to inherit.
-- Blockquotes get a neutral hairline left rule
-  (`border-inline-start`); figures pair media with a muted
-  `figcaption` caption; the raw `table` fallback uses hairline rows
-  when the `Table` component and `.ds-tablewrap` are not used;
-  `hr` is a hairline rule.
-- The system monospace stack (`ui-monospace, SFMono-Regular, Menlo,
-  Consolas, monospace`) is used only for code/`pre`; it is not a
-  brand font.
-
-The content template at `src/pages/templates/content.astro` (route
-`/templates/content`, synced to the starter; agent card
-`docs/templates/content-guide.md`) is the copyable long-form page:
-fictional “Fieldnote” guide “Publishing your first guide”, visibly
-labelled with a `data-template-note` sample notice (and a matching
-footer note). Composition: `Header` (brand, anchor nav derived
-from the toc map, `Button` header action) → sample notice →
-`Breadcrumbs` → `PageHeader` + meta caption (the page's single h1)
-→ reading grid → `FooterColumns`. On narrow screens the contents
-nav stacks above the article; at 56rem and up the article takes a
-44rem column and the `aria-label="On this page"` rail sticks on
-the right at 14rem wide with a 6rem top offset. The
-`article.ds-prose` carries h2 sections with ids `before-you-start`,
-`write-in-plain-structure`, `add-code-media-and-tables`, and
-`check-and-publish` (plus h3 subsections `write-headings-a-reader-can-scan`
-and `keep-paragraphs-short`), paragraphs, unordered and ordered
-lists, inline code, a focusable labelled `pre` region, a
-blockquote, a CSS figure (`role="img"` with an accessible name and
-a `figcaption`), the `Table` component (caption “Publishing
-steps”), an `hr`, and descriptive links. All fragment links are
-self-contained anchors on the page; the only route link is the
-Breadcrumbs Home link to `/`. Adaptation: copy the file to the
-target route, replace the Fieldnote copy, examples, links, and
-metadata, keep toc items and heading ids in sync, and remove the
-sample notice once real content is in place (full steps in
-`docs/templates/content-guide.md`). Accessibility is inherited
-from the shell and components plus the prose contract above (see
-`docs/accessibility.md`). The template complements the marketing
-template (conversion) and the homepage (identity showcase): this
-one is for reading.
+Content template (`src/pages/templates/content.astro`, `/templates/content`,
+card `docs/templates/content-guide.md`): fictional Fieldnote guide
+"Publishing your first guide", visibly labelled. Header → notice →
+Breadcrumbs → PageHeader+meta (single h1) → reading grid → FooterColumns.
+At ≥56rem article is 44rem with sticky 14rem `aria-label="On this page"`
+rail (6rem offset); narrow stacks rail above. `article.ds-prose` carries
+ids `before-you-start`, `write-in-plain-structure`,
+`add-code-media-and-tables`, `check-and-publish` (+ h3s), lists, inline code,
+focusable `pre`, blockquote, CSS figure (`role=img`+`figcaption`), `Table`
+(caption "Publishing steps"), `hr`, descriptive links. Copy file, replace
+copy/links/metadata, keep toc↔heading ids in sync, remove notice when real.
 
 ## Form page template
 
-The form template at `src/pages/templates/form.astro` (route
-`/templates/form`, synced byte-for-byte to the starter; agent card
-`docs/templates/form-guide.md`) is the copyable settings/contact
-form page: fictional "Alder & Ash Woodworking" sample copy, visibly
-labelled with a `data-template-note` sample notice (and a matching
-footer note). Composition: `Base` → `Header` (brand, anchor nav,
-and a mailto `Email us` action `Button`) → `#top` anchor → sample
-notice → `PageHeader` (eyebrow Contact, the page's single h1
-"Request a quote", the two-working-day reply lede, plus a meta line
-with address, phone, email, and hours) → one quiet `Card` in
-`.ds-container--narrow` (44rem) holding, top to bottom, the error
-summary / success status slot, then the form (`novalidate`,
-`id=form-template`) with the visible required note "Fields marked *
-are required. Optional fields are labelled (optional).", then
-fieldset `About you` (Name required `autocomplete=name`; Email
-address required `type=email` `autocomplete=email`; Phone
-(optional) `type=tel` `autocomplete=tel` with help "Only if you
-prefer a call."), a hairline divider, then fieldset `Your project`
-(Topic required `Select` with `placeholder="Choose a topic"` (one
-leading empty-value option) plus Built-in furniture / Tables and
-seating / Repairs / Something else and help "Pick the closest
-match."; Budget (optional) `Select` with
-`placeholder="Select a range (optional)"` plus Under $500 /
-$500–1,500 / Over
-$1,500 / Not sure yet; Message required `Textarea rows={6}` with
-help "Size, quantity, wood species, and deadline help us quote
-faster."), then actions (primary submit `Send request` plus a
-secondary mailto `Button` labelled `Email us instead`) → compact
-`Footer`. No Breadcrumbs, no sidebar, no two-column fields; every
-link is a self-contained anchor on the page. The inline script is
-progressive enhancement only: the sample has no endpoint
-(`action="#"`), so a valid sample submit is intercepted to show
-the sample success status, which labels itself as a sample.
-Adaptation: copy the file, replace the sample copy, fields,
-options, links, and endpoint (and remove the notice once real) —
-full numbered steps in `docs/templates/form-guide.md`.
+Copyable settings/contact page (`src/pages/templates/form.astro`,
+`/templates/form`, card `docs/templates/form-guide.md`): fictional Alder &
+Ash sample, visibly labelled. Base → Header (mailto `Email us`) → notice →
+PageHeader (eyebrow Contact, single h1 "Request a quote", meta line) → quiet
+Card in `.ds-container--narrow` holding error-summary/success slot + form
+(`novalidate`, `id=form-template`, required note "Fields marked * are
+required. Optional fields are labelled (optional)."); fieldset `About you`
+(Name required `autocomplete=name`; Email required `type=email`
+`autocomplete=email`; Phone (optional) `type=tel` `autocomplete=tel` help
+"Only if you prefer a call."); hairline divider; fieldset `Your project`
+(Topic required `Select` `placeholder="Choose a topic"` + help "Pick the
+closest match."; Budget (optional) `Select` `placeholder="Select a range
+(optional)"`; Message required `Textarea rows={6}` with help); actions
+primary `Send request` + secondary mailto `Email us instead` → compact
+Footer. No breadcrumbs/sidebar/two-column fields; self anchors only. Script
+is progressive enhancement (sample `action="#"` intercepted to show success).
 
-Validation and feedback contract:
+Validation/feedback: submit-only via native constraints (incl. email
+`typeMismatch`); nothing errors untouched while typing. Summary above fields:
+`role=group` (`aria-labelledby`, `tabindex=-1`, hidden initially, never
+`role=alert`), focused once on invalid submit, one `<a href="#field-id">` per
+field (focuses its field); fixed entries removed on edit. Inline errors under
+fields, wording identical to summary, `aria-invalid` +
+`aria-describedby` merged with help id, cleared on edit. Messages:
+"Enter your name." / "Enter an email address." / "Enter an email address in
+the format name@example.com." / "Choose a topic." / "Enter a message about
+your project." Success occupies same slot as persistent `role=status`
+(`aria-live=polite`) headed "Request received": no auto-dismiss, never
+toast-only, no required focus move. Conventions: asterisk + visible required
+note; `(optional)` labels; every Select uses `placeholder` prop (one leading
+empty option, never a second manual one); date/time/file via `Input` types
+with visible label/help, no custom picker; submit never disabled. Status is
+icon (WarningCircle/Check) + visible word, never colour alone.
 
-- `novalidate` plus submit-only validation through native
-  constraints (including the email `typeMismatch` format message);
-  nothing errors in an untouched field while typing.
-- The error summary sits above the fields as a `role=group` region
-  (`aria-labelledby` its heading id, `tabindex=-1`, hidden
-  initially, never `role=alert`), is focused once on an invalid
-  submit, and lists one `<a href="#field-id">` link per invalid
-  field that focuses its field when activated. On edit, each fixed
-  field's summary entry is removed (and wording updated if the
-  message changes), and the summary hides when none remain.
-- Inline errors sit under their fields with wording identical to
-  the summary entry, linked via `aria-invalid` plus an
-  `aria-describedby` merged with any existing help id, and clear on
-  edit after an invalid submit (restoring the help-only value).
-  Messages: "Enter your name." / "Enter an email address." /
-  "Enter an email address in the format name@example.com." /
-  "Choose a topic." / "Enter a message about your project."
-- The success block occupies the same slot as a persistent
-  `role=status` (`aria-live=polite`) region headed "Request
-  received": no auto-dismiss, never toast-only, and no focus move
-  is required for it. A valid submit hides any errors, resets the
-  form, and shows the success block.
-- Conventions: required fields carry the component asterisk plus
-  the visible required note; optional labels say `(optional)`;
-  every required/optional `Select` passes the `placeholder` prop for
-  its one leading empty-value option (never a second manual empty
-  option); native date/time/file fields use `Input` types `date` /
-  `time` / `datetime-local` / `file` with visible label/help and no
-  custom picker or upload widget (see `docs/forms.md`); the submit
-  button is never disabled. Status
-  colour is semantic-only and never colour alone: error/success
-  roles pair an icon (WarningCircle / Check) with a visible status
-  word, using `status-error-soft`/`status-error-strong` and
-  `status-success-soft` with `accent-ink`.
-
-Accessibility contract: one h1 from `PageHeader`; `fieldset`/`legend`
-groups; visible labels, `autocomplete`, `required`, and help text
-preserved on every field; the summary never uses an alert role;
-focus rings stay visible (2px `accent-strong`, including on the
-focused summary); the single narrow column stays responsive at
-360px with no horizontal overflow; the template declares no
-transitions or animations, so reduced-motion behaviour is inherited
-and instant; skip link and landmarks come from the shell; light and
-dark both come from semantic tokens only (including the
-`--border-punch` left accents and the focusable summary/success
-styles). No new tokens, components, or fonts; no raw controls and
-no custom CSS type/colour literals — scoped styles are
-`.ds-form-template__*` and token-only. Field ids are `${formId}-*`
-(stable for a single instance per page; give each copy its own
-unique `formId` if a page ever carries more than one form). See
-`docs/accessibility.md` (`## Form page template`) for the full
-per-template notes.
+A11y: one h1; `fieldset`/`legend`; visible labels/autocomplete/`required`/
+help; 2px `accent-strong` rings (incl. focused summary); 360px-safe single
+column; no transitions declared (reduced-motion inherited); skip link/
+landmarks from shell; semantic tokens only. Field ids `${formId}-*` (unique
+`formId` per copy). See `docs/accessibility.md` (Form page template).
 
 ## Data-list page template
 
-The data-list template at `src/pages/templates/data-list.astro` (route
-`/templates/data-list`, synced byte-for-byte to the starter; agent card
-`docs/templates/data-list-guide.md`) is the copyable admin/data-list
-page: a fictional "Alder & Ash Woodworking" shop-admin "Project
-requests" screen, visibly labelled with a `data-template-note` sample
-notice (and a matching footer note). Composition: `Base` → `Header`
-(brand Alder & Ash Woodworking, nav anchors `#request-list` Requests
-current + `/templates/form` Request form; **no Header action slot**, so
-the single primary is never duplicated in the Header) → `#top` span
-anchor → sample notice → `PageHeader` (eyebrow `Shop admin`, title
-`Project requests`, lede "Review new enquiries, estimates, and jobs on
-the bench.", actions: primary `Button` `New request` href
-`/templates/form` + icon-only `Menu` triggerLabel `More request
-actions` with items Export CSV / Print summary / `separatorBefore`
-Archive selected (`danger: true`, intended to be wired from `ds:table-select` in the consuming app) → `#request-list` section inside one
-`[data-voice="quiet"]` `.dl-layout` wrapper around the toolbar and the
-quiet state-preview `Tabs` → compact `Footer`.
+Copyable admin page (`src/pages/templates/data-list.astro`,
+`/templates/data-list`, card `docs/templates/data-list-guide.md`): fictional
+Alder & Ash "Project requests", visibly labelled. Base → Header (no action
+slot, primary never duplicated) → notice → PageHeader (eyebrow `Shop admin`,
+primary `New request` → `/templates/form` + icon-only Menu `More request
+actions`: Export CSV / Print summary / separator Archive selected
+(`danger: true`, wire from `ds:table-select`)) → `#request-list` inside one
+`[data-voice="quiet"]` `.dl-layout` (toolbar + state-preview Tabs) → Footer.
 
-Toolbar: a quiet hairline `.dl-toolbar` surface holding
-`<form role="search" aria-label="Filter requests" action="/templates/data-list" method="get">`
-as a responsive grid (one column → two columns at 40rem → three
-columns at 56rem): `Input` Search requests (`name="q"`, type search,
-placeholder "Reference or client", autocomplete off) and `Select`
-Status (`name="status"`, options All statuses / New / Quoted / Won /
-Closed, value `all`), with actions primary `Apply filters` (submit)
-plus secondary `Clear filters` href `/templates/data-list`. The GET
-submit navigates/reloads the sample route, leaving `q`/`status` in the
-query string for the server to read.
+Toolbar: quiet `.dl-toolbar`, `<form role="search" aria-label="Filter
+requests" method="get">` grid 1→2 cols at 40rem →3 at 56rem: `Input` Search
+requests (`name=q`, placeholder "Reference or client") + `Select` Status
+(`name=status`, All/New/Quoted/Won/Closed); primary `Apply filters` +
+secondary `Clear filters`. GET leaves `q`/`status` in query for the server.
 
-`Tabs` (`ariaLabel="Sample result states"`; tabs all/All requests,
-loading/Loading, empty/No results, error/Error) are a sample-only
-preview device — a real app renders exactly one state from server or
-query state, removes the Tabs wrapper and the unused panels, and never
-uses toast-only feedback:
+`Tabs` (`ariaLabel="Sample result states"`: all/loading/empty/error) are a
+sample-only preview — real apps render exactly one state and drop the Tabs
+wrapper/panels; never toast-only feedback:
 
-- **All requests** (populated): summary "Showing 6 of 42 requests ·
-  Page 2 of 7" + `Table` (caption "Project requests"; columns
-  Reference sortable, Client, Service, Estimate (CAD) sortable,
-  Status, Due sortable) with six rows AA-1042…AA-1037 — Maple & Main
-  Café (Built-in furniture) 4820 Quoted 2026-12-18; Harbourview Dental
-  (Repairs) 640 New 2026-12-17; North End Bakery (Tables and seating)
-  2140 Quoted 2026-12-22; Larkspur Press (Built-in furniture) 5600 Won
-  2026-12-19; Kettle & Crumb (Tables and seating) 1850 New 2026-12-16;
-  Atkinson Dental (Repairs) 980 Closed 2026-12-12 (estimates are raw
-  numeric strings) + `Pagination` (currentPage 2, totalPages 7,
-  hrefForPage `/templates/data-list?page=N`, ariaLabel "Request list
-  pagination"). Estimate is right-aligned tabular-nums including the
-  header sort button via `:global(table.ds-table …)` selectors; Due is
-  tabular-nums; status words stay visible.
-- **Loading**: `.dl-state--loading` with `role="status"`,
-  `aria-live="polite"`, `aria-busy="true"`, visible text "Loading
-  requests…", and static skeleton bars (4 rows) `aria-hidden` — no
-  animation, pulse, or shimmer, height preserved, reduced-motion safe
-  by construction.
-- **Empty** (filtered no-results): `EmptyState` at headingLevel 2,
-  "No requests match these filters", body "Try a different reference,
-  client, or status. Clearing the filters will show all requests for
-  Alder & Ash.", plus a secondary `Clear filters` Button href
-  `/templates/data-list`.
-- **Error**: `ErrorState` at headingLevel 2, "We couldn’t load
-  requests", body "Check your connection and try again. If the problem
-  continues, contact the shop administrator.", plus a secondary `Try
-  again` Button href `/templates/data-list`. `ErrorState` `live`
-  defaults to false (pass `live` only when an async error is rendered);
-  there is no `role="alert"` and no toast feedback.
+- All: "Showing 6 of 42 requests · Page 2 of 7" + `Table` (caption "Project
+  requests"; Reference sortable, Client, Service, Estimate (CAD) sortable
+  right-aligned tabular, Status, Due sortable tabular) + `Pagination`
+  (2/7, `hrefForPage` `/templates/data-list?page=N`).
+- Loading: `role=status` polite, `aria-busy=true`, "Loading requests…",
+  static skeleton bars `aria-hidden` — no animation/shimmer, height kept.
+- Empty: `EmptyState headingLevel={2}` "No requests match these filters" +
+  `Clear filters`.
+- Error: `ErrorState headingLevel={2}` "We couldn't load requests" +
+  `Try again`; `live` off by default (no `role=alert`, no toast).
 
-Limitations and contract: no custom page JS (Table sort, Tabs, and Menu
-keep their built-in scripts); page links target the sample route.
-`Table` rows are plain `Record<string, string>` values, so there are no
-per-row action/cell slots and no row menus in the rows — page actions
-live in the PageHeader `Menu`, and per-row action support is a future
-`Table` enhancement. Accessibility contract: one h1 from `PageHeader`;
-skip link and landmarks from the shell; the search form carries
-`role="search"` with persistent visible labels; Table caption/scope/
-`aria-sort` buttons; numeric alignment and tabular numerals; status
-words visible; the quiet wrapper gives quiet Pagination/Tabs/buttons;
-loading announced via the polite status with `aria-busy` while the
-static skeleton stays hidden and motionless; Empty/Error headings at
-level 2 with distinct copy; at 360px the toolbar stacks and the table
-scrolls horizontally in its wrapper with no hidden columns;
-dark/light from semantic tokens; targets/focus inherited; no raw
-controls or hard literals; no new tokens, components, or fonts. See
-`docs/accessibility.md` (`## Data-list page template`) for the full
-per-template notes and `docs/templates/data-list-guide.md` for
-adaptation steps.
+No custom page JS (Table/Tabs/Menu keep built-ins). Table rows are plain
+`Record<string,string>` — no per-row slots/menus; page actions live in the
+PageHeader Menu (per-row actions: Table enhancements). A11y: one h1, visible
+labels, caption/scope/`aria-sort`, visible status words, quiet wrapper,
+polite busy loading, 360px stack + horizontal table scroll. See
+`docs/accessibility.md` (Data-list) and the guide card.
 
 ## 404 / error page template
 
-The 404 template at `src/pages/templates/404.astro` (route
-`/templates/404`, synced byte-for-byte to the starter; agent card
-`docs/templates/404-guide.md`) is the copyable standalone error
-page: a fictional "Alder & Ash Woodworking" not-found sample,
-visibly labelled with a `data-template-note` sample notice (and a
-matching footer note). For a site 404, copy it to
-`src/pages/404.astro` and adjust the relative import depth from
-`../../` to `../`. Composition: `Base` (title "Page not found —
-Alder & Ash Woodworking sample 404 template") → `Header` (brand
-Alder & Ash Woodworking, `brandHref="#top"`, nav Home `/`, Request
-form `/templates/form`, Project requests `/templates/data-list`;
-**no Header actions slot**, so the primary action is never
-duplicated) → `<main id="main-content" tabindex="-1"
-data-template="404">` opening with the `#top` span anchor → sample
-notice → `<section class="ds-section error-page"
-aria-label="Requested page not found">` inside one
-`.ds-container--narrow` with a quiet wrapper
-(`data-voice="quiet"` `.error-shell`) around the recovery region →
-`ErrorState headingLevel={1}` title "Page not found" with body "The
-page you asked for is not here. The address may have a typo, or the
-page may have moved. Go back to the home page, send a quote
-request, or check the project list." and actions primary `Button`
-"Go to the homepage" href `/` + secondary `Button` "Request a
-quote" href `/templates/form` → recovery `<nav
-class="error-recovery" aria-label="Recovery links">` labelled "Or
-try one of these pages" with links Project requests
-(`/templates/data-list`) and Email Alder &amp; Ash
-(`mailto:hello@alderandash.example`) → small `ds-type-caption`
-`error-code` caption "Error 404" → compact `Footer` (sample `note`,
-Request form link `/templates/form`, Back to top `#top`).
+Standalone error page (`src/pages/templates/404.astro`, `/templates/404`,
+card `docs/templates/404-guide.md`): fictional Alder & Ash, visibly labelled.
+For a site 404 copy to `src/pages/404.astro` (fix import depth `../../`→`../`).
+Base → Header (no actions slot) → `<main id="main-content" tabindex="-1">` →
+notice → section (`aria-label="Requested page not found"`) narrow container,
+quiet `.error-shell` → `ErrorState headingLevel={1}` "Page not found" (single
+h1; cause + next steps; primary `Go to the homepage` `/`, secondary
+`Request a quote` `/templates/form`) → recovery nav (`aria-label="Recovery
+links"`, "Or try one of these pages": Project requests, Email Alder & Ash
+mailto) → caption "Error 404" → compact Footer.
 
-One h1 through `ErrorState headingLevel={1}`; no `PageHeader`, no
-duplicate error title; skip link and Header/main/Footer landmarks
-come from the shell; no custom JS. Every link is a real common kit
-route, the mailto address, or `#top`, and the visible sample notice
-labels the placeholder content. ErrorState usage contract: the
-`headingLevel` prop was widened to 1|2|3|4 with default 2 (source,
-cast, and the regenerated catalog card `docs/components/error-state.md`
-updated); a standalone 404 uses 1 for the page's single h1, while a
-panel nested below an existing h1 uses 2–4. A static 404 leaves
-`live` off (no `role=alert`); `live` is opt-in only for async errors
-and adds `role=alert` to the inner message only, never the section.
-The section carries `aria-label` from its title; the warning chip
-pairs its icon with the title words, so status is never color-only;
-actions use the default slot. Use `ErrorState` for failures,
-`EmptyState` for nothing-yet, and `Toast` only for transient
-messages.
-
-Copy, recovery, and accessibility contract: plain calm copy naming
-the likely cause plus next steps — no blame, jokes, illustration,
-auto-redirect, or dead search box. Recovery hierarchy is one
-primary path home, one secondary task, then quiet recovery links
-with 44px (`min-height: 2.75rem`) targets, underlined
-`accent-strong` links, and 2px focus rings; the error code stays a
-small caption. The quiet wrapper keeps recovery actions hairline
-while the primary Button keeps its accent fill. Layout is the
-narrow 44rem centered column with `ErrorState` padding; actions and
-recovery links wrap at 360px. Dark/light run on the same semantic
-tokens; no motion, animations, or JS are declared. The audit
-`page-h1` rule recognizes `ErrorState` at `headingLevel` 1 as an h1
-source. No new tokens, components, colors, or fonts beyond the prop
-widening. See `docs/accessibility.md`
-(`## 404 / error page template`) for the full per-template notes
-and `docs/templates/404-guide.md` for adaptation steps.
+Contract: `headingLevel` is 1|2|3|4 (default 2) — 1 standalone, 2–4 nested.
+Static 404 leaves `live` off (no `role=alert`); `live` opt-in for async only,
+adds role to inner message, never the section. Warning chip pairs icon with
+title words (never colour-only). Use ErrorState for failures, EmptyState for
+nothing-yet, Toast only transient. Copy plain/calm: cause + steps, no blame,
+jokes, illustration, auto-redirect, or dead search. Recovery: one primary,
+one secondary, quiet 44px links (`min-height:2.75rem`), 2px rings; error code
+stays a caption. Narrow 44rem column, wraps at 360px; no motion/JS declared.
+Audit `page-h1` recognises `ErrorState headingLevel={1}`. See
+`docs/accessibility.md` (404) and the guide card.
 
 ## Homepage
 
-`src/pages/index.astro` (route `/`) renders
-through `Base` with `Header`/`Footer` and uses only existing components
-and semantic tokens (`Button`, `Badge`, `Icon`): no new JS, tokens, or
-colors, no decorative gradient washes/blobs/glow (the hero specimen's
-hairline grid is the only gradient-function use), no external images,
-emoji, or auto-playing motion. Structure, top to bottom: `Header` →
-split specimen hero (`#top`, asymmetric 7/5 grid — eyebrow, the single
-`h1` “Warm paper, plum ink, and a little punch.”, lede, CTAs to `/design`
-and `#start`, facts line “28 primitives · 7 patterns · 80 contrast
-checks pass AA”; right specimen panel with the Bricolage type card, five
-palette swatches `paper`/`ink`/`coral`/`periwinkle`/`mint` on
-`var(--paper)`/`var(--ink)`/`var(--accent)`/`var(--support-1)`/
-`var(--support-2)`, and a punch controls card) → Identity strip
-(`#identity`: sticky label, Palette trio / Type pair / Two voices rows,
-token-name chips, punch-vs-quiet voice samples) → full-bleed ink Start
-band (`#start`: `background-color: var(--ink)` with `color: var(--paper)`
-text, so the band inverses in dark mode from the same token pair;
-“Start in 60 seconds.” quick-start `<pre>` region (`tabindex="0"`,
-labelled “Quick start commands”), copy-in set, facts list, and a `/design`
-button whose focus ring flips to `var(--paper)` on the band) → Browse
-index (`#index`: numbered real-link rows — Foundations, Primitives,
-Patterns, Accessibility, Section recipes, Page templates — to
-`/design#lab-color`, `/design#lab-buttons`, `/design#lab-breadcrumbs`,
-`/design#lab-focus`, `/sections`, and `/templates/marketing`, with
-fast/ease-out hover-arrow motion; the footer links the lab, sections,
-all five templates, and back to top) → Why
-essay (`#why`) → `Footer`. Layout is editorial split rows (10rem label
-column, hairline-ruled content column, sticky labels on desktop); every
-grid collapses to one column at 56rem (`--layout-breakpoint-md`) with labels static and the
-specimen offset reset, and the `<pre>` scrolls horizontally instead of
-overflowing. Motion is hover feedback only on the bounded scale and is
-removed under `prefers-reduced-motion: reduce`.
+`src/pages/index.astro` (`/`) via `Base`+Header/Footer, existing components
+(`Button`, `Badge`, `Icon`) + semantic tokens only: no new JS/tokens/colours,
+no decorative gradients/blobs/glow (hero hairline grid only gradient use),
+no external images/emoji/autoplay. Structure: Header → split specimen hero
+(`#top`, 7/5; single h1 "Warm paper, plum ink, and a little punch."; CTAs
+`/design`, `#start`; facts "28 primitives · 7 patterns · 80 contrast checks
+pass AA"; specimen = type card, five swatches, punch controls card) →
+Identity strip (`#identity`) → ink Start band (`#start`, `--ink`/`--paper`
+inverses in dark; "Start in 60 seconds." `pre`, paper focus ring) → Browse
+index (`#index`, real links to lab anchors, `/sections`, `/templates/marketing`)
+→ Why essay (`#why`) → Footer. Editorial split rows (10rem label); collapse
+at 56rem; `pre` scrolls. Hover-only bounded motion, removed under reduced.
 
 ## Elevation
 
-One soft shadow plus the punch default: `--shadow-soft`
-(`0 8px 24px -8px rgb(28 20 12 / 0.8 alpha-hex cc)`). Quiet surfaces
-and modal panels use it (`.ds-lift` keeps its soft hover shadow;
-`[data-voice="quiet"]` does not change it). Button, Card, Badge,
-Tabs, Accordion, the Menu trigger, and the Pagination current
-page ship the punch default instead: `3px 3px 0 var(--ink)`
-(buttons, cards, Menu trigger) and `2px 2px 0 var(--ink)` (badges,
-Pagination current), collapsing to `0 0 0` on press;
-`[data-voice="quiet"]` restores hairlines with no/soft shadow on
-those covered components. Tailwind handle:
-`ds:shadow-soft`.
+One soft shadow `--shadow-soft` (`0 8px 24px -8px rgb(28 20 12 / 0.8
+alpha-hex cc)`; handle `ds:shadow-soft`) for quiet surfaces/modals (`.ds-lift`
+hover keeps it; quiet wrapper does not change it). Punch default instead:
+`3px 3px 0 var(--ink)` (Button/Card/Menu trigger), `2px 2px 0 var(--ink)`
+(Badge/Pagination current), collapsing to `0 0 0` on press; quiet restores
+hairlines no/soft shadow on covered components.
 
 ## Motion
 
-Bounded scale (v1.2): three durations, two easings. Pick by job, never
-hardcode a duration or curve in a component.
+Bounded scale; pick by job, never hardcode durations/curves.
 
 | Token | Value | Use |
 |---|---|---|
-| `motion-duration-fast` | 100ms | Micro feedback: color, background-color, border-color, focus-adjacent fades (Button color fields, Input/Textarea/Select borders, Nav links, Modal close, Accordion trigger/title/caret, Toast close hover, Menu trigger/caret/item hover-fades) |
-| `motion-duration-base` | 150ms | Lift/press: transform + box-shadow (`.ds-lift`, Button, Card) |
-| `motion-duration-slow` | 250ms | Reveals: tooltip opacity/transform, Accordion panel height (`grid-template-rows`), Toast enter/exit, Menu panel open/close |
-| `motion-ease-out` | `cubic-bezier(0.2, 0, 0, 1)` | Entrances and all interactive feedback above (incl. the Accordion panel reveal) |
-| `motion-ease-in` | `cubic-bezier(0.3, 0, 1, 1)` | Exits/dismissals only. Toast exit and Menu close are the consumers (exits/dismissals only); still reserved for exits/dismissals only, never entrances |
+| `motion-duration-fast` | 100ms | Micro: colour/border/focus fades (Button fields, field borders, Nav, Modal close, Accordion trigger/caret, Toast close, Menu hover) |
+| `motion-duration-base` | 150ms | Lift/press transform+shadow (`.ds-lift`, Button, Card) |
+| `motion-duration-slow` | 250ms | Reveals: Tooltip, Accordion panel, Toast enter/exit, Menu open/close |
+| `motion-ease-out` | `cubic-bezier(0.2,0,0,1)` | Entrances + interactive feedback |
+| `motion-ease-in` | `cubic-bezier(0.3,0,1,1)` | Exits/dismissals only (Toast exit, Menu close) |
 
-Legacy aliases: `--motion-duration` (= `var(--motion-duration-base)`) and
-`--motion-ease` (= `var(--motion-ease-out)`) ship in `:root` as deprecated
-aliases through v1.x. New code uses the explicit scale names only.
-
-Reduced motion: `theme.css` zeroes all three duration tokens under
-`prefers-reduced-motion: reduce` (`:root` and `.dark`) as a safety net;
-per-component guards (`transition: none`, transform resets) are still
-required and still ship everywhere.
-
-Rationale: values follow published motion guidance — Material 3's
-standard easing curve/duration emphasis and short durations for small
-elements, Carbon's productive-mode motion timings, Nielsen Norman Group
-guidance that interface feedback stay near-immediate (hence a 100ms
-floor for micro feedback), and Atlassian's motion guidance on purposeful,
-interruptible transitions. No code, assets, or patterns were taken from
-any of them; the scale is an original synthesis in this system's tokens.
+Legacy `--motion-duration`/`--motion-ease` aliases ship deprecated through
+v1.x (removal ≥v2.0.0); new code uses explicit names. `theme.css` zeroes all
+durations under `prefers-reduced-motion: reduce` as safety net; per-component
+guards (`transition:none`, resets) still required everywhere. No auto-loop
+except loading indicators; no scroll-triggered motion. Rationale follows
+published guidance (Material 3, Carbon, NN/g, Atlassian); original synthesis.
 
 ## Density
 
-Position: there is **no compact mode, no density tokens, and no
-component size variants**. The Tailwind default spacing scale (4px base)
-is intentional and stays the only spacing system — density is achieved
-with voice and typography, never by shrinking controls.
-
-Dense-region recipe:
-
-- Wrap dense punch-component clusters (Card/Button/Badge, Tabs,
-  Accordion, Menu trigger, Pagination) in `data-voice="quiet"` to drop
-  the punch frames to hairlines (the quiet wrapper, not a size change).
-- Numeric columns use tabular numerals (`font-variant-numeric:
-  tabular-nums`, or the Tailwind handle `ds:tabular-nums`) with
-  right-aligned values and headers and consistent decimal places, so
-  figures align digit-over-digit. Proportional numerals stay for body
-  text.
-- Keep control targets comfortable: at least 24×24 CSS px (WCAG 2.5.8 AA),
-  aiming for 44×44 touch targets (WCAG 2.5.5 AAA; Material uses 48dp).
-  Never shrink a control below 24×24 to make a region denser.
-
-Rationale: Material 3 cautions against density-driven type/target
-shrinking and sets 48dp minimum targets; Carbon ships medium table
-sizing as the default; Cloudscape defaults to comfortable spacing and
-requires compact density to be user-switchable and app-wide — a
-per-component compact variant invites exactly the inconsistency those
-systems guard against. WCAG 2.5.8 sets the 24×24 AA floor (with a
-spacing exception) and 2.5.5 the 44×44 AAA aim. Tabular numerals with
-right-aligned columns are the established pattern for scannable numeric
-data (Maersk's design system guidance, MDN's `tabular-nums` reference,
-Inter's tabular figure feature, GOV.UK and data.europa table guidance).
-This is an original synthesis; no code or patterns were taken from any
-of those systems.
+No compact mode, density tokens, or size variants — Tailwind 4px spacing is
+the only system; density comes from voice+typography, never shrinking
+controls. Recipe: wrap dense punch clusters in `data-voice="quiet"`;
+numeric columns `tabular-nums` (`ds:tabular-nums`), right-aligned, consistent
+decimals (proportional numerals stay in body text); targets ≥24×24px
+(WCAG 2.5.8 AA floor), aim 44×44 (2.5.5 AAA). Never shrink below 24px.
 
 ## Shapes
 
-Round-flat scale, two border widths:
-
 | Token | Value | Use |
 |---|---|---|
-| `radius-sm` | 4px | chips, small controls |
-| `radius-card` | 8px | quiet cards, fields |
-| `radius-punch` | 12px | punch cards (default) |
-| `radius-slab` | 16px | large panels |
-| `radius-pill` | 100px | pills, badges, toggles |
-| `border-hairline` | 1px | quiet borders, fields, overlays |
-| `border-punch` | 2px | default borders on Button/Card/Badge/Tabs/Accordion/Menu trigger/Pagination current page |
+| `radius-sm` | 4px | Chips, small controls |
+| `radius-card` | 8px | Quiet cards, fields |
+| `radius-punch` | 12px | Punch cards (default) |
+| `radius-slab` | 16px | Large panels |
+| `radius-pill` | 100px | Pills, badges, toggles |
+| `border-hairline` | 1px | Quiet borders, fields, overlays |
+| `border-punch` | 2px | Default on Button/Card/Badge/Tabs/Accordion/Menu trigger/Pagination current |
 
-Tailwind handles: `ds:rounded-sm/card/punch/slab/pill`. Punch borders pair
-the punch width with the `ink` color; quiet borders pair the hairline
-with the `border` color token.
+Handles `ds:rounded-sm/card/punch/slab/pill`. Punch = width + `ink` colour;
+quiet = hairline + `border` token.
 
 ## Components
 
-Primitives live in `src/components/ui/` (one file each), patterns in
-`src/components/patterns/`, layout in `src/layouts/Base.astro` (imports
-`theme.css` once, renders `<slot />`). Every component styles from
-semantic `var()` tokens only — no hard-coded hex, no primitive ramps in
-component code. Shared motion stays `.ds-lift` (`motion-duration-base` +
-`motion-ease-out`, with its `prefers-reduced-motion` fallback); components
-add their own guarded transitions on the same bounded scale only where
-`.ds-lift` does not apply.
+28 primitives in `src/components/ui/`, 7 patterns in
+`src/components/patterns/`, `Base.astro` in `src/layouts/` (imports theme.css
+once, renders slot). Semantic `var()` tokens only; shared motion `.ds-lift`
+(base/ease-out + reduced fallback). Full API in `docs/components/*.md` cards
+and guides; rows below are the contract summary.
 
-| Component | File | Notes |
+| Component | File | Contract |
 |---|---|---|
-| Button | `ui/Button.astro` | primary / secondary / outline / danger / danger-solid × sm / md / lg; renders `<a>` when `href` is set, `<button>` otherwise; pill radius, 2px ink border, hard offset shadow; primary hover swaps to the strong fill with paper text; danger outline (`status-error-strong`/`status-error-soft`) is the destructive default, danger-solid (solid `status-error`) final-confirm only; `loading` state keeps the visible label and accessible name, replaces the leading icon with a currentColor spinner, sets `aria-busy="true"`, and applies effective disabled (`disabled \|\| loading`; an `href` link coerces to a disabled button) |
-| Card | `ui/Card.astro` | raised paper, 2px ink border, 12px radius, hard offset shadow; optional eyebrow/title; `lift` opts into `.ds-lift`; `as` defaults `article`, `headingLevel` defaults `3`; title at the h3 role, eyebrow at the eyebrow role |
-| Badge / Tag | `ui/Badge.astro` | accent (coral tint) / neutral (quiet role) / outline (strong line); all with 2px ink borders and hard offset shadow; tag = Badge + leading icon |
-| Icon | `ui/Icon.astro` | Phosphor wrapper, curated bounded set of 60 semantic names across six job groups (Navigation 12, Actions & controls 21, Content & media 6, Connection & account 10, Status & feedback 7, Data & commerce 4; 17 original + 43 new), explicit static imports/map, Props unchanged (`name`, `size` default 20, `label`), inherits `currentColor`, single Regular weight, size ladder 14/16/18/20/24 (+ dense 12 in Badge/Table), SPDX MIT / Phosphor 2.1.0; decorative `aria-hidden` by default, `label` gives `role="img"` `aria-label`; see `docs/icons.md` and `docs/components/icon.md` |
-| Input / Textarea / Select | `ui/Input.astro` etc. | label + help + error contract, `aria-invalid` / `aria-describedby`, native keyboard behavior; hairline borders, strong hover/focus; error border/text in `status-error-strong` (error hover/focus keeps the status border; required asterisk stays `accent-strong`); label, control, help, and error text at body-sm role sizes; `Select` `placeholder` prop renders one leading empty-value option (required invalid until a real choice, optional clearable, never a second manual empty option); native date/time/file fields are `Input` types with visible label/help (see `docs/forms.md`) |
-| Combobox | `ui/Combobox.astro` | labelled type-to-filter combobox for one choice from a long known list (12+ options); `label`/`name`/`options` (`ComboboxOption[]` with optional `disabled`) required, `placeholder`/`value`/`required`/`disabled`/`help`/`error`/`emptyMessage` (default `No matches`); text input `role=combobox` (`aria-expanded`/`aria-controls`/`aria-autocomplete="list"`) with virtual focus via `aria-activedescendant`, quiet hairline popup matching Menu (absolute, no layout shift, 44px options), visible `No matches` row + polite result-count status; committed values only (Enter/pointer/Tab-blur commit, unmatched text reverts, Escape two-stage); native `<select>` no-JS fallback stays the form store after upgrade; card `docs/components/combobox.md`, guide `docs/forms.md` |
-| Checkbox | `ui/Checkbox.astro` | quiet native checkbox for multi-select/consent in a full-row 44px label target (20px visual box); `label`/`name` required, `indeterminate` sets the native `input.indeterminate` property via a small initializer script (the only JS in the controls); help/error linked via `aria-describedby` + `aria-invalid` (error replaces help, `status-error-strong`); checked accent fill with an `accent-ink` check, dash when indeterminate; no role override, no transitions; card `docs/components/checkbox.md` |
-| RadioGroup | `ui/RadioGroup.astro` | native radios in a `fieldset`/`legend` for exactly one choice from 2–7 options; `legend`/`name`/`options` (`RadioOption[]` with optional `description`/`disabled`) required; each option row is 44px with a 20px circle, per-option descriptions and group help/error merged onto every radio via `aria-describedby` (`aria-invalid` on all when error); arrow keys native, no JS, no transitions; card `docs/components/radio-group.md` |
-| Switch | `ui/Switch.astro` | native `<input type="checkbox" role="switch">` for immediate on/off settings only (label/help left, 44×24 track right, full-row 44px target); `label`/`name` required; checked accent track with `accent-ink` thumb translated right; help/error linked as Checkbox; never a button switch, never for submit-dependent forms (use Checkbox); card `docs/components/switch.md` |
-| Spinner | `ui/Spinner.astro` | quiet hairline ring for short inline/standalone waits; `size` sm/md/lg (default md: 1/1.5/2rem), optional `label` — decorative `aria-hidden` by default, or `role="status"` with a visually hidden label; 2px `border` ring with `accent-strong` top arc, spin `calc(var(--motion-duration-slow) * 4)`, static under reduced motion; card `docs/components/spinner.md` |
-| Skeleton | `ui/Skeleton.astro` | static hairline placeholders preserving layout; `variant` text/block/circle, `lines` (default 1: 100/85/70% widths), optional `label` — decorative `aria-hidden` by default or `role="status"`; `paper-raised`/`border` shapes (block 6rem `radius-card`, circle 2.5rem `radius-pill`), no animation/shimmer ever; card `docs/components/skeleton.md` |
-| Progress | `ui/Progress.astro` | quiet linear bar; `label` required, `value` 0–100 clamped determinate or omitted indeterminate, `showValue` default true; `role="progressbar"` named by the visible label (`aria-labelledby`), `aria-valuemin`/`max`/`now` only when determinate, no live region; hairline track, accent fill, determinate transform scaleX transition slow/ease-out, indeterminate slide `calc(var(--motion-duration-slow) * 8)`; card `docs/components/progress.md` |
-| Nav | `ui/Nav.astro` | semantic list, `aria-current="page"` takes the strong underline |
-| Table | `ui/Table.astro` | native semantic table in a labelled focusable scroll region (`role=region`, `tabindex=0`, named by caption id; wide >4 visible columns `min-width: 40rem`); sortable columns via header buttons with `aria-sort` on the active header only + hidden polite sort status; `Column` `align: 'start'\|'end'` + `tabular`; optional `selectable` native checkbox column (`rowIdKey`/`selected`, select-all indeterminate, `ds:table-select`); optional `rowActions` trailing quiet per-row Menu (`ds:table-action`); loading/empty/error compose around it; body and caption at body-sm, `th` labels at the eyebrow role (uppercase); guide `docs/table.md` |
-| Modal | `ui/Modal.astro` | native `<dialog>` (platform focus trap + Escape); `[data-modal-open]` triggers, backdrop click closes; hairline panel (`--layout-container-form` width), soft shadow; title at the h3 role |
-| Tooltip | `ui/Tooltip.astro` | non-focusable wrapper around a real interactive trigger (slot: Button/link/icon button with its own accessible name) + inverted ink/paper plain-text bubble `role=tooltip` (never focusable/interactive, wraps at max-width 18rem); inline script finds first focusable descendant and merges bubble id into its `aria-describedby` (preserves existing ids), no wrapper tabindex/tab stop, no static-text fallback; hover/focus-within reveal, hoverable 0.375rem bridge, persistent (no timers), Escape dismisses without moving focus (dismissed state clears on focus/blur/focusout/pointer leave), reduced-motion instant; paper on ink 14.24:1/15.72:1; rich/interactive hover content uses non-modal dialog/disclosure/popover, not Tooltip |
-| Tabs | `ui/Tabs.astro` | APG `tablist`/`tab`/`tabpanel` with automatic activation, roving tabindex (one tab stop), left/right arrows move + select with wrap and Home/End jump, panel `tabindex=0`; single scrollable row with the active tab auto-scrolled into view; punch default active pill + punch panel, quiet wrapper overrides; no disabled tabs; panel headings match tab labels (content via static named slots) |
-| Accordion | `ui/Accordion.astro` | APG heading + real button trigger (`aria-expanded`/`aria-controls`) + `role=region` panel (`aria-labelledby`, hidden while collapsed); independent panels — multiple open, all collapsed initially, no disabled sections; punch slabs by default, quiet wrapper restores hairline slabs; panel height animates `grid-template-rows` on slow/ease-out, caret rotates 180deg on fast/ease-out, instant fallback under reduced motion; `headingLevel` prop (2-4, default 3); no arrow-key overrides; content via static named slots |
-| Breadcrumbs | `patterns/Breadcrumbs.astro` | secondary nav for deep hierarchies: `nav` landmark labelled `Breadcrumb` wrapping an ordered list of ancestor links plus a current-page `span` with `aria-current="page"` (not a link); quiet chevron trail using decorative `arrow-right` Icon separators, single line never wrapping; root + parent + current always visible with middle ancestors collapsed into an accessible ellipsis disclosure (`aria-expanded`/`aria-controls`, Escape/outside-click close) when the trail exceeds `maxVisible` (default 4) or the measured width overflows (ResizeObserver + `document.fonts.ready`); native Tab/Enter only, no arrow-key handlers, no disabled concept |
-| Pagination | `ui/Pagination.astro` | server-rendered real links via `hrefForPage` (navigation, no JS); `nav` landmark `aria-label="Pagination"` + ordered list; real `<a>` page/arrow links (`rel="prev"`/`rel="next"`, `aria-label` Page N / Previous/Next page), current page non-link `span` with `aria-current="page"` + punch accent pill (accent fill, 2px ink border, hard shadow, bold — not color-only); anchored 7-slot truncation with decorative `aria-hidden` ellipsis (first/last always visible, max 7 slots: all pages when `totalPages <= 7`, else first 1-5 + … + last, or first + … + last 5, or 1 … current-1 current current+1 … last; never hides a single stray page); Previous hidden on page 1 and Next hidden on the last page; quiet 40px hairline pills, punch active page by default — quiet wrapper overrides the current page to a calm accent-soft/accent-strong hairline pill, still bold + `aria-current` (tint + weight, not color-only); `totalPages <= 1` renders nothing; native Tab/Enter only, no arrow-key handlers |
-| Toast / status | `ui/Toast.astro` | singleton region rendered once per page (stack + persistent sr-only live announcers, labelled `Notifications` by default); paper punch toast (2px ink border, 3px hard shadow) with a tinted status chip — success mint (`status-success-soft`, alias of support-2-soft) + check, info periwinkle (`status-info-soft`, alias of support-1-soft) + info, error (`status-error-soft` chip, `status-error-strong` warning/title + “Stays until dismissed” badge on status-error-soft/strong, semantic status role reserved for errors only); polite `role=status` (`aria-live=polite`, `aria-atomic`) announces success/info, assertive `role=alert` (`aria-atomic`) announces errors only, and the visual toast itself is never `aria-live`; success/info auto-dismiss after 5s pausable on hover/focus, errors persist until dismissed; close button always present (2rem, `aria-label="Dismiss notification"`); focus is never moved into the toast (initial show steals no focus; if the focused close is removed, focus returns to the previously focused trigger while connected); API is the `ds:toast` CustomEvent on document with detail `{ status, title, message, duration? }` (duration 0 persists); entry slow/ease-out, exit slow/ease-in, reduced-motion instant; stack bottom-right on desktop, bottom-center on narrow screens; render `<Toast />` once per page via the `<Toast client:load … />` island contract |
-| Menu / dropdown | `ui/Menu.astro` | APG Menu Button action menu (table-row overflow, toolbar-more, account/action lists — never site-navigation link lists, which use disclosure/nav): punch pill trigger (`aria-haspopup=menu`, `aria-expanded`, `aria-controls`, caret-down rotating 180°) or `iconOnly` square trigger with `dots-three` + sr-only label; quiet wrapper overrides the trigger to hairline/no shadow (active press reset); quiet hairline overlay panel (in both voices) (`role=menu` labelled by trigger, hairline border, `radius-card`, soft shadow — overlays keep hairline precision); `role=menuitem` buttons at `tabindex=-1` with `role=separator` dividers, `aria-disabled` disabled items (focusable, not activatable, muted) and `danger` items in `status-error-strong` (`status-error-soft` hover/focus); roving real DOM focus (no `aria-activedescendant`); keys click/Enter/Space/ArrowDown open-focus-first, ArrowUp open-focus-last, ArrowDown/Up wrap, Home/End, letter typeahead, Enter/Space activates enabled item (closes, returns focus to trigger, dispatches `ds:menu-select` with `{ id, label }`), Escape closes + returns focus, Tab closes and moves on, outside click closes; no focus trap beyond the menu model, flat lists only (no submenus or horizontal arrow keys in v1.2), opening one menu closes others; props `items`/`triggerLabel`/`iconOnly`/`align`; motion open slow/ease-out, close slow/ease-in, fast/ease-out caret/hover, instant under reduced motion; island contract `<Menu client:load … />` |
-| Alert | `ui/Alert.astro` | persistent inline alert/banner distinct from Toast (transient), ErrorState (region/page failure), and form error summary (validation); `tone` info/success/warning/error (default info), `title` required heading (`headingLevel` 2/3/4, default 3, `aria-labelledby` title id), optional `body`, optional `role` status/alert (omit for static persistent labelled section; dynamic info/success `role=status`, dynamic error/urgent warning `role=alert`, never `role=alert` default), optional `dismissible` (default false) + `dismissLabel` (default `Dismiss alert`) rendering a 44px icon button top-right whose inline script hides the alert, dispatches bubbling `ds:alert-dismiss`, and moves focus to next focusable or main fallback, no auto-dismiss/timers; `actions` slot beneath body (one primary max); punch paper frame (2px ink, `radius-punch`, 3px hard shadow) + tinted 2rem chip (info `status-info-soft`/`accent-ink`, success `status-success-soft`/`accent-ink`, warning `status-warning-soft`/`status-warning-strong`, error `status-error-soft`/`status-error-strong`; warning/error titles in strong status color, body muted, icon + words never color alone); quiet override `[data-voice="quiet"] .ds-alert` hairline/`radius-card`/no shadow; no transitions/animations; card `docs/components/alert.md`, guide `docs/alerts.md` |
-| ThemeToggle | `ui/ThemeToggle.astro` | optional three-state theme control: System (default) / Light / Dark native buttons in a `role="group"` (`aria-label` from `label`, default `Theme`, `data-theme-toggle`) segmented group with `data-theme-option` + `aria-pressed` on each option — never `role="switch"` for three states; fixed quiet hairline in both voices (not a punch component, not in the quiet override list): hairline `var(--border)`, `radius-pill`, `paper-raised`, selected `accent-soft`/`accent-strong` bold, unselected muted with `paper`/`ink` hover, 2px `accent-strong` focus ring (offset 2px), `min-height: 2.75rem` targets; System follows OS + `matchMedia` change, Light/Dark persist in localStorage key `ds-theme` (System removes the key, storage try/catch, cross-tab storage sync), emits bubbling `ds:theme-change` `{ mode, theme }`, updates `html.dark`/`data-theme-mode`/meta color-scheme; no transitions/animations; card `docs/components/theme-toggle.md`, guide `docs/theming.md` |
-| PageHeader | `patterns/PageHeader.astro` | compact opener: eyebrow role (accent-strong), `h1`-role title, lede at the body role capped to the lede measure; width `--layout-container-narrow`, action slot wrapped `.ds-pagehead__actions` only when present |
-| Header / Footer | `patterns/Header.astro`, `patterns/Footer.astro` | sticky paper bar composing Nav (`<Nav items={items} ariaLabel={navLabel} />`, optional `navLabel` default `Primary`); below 56rem a non-modal in-flow disclosure (`.ds-sitehead__panel` wrapping Nav + conditional actions slot) behind a quiet hairline Menu/Close toggle (`aria-expanded`/`aria-controls`, visible labels, decorative icons) — see `## Mobile navigation`; hairline footer, muted small print; inners use `--layout-container-page` + `--layout-gutter` |
-| AuthForm | `patterns/AuthForm.astro` | PageHeader + Card login (Email address/Password/submit) at `--layout-container-form` width; unique form id (generated suffix when `id` omitted) + derived field/error ids; labels with required asterisk + “All fields are required.” note + autocomplete tokens; form `novalidate` + native constraints, submit-only validation; labelled error summary (`role=group`, `aria-labelledby`, `tabindex=-1`, heading “There is a problem”, linked error list; `status-error-soft` bg, `status-error-strong` text/border, `accent-strong` focus ring) with no live-alert role — focus moves to the summary on invalid submit/server error and summary links focus fields; per-field inline errors via `aria-invalid` + `aria-describedby` cleared on edit with identical wording (exact messages: “Enter an email address.” / “Enter an email address in the format name@example.com.” / “Enter your password.”); generic server auth failure via `error` prop; optional `email` prop repopulates the submitted email (password never repopulated) |
-| Empty / Error | `patterns/EmptyState.astro`, `patterns/ErrorState.astro` | centered icon chip + headline + body + action slot; `EmptyState` `headingLevel` defaults `2`; `ErrorState` `headingLevel` is 1\|2\|3\|4 (default 2) — 1 for a standalone error/404 page as the page's single h1, 2–4 when nested below an existing h1; titles at the h3 role, bodies at body-sm capped to the lede measure; ErrorState `live` (default false, opt-in only) puts `role=alert` on the inner message only; chip/title in status-error tokens with icon + visible status word (never color alone); the regenerated catalog card is `docs/components/error-state.md` |
+| Button | `ui/Button.astro` | primary/secondary/outline/danger/danger-solid × sm/md/lg; `<a>` if `href` else `<button>`; pill, 2px ink, hard shadow; hover strong fill + paper text; `danger` outline default, `danger-solid` final-only; `loading` keeps label/name, spinner, `aria-busy`, effective disabled (link coerces to disabled button) |
+| Card | `ui/Card.astro` | Raised paper, 2px ink, 12px, hard shadow; eyebrow/title; `lift` opts `.ds-lift`; `as` default `article`, `headingLevel` default 3 |
+| Badge / Tag | `ui/Badge.astro` | accent/neutral/outline; 2px ink + hard shadow; tag = Badge + leading icon |
+| Icon | `ui/Icon.astro` | Phosphor, 60 names / six groups (Icons); static map; `name`, `size` default 20, `label`; `currentColor`, Regular; decorative `aria-hidden`, `label` → `role=img` |
+| Input/Textarea/Select | `ui/Input.astro` etc. | Label+help+error, `aria-invalid`/`aria-describedby`, native keys; hairline, strong hover/focus; error in `status-error-strong` (asterisk stays `accent-strong`); body-sm text; `Select placeholder` = one leading empty option; date/time/file via `Input` types (see `docs/forms.md`) |
+| Combobox | `ui/Combobox.astro` | One choice from 12+ list, type-to-filter; `label`/`name`/`options` required, `emptyMessage` default `No matches`; `role=combobox`, virtual focus `aria-activedescendant`, hairline popup 44px options, committed values only (Enter/pointer/Tab-blur commit, unmatched reverts, Escape two-stage); native select no-JS fallback stays form store (Form controls) |
+| Checkbox | `ui/Checkbox.astro` | Native multi-select/consent, 44px full-row label, 20px box; `indeterminate` via initializer (only JS in controls); help/error via `aria-describedby`+`aria-invalid`; accent fill, `accent-ink` check/dash; no role override/transitions |
+| RadioGroup | `ui/RadioGroup.astro` | Native radios `fieldset`/`legend`, one of 2–7; 44px rows, 20px circle; descriptions+help/error merged on every radio; native arrows, no JS |
+| Switch | `ui/Switch.astro` | Native checkbox `role=switch`, immediate on/off only; 44×24 track, full-row target; never button switch, never submit-dependent forms (use Checkbox) |
+| Spinner | `ui/Spinner.astro` | Quiet ring sm/md/lg (1/1.5/2rem); decorative or `role=status` with hidden label; spin slow×4, static reduced |
+| Skeleton | `ui/Skeleton.astro` | Static hairline placeholders text/block/circle; decorative or `role=status`; no animation/shimmer ever |
+| Progress | `ui/Progress.astro` | `label` required; determinate 0–100 clamped or indeterminate; `role=progressbar`, `aria-value*` deterministic only, no live region; scaleX slow/ease-out |
+| Nav | `ui/Nav.astro` | Semantic list; `aria-current=page` strong underline |
+| Table | `ui/Table.astro` | Labelled focusable scroll region (`role=region`, caption-named); sortable headers `aria-sort` active only + polite status; `align`/`tabular`; optional `selectable` (`ds:table-select`), `rowActions` quiet Menus (`ds:table-action`); guide `docs/table.md` |
+| Modal | `ui/Modal.astro` | Native `<dialog>`; `[data-modal-open]` triggers, backdrop/Escape close; hairline panel (form container), soft shadow |
+| Tooltip | `ui/Tooltip.astro` | Non-focusable wrapper on real trigger (own name) + ink bubble `role=tooltip` max 18rem, never focusable; script merges id into trigger `aria-describedby`; hover/focus reveal, hoverable bridge, persistent, Escape dismisses without focus move; rich content → dialog/disclosure/popover |
+| Tabs | `ui/Tabs.astro` | APG tablist/tab/tabpanel, automatic activation, roving tabindex; arrows wrap, Home/End; panel `tabindex=0`; punch default, quiet overrides; no disabled tabs |
+| Accordion | `ui/Accordion.astro` | APG button+`aria-expanded`/`controls`+region panel; independent, all closed initially; punch slabs, quiet hairlines; height slow/ease-out, caret fast/ease-out, instant reduced; `headingLevel` 2–4 default 3; no arrow keys |
+| Breadcrumbs | `patterns/Breadcrumbs.astro` | `nav aria-label=Breadcrumb`, ordered ancestors + current `span aria-current` (not link); quiet chevrons, one line; overflow disclosure past `maxVisible` default 4/width; Tab/Enter only |
+| Pagination | `ui/Pagination.astro` | Real links `hrefForPage`, `nav aria-label=Pagination`; current = non-link `span aria-current` punch pill (not colour-only); 7-slot truncation, decorative ellipsis; prev/next hidden at edges; quiet pills in wrapper; ≤1 page renders nothing; no arrow keys |
+| Toast | `ui/Toast.astro` | Singleton once/page; punch paper + status chip (success mint, info periwinkle, error soft+strong+persist badge); success/info polite status, errors assertive alert, visual never live; success/info 5s pausable, errors persist; close always; focus never moved in (returns to trigger if close removed); `ds:toast` `{status,title,message,duration?}`; `<Toast client:load … />` |
+| Menu | `ui/Menu.astro` | APG action menu (never sit nav lists); punch/icon triggers, quiet hairline panel both voices; roving DOM focus, APG keys, typeahead; `ds:menu-select` `{id,label}`, focus returns to trigger; flat only, no submenus/arrows; `<Menu client:load … />` |
+| Alert | `ui/Alert.astro` | Persistent inline status; see Alerts |
+| ThemeToggle | `ui/ThemeToggle.astro` | System/Light/Dark buttons `role=group` + `aria-pressed`; never switch; fixed quiet hairline; see Theming |
+| PageHeader | `patterns/PageHeader.astro` | Eyebrow + h1-role title + lede (leade measure); narrow container |
+| Header / Footer | `patterns/Header.astro`, `patterns/Footer.astro` | Sticky paper bar + Nav (`navLabel` default `Primary`); <56rem non-modal disclosure panel (Mobile navigation); hairline footer; page container+gutter |
+| AuthForm | `patterns/AuthForm.astro` | Login Card (form container); unique generated id; visible labels+asterisk+note+autocomplete; `novalidate` submit-only; summary `role=group` (never alert) heading "There is a problem", focused on invalid, links focus fields; inline errors identical wording, clear on edit; messages "Enter an email address." / "Enter an email address in the format name@example.com." / "Enter your password."; generic `error` prop for server failure; email repopulated, password never |
+| Empty / Error | `patterns/EmptyState.astro`, `patterns/ErrorState.astro` | Icon chip+headline+body+actions; Empty `headingLevel` default 2; Error 1\|2\|3\|4 default 2 (1 = standalone h1); Error `live` default false, inner message only; icon+word never colour alone |
+| Avatar / Divider / Figure | `ui/Avatar.astro`, `ui/Divider.astro`, `ui/Figure.astro` | Content primitives; see Content primitives |
 
 ### Voice: punch by default, quiet on request
 
-Punch is the default on in-page controls (Button, Card, Badge,
-Tabs, Accordion, Menu triggers, Pagination current page, Alert): 2px ink
-borders with a small hard offset shadow; pressing a button drives
-the shadow into the frame. Fields, overlays, tables, and nav keep
-hairline precision in both voices — the punch strip never covered
-them, and precision controls stay precise. Breadcrumbs,
-EmptyState/ErrorState, and AuthForm likewise already keep hairline
-precision in both voices.
+Punch default on in-page controls (Button, Card, Badge, Tabs, Accordion,
+Menu trigger, Pagination current, Alert): 2px ink + hard shadow, press drives
+shadow into frame. Fields, overlays, tables, nav, Breadcrumbs,
+EmptyState/ErrorState, AuthForm stay hairline in **both** voices. Wrap calm
+regions in `<div data-voice="quiet">`: covers Button, Card, Badge, Tabs,
+Accordion, Menu trigger, Pagination current, Alert (border/shadow/radius +
+Pagination tint only). Inherits to descendants; nested quiet harmless; **no
+nested un-quiet reset** — one voice per region, punch children go outside.
+Fixed punch exceptions both voices: Toast, skip link. ThemeToggle fixed
+quiet hairline both voices (not in override list). New punch components must
+join quiet block + lab + smoke or be documented fixed exceptions. Quiet block
+carries zero punch tokens (smoke). Dark unaffected (same semantic tokens).
 
-Quiet ships as the opt-in wrapper. Wrap any section:
-
-```html
-<div data-voice="quiet">
-  <!-- covered punch components render hairlines + no/soft shadow here -->
-</div>
-```
-
-Full quiet scope contract: quiet covers Button, Card, Badge, Tabs,
-Accordion, the Menu trigger, the Pagination current page, and Alert.
-Quiet is a component-voice override (border width/shadow/radius
-only, plus the active Pagination tint/text), not a theme/mode/
-tokens change; it inherits to all descendants, nested
-`[data-voice="quiet"]` wrappers are harmless no-ops, there is no
-nested un-quiet reset, and there is one voice per region — if a
-child must stay punch, place it outside the wrapper or do not wrap
-the parent. Fixed exceptions stay punch in both voices: Toast
-(page-level singleton punch card/overlay) and the skip link (focus
-affordance punch pill). Any new punch-framed component must join
-the quiet block + lab + smoke, or be documented as a fixed
-exception. The overrides live in `theme.css`
-(`[data-voice="quiet"]`): hairline widths, quiet border colors
-back, card radius to 8px, hard shadows off; Alert joins the quiet block (`[data-voice="quiet"] .ds-alert` hairline border, `radius-card`, no shadow, comment names Alert). The quiet block
-carries zero punch tokens (asserted by `node scripts/smoke.mjs`);
-punch defaults are sampled on Button, Card, and Badge by the same
-script, and Tabs ships its punch pill/panel in `ui/Tabs.astro`
-with its quiet overrides inside the same quiet block. The Menu
-trigger goes hairline/no-shadow under quiet (active press reset)
-while its overlay stays quiet hairline; the quiet Pagination
-current pill (accent-soft background, accent-strong text, hairline
-border, still bold + `aria-current`) stays distinct by tint +
-weight, not color alone — accent-strong on accent-soft passes AA
-in both modes (8.50:1 / 7.33:1, already in the 80-pair contrast
-check). Dark mode is unaffected: quiet overrides read the same
-semantic tokens in both modes. ThemeToggle is a fixed quiet hairline
-segmented group in both voices (like fields/overlays, never a punch
-component and not in the quiet override list).
-
-Island contracts: Modal, Table-sort, Tooltip, AuthForm, Tabs, Accordion, Breadcrumbs, Toast, and Menu ship
-framework-free progressive-enhancement `<script>` blocks today; each file
-declares its upgrade path as `<X client:load … />` for Wave 3 framework
-adoption. No framework renderer is added in this wave.
-
-Error voice (status semantic roles): errors/danger use the dedicated
-status-error ramp (`status-error-strong` text/borders/titles,
-`status-error-soft` chips/fills, solid `status-error` only for the
-final confirmation step); coral/accent is never used for errors.
-Warning uses `status-warning-*`; success/info reuse support softs as
-`status-success-soft`/`status-info-soft`. Verified AA:
-status-error-strong on paper 7.01:1 / 9.78:1, on status-error-soft
-6.10:1 / 7.77:1 (light/dark); every status pair is in
-`contrast.mjs` (80/80). Status colors are semantic-only — always pair
-with icon + visible status word/title, never color alone.
-
-Interaction rules: every interactive element is keyboard-reachable
-(native controls preferred) with a 2px strong `focus-visible` ring;
-primary hover swaps to the strong fill with paper text (both modes AA),
-active presses into the frame; all motion honors
-`prefers-reduced-motion`.
-
-Icons: Phosphor via `phosphor-astro` 2.1.0 (`"phosphor-astro": "^2.1.0"`
-in package.json). License MIT, SPDX-License-Identifier: MIT recorded in
-`src/components/ui/Icon.astro`; icons © Phosphor Icons. The curated set is 60 semantic names in six job groups (see `## Icons` below and `docs/icons.md`). No Fluent,
-Atlassian, Material, or Carbon code, patterns, or brand assets anywhere
-(the only matches for those names are this paragraph and the Wave 1
-prohibition).
-
-Breakout quarantine: the neobrutalist voice (thick borders, hard
-shadows, stickers, drift, dot-grid) lives ONLY in
-`src/components/demo/Breakout.astro`, gated by
-`PUBLIC_DS_BREAKOUT="1"` (default off renders nothing). Core
-components never import it; flag-off grep over `ui/`, `patterns/`, and
-`layouts/` shows zero breakout tokens.
-
-Tooling note: Astro `outDir` is `./build` (see `astro.config.mjs`) so
-production builds never wipe `./dist/tokens.css`, which `theme.css`
-imports and which is committed for consumers.
+Island contracts: Modal, Table-sort, Tooltip, AuthForm, Tabs, Accordion,
+Breadcrumbs, Toast, Menu ship framework-free progressive-enhancement scripts;
+upgrade path declared as `<X client:load … />`. Error voice: status ramps
+only, never coral for errors; warning `status-warning-*`; success/info reuse
+support softs; icon+word always. Interaction: keyboard-reachable (native
+preferred), 2px strong `focus-visible` ring, primary hover strong+paper AA,
+active press, reduced motion honoured. Icons: Phosphor `phosphor-astro`
+2.1.0 MIT (see Icons). Breakout quarantine: neobrutalist demo only in
+`src/components/demo/Breakout.astro`, gated `PUBLIC_DS_BREAKOUT="1"` (default
+off); core never imports it. Tooling: Astro `outDir ./build` so builds never
+wipe committed `dist/tokens.css`.
 
 ## Form controls
 
-Three quiet native controls — `Checkbox`, `RadioGroup`, and `Switch`
- in `src/components/ui/` — share one contract: a real native input,
-a persistent visible label on a full-row 44px (`2.75rem`) target,
-help/error linked with `aria-describedby` + `aria-invalid` (an error
-replaces help and uses `status-error-strong` border/text with real
-message words), a 2px `accent-strong` focus ring on the visual
-box/dot/track, checked accent fill with an `accent-ink` mark, and no
-transitions or animations (reduced-motion safe by construction).
-Borders stay quiet hairlines in both voices; there are no punch
-borders or shadows and no new tokens. Guidance lives in
-`docs/forms.md`; catalog cards are `docs/components/checkbox.md`,
-`docs/components/radio-group.md`, and `docs/components/switch.md`;
-the lab demos live in `data-lab="form-controls"` (index entry
-`Checkbox / RadioGroup / Switch`).
+`Checkbox`, `RadioGroup`, `Switch` (+ `Combobox` below) share one contract:
+native input, persistent visible label on full-row 44px target, help/error via
+`aria-describedby`+`aria-invalid` (error replaces help, `status-error-strong`
+words), 2px `accent-strong` ring on visual, checked accent fill + `accent-ink`
+mark, no transitions (reduced-safe), hairline both voices, no new tokens.
+Guide `docs/forms.md`; cards `docs/components/{checkbox,radio-group,switch,
+combobox}.md`; lab `data-lab="form-controls"` / `data-lab="combobox"`.
 
-- **Checkbox** (`ui/Checkbox.astro`) — multi-select, consent, and
-  confirmation, including a select-all parent. Props: `label`/`name`
-  (required), `id`, `value`, `checked`, `indeterminate`, `disabled`,
-  `required`, `help`, `error`, `class`, plus `...rest` forwarded to
-  the native input. The visual box is 20px; checked shows an
-  `accent-ink` check mark and the native indeterminate state shows a
-  dash, set by the component's small initializer script
-  (`input.indeterminate = true` on `data-indeterminate` inputs) — the
-  only JavaScript in the three controls. Space toggles natively.
-- **RadioGroup** (`ui/RadioGroup.astro`) — exactly one choice from
-  two to seven options. Props: `legend`/`name`/`options` (required;
-  `RadioOption` = `value`/`label` plus optional `description` and
-  `disabled`), `id`, `value`, `required`, `help`, `error`, `class`
-  (`...rest` forwards to the `fieldset`). Native radios grouped by
-  `name` inside `fieldset`/`legend`, so arrow keys move natively
-  with no JavaScript. Per-option descriptions link via
-  `aria-describedby`, merged with the group help/error ids; an error
-  sets `aria-invalid` on every radio. The selected 20px circle shows
-  a centre dot — shape, never colour alone.
-- **Switch** (`ui/Switch.astro`) — an immediate on/off setting that
-  saves as it is toggled (auto-save, preferences). Props: `label`/
-  `name` (required), `id`, `value`, `checked`, `disabled`, `help`,
-  `error`, `class`, plus `...rest` forwarded to the native input. A
-  native checkbox carrying `role="switch"` (never a button role):
-  label and help on the left, a 44×24 (`2.75rem` × `1.5rem`) track
-  on the right with the thumb translated when checked. Do not use a
-  Switch in a submit-dependent form — use Checkbox there.
-- **Combobox** (`ui/Combobox.astro`) — exactly one choice from a
-  long known list (12 or more options), type-to-filter restricted
-  to committed listed values. Props: `label`/`name`/`options`
-  (required; `ComboboxOption` = `value`/`label` plus optional
-  `disabled`), `id`, `placeholder`, `value`, `required`,
-  `disabled`, `help`, `error`, `emptyMessage` (default
-  `No matches`), `class`, plus `...rest` forwarded to the native
-  select fallback. DOM focus stays in the text input
-  (`role=combobox`); the active option is virtual focus via
-  `aria-activedescendant`, arrows wrap and skip disabled options,
-  Enter commits the active option without submitting (with no active
-  option it settles as leaving — committing an exact match, reverting
-  unmatched text, or clearing whitespace — then allows native
-  submission/validation), Escape closes then clears, and
-  Tab/blur or clicking away — including onto a form Submit button —
-  commits a highlighted or exactly matched option (synced before the
-  outside control acts) or reverts unmatched text; a native form
-  reset resyncs the field to the select default. `aria-selected`
-  tracks the committed option while virtual focus is styled with
-  `.is-active`; modifier+arrow shortcuts and IME composition are
-  never hijacked. A polite status announces result counts
-  and a visible `No matches` row shows when the filter matches
-  nothing. The popup
-  is a quiet hairline panel (absolute, no layout shift, 44px
-  options; the popup and options have no transitions — the field
-  border uses the fast motion token and collapses to `none` under
-  `prefers-reduced-motion: reduce`); with JavaScript off the field is a
-  native `<select>` with the same contract, and after upgrade the
-  select stays visually hidden as the form submission store. See
-  `docs/forms.md` (`## Combobox`) and the lab at
-  `data-lab="combobox"`; card `docs/components/combobox.md`.
+| Job | Control |
+|---|---|
+| Multi-select, consent, select-all parent | `Checkbox` |
+| Exactly one of 2–7 options | `RadioGroup` |
+| Immediate on/off saving on toggle | `Switch` |
+| One of long known list (12+), type-to-filter | `Combobox` |
+| One of short list, native menu | `Select` (+ `placeholder` if required) |
 
-States and tokens: resting/hover hairline borders (`border` token,
-`accent-strong` on hover/focus), checked accent fill with
-`accent-ink` marks, focus-visible 2px `accent-strong` ring, disabled
-dimmed and non-focusable, error `status-error-strong` border + text.
-Required asterisks stay `accent-strong` (decorative, `aria-hidden`)
-with a visible required note; decorative box/dot/track spans are
-`aria-hidden="true"`. Layout and validation follow `docs/forms.md`:
-single narrow column, `fieldset` grouping, persistent labels, and
-the submit-only error summary pattern (`role="group"` headed
-"There is a problem", never `role="alert"`, linked inline errors,
-persistent `role="status"` success) reused from the form template
-and AuthForm — there is no separate ErrorSummary component.
-`docs/forms.md` is synced into the starter (52 single files, 142
-files total).
+- **Checkbox** — `label`/`name` required; `indeterminate` sets native property
+  via initializer (only JS here); Space native.
+- **RadioGroup** — `legend`/`name`/`options` required (`description`/
+  `disabled` optional); native arrows via shared `name`; centre dot shows
+  selection (shape, not colour alone); error sets `aria-invalid` on all.
+- **Switch** — native checkbox `role=switch` (never button role); label/help
+  left, 44×24 track right; not for submit-dependent forms.
+- **Combobox** — one of 12+ committed listed values. DOM focus stays in text
+  input (`role=combobox`); virtual focus `aria-activedescendant`; arrows wrap
+  skipping disabled; Enter commits active (no active → settle like leaving,
+  then native submit allowed); Escape closes then clears; Tab/blur/outside
+  (incl. onto Submit) commits highlighted/exact or reverts unmatched; reset
+  resyncs to select default; `aria-selected` = committed, `.is-active` =
+  virtual; polite count status + visible `No matches`; quiet absolute popup,
+  44px options, no popup transitions; no-JS = native select, post-upgrade
+  select stays hidden form store. Never hijack modifier+arrow/IME.
+
+States: hairline resting/hover (`accent-strong` hover/focus), checked accent,
+disabled dimmed non-focusable, error `status-error-strong`. Asterisks
+decorative `accent-strong` + visible required note; decorative spans
+`aria-hidden`. Validation reuses form-template/AuthForm pattern (summary
+`role=group` "There is a problem", never alert; linked inline errors;
+persistent `role=status` success) — no separate ErrorSummary component.
+Synced to starter (52 single / 142 total).
 
 ## Loading states
 
-Four quiet indicators cover four waits; guidance lives in
-`docs/loading.md` (chooser, motion, announcements, composition,
-accessibility). All are hairline primitives mirroring the quiet
-voice — no punch frames, no new tokens, colors, or fonts, and
-contrast is unchanged (80/80). The lab demos live in
-`data-lab="loading"` (`id="lab-loading"`, index entry Loading
-states); catalog cards are `docs/components/spinner.md`,
-`skeleton.md`, and `progress.md`, plus the updated button card
-(`docs/components/button.md`); all sync into the starter.
+Four quiet indicators; guide `docs/loading.md` (chooser, motion,
+announcements, composition, a11y). Hairline, no punch/new tokens; contrast
+80/80. Lab `data-lab="loading"`; cards spinner/skeleton/progress/button.
 
-- **Button loading** (`ui/Button.astro`) — the `loading` prop keeps
-  the visible label word for word (the accessible name is unchanged),
-  replaces the leading icon with a `currentColor` spinner
-  (`border: var(--border-punch) solid currentColor`, transparent top
-  arc, 1em ring), sets `aria-busy="true"`, and applies the effective
-  disabled state (`disabled || loading`): a native button is
-  disabled, and a link-style Button with `href` coerces to a disabled
-  button. The spinner derives `calc(var(--motion-duration-slow) * 4)`
-  linear infinite and stops (`animation: none`) under
-  `prefers-reduced-motion`, leaving a static ring. A
-  `data-voice="quiet"` wrapper stays quiet while loading.
-- **Spinner** (`ui/Spinner.astro`) — short inline/standalone waits.
-  Props: `size` sm/md/lg (default md), optional `label`, `class`.
-  Quiet ring: 2px solid `border` with an `accent-strong` top arc at
-  1rem (sm) / 1.5rem (md) / 2rem (lg), spin
-  `calc(var(--motion-duration-slow) * 4)` linear infinite, stopped
-  under reduced motion. Without a label it is decorative
-  (`aria-hidden="true"`); with a label it becomes `role="status"`
-  carrying a visually hidden label that announces once.
-- **Skeleton** (`ui/Skeleton.astro`) — initial content holding its
-  final shape. Props: `variant` text/block/circle, `lines` (default
-  1), optional `label`, `class`. Static `paper-raised` shapes with
-  hairline `border`: text lines at 100/85/70% widths
-  (`radius-pill`), block 6rem (`radius-card`), circle 2.5rem
-  (`radius-pill`). No animation, pulse, or shimmer ever — reduced-
-  motion safe by construction. Decorative (`aria-hidden`) by
-  default, or `role="status"` with a visually hidden label. Replace
-  the shapes with real content when it loads.
-- **Progress** (`ui/Progress.astro`) — work with a knowable amount,
-  or a long wait of unknown duration. Props: `label` (required,
-  always visible), `value` 0–100 (clamped; given = determinate,
-  omitted = indeterminate), `showValue` (default true), `class`.
-  The track carries `role="progressbar"` named by the visible label
-  (`aria-labelledby`); `aria-valuemin`/`max`/`now` appear only when
-  determinate, and the visible percent is `aria-hidden`. Quiet
-  hairline track (0.5rem, `paper-raised`) with an accent fill:
-  determinate transform (scaleX) transitions on slow/ease-out; the indeterminate
-  segment slides `calc(var(--motion-duration-slow) * 8)` ease-out.
-  Under reduced motion the transition and slide are removed, leaving
-  a static fill parked at `translateX(30%)`. There is no live region
-  on Progress, so a moving percentage cannot spam announcements —
-  put `aria-busy` on the loading region instead. Loading loops are
-  the only auto-looping motion in the system; never fake a
-  percentage, stack spinners, shimmer a skeleton, or use a Toast as a
-  loading indicator.
+- **Button loading** — `loading` keeps label/accessible name, replaces leading
+  icon with `currentColor` spinner, `aria-busy=true`, effective disabled
+  (`disabled || loading`; link coerces to disabled button). Spin slow×4, static
+  reduced. Quiet wrapper stays quiet.
+- **Spinner** — short waits; `size` sm/md/lg default md, optional `label`:
+  decorative `aria-hidden` or `role=status` hidden label; 2px `border` ring,
+  `accent-strong` arc, spin slow×4, static reduced.
+- **Skeleton** — layout-preserving placeholders text/block/circle, `lines`
+  default 1 (100/85/70%); decorative or `role=status`; no animation ever.
+- **Progress** — knowable/long waits; `label` required visible, `value` 0–100
+  clamped determinate or omitted indeterminate, `showValue` default true;
+  `role=progressbar` named by label, value attrs deterministic only, no live
+  region (percent `aria-hidden`; put `aria-busy` on region); scaleX slow/
+  ease-out, indeterminate slide slow×8, static `translateX(30%)` reduced.
+  Loading loops are the only auto-looping motion. Never fake %, stack
+  spinners, shimmer, or Toast-as-loading.
 
 ## Alerts
 
-Alert is a persistent inline alert/banner that stays in the page where the message belongs — distinct from Toast (transient confirmation, may auto-dismiss), ErrorState (failed region/page with recovery), and the form error summary (field validation). API: `tone` info/success/warning/error (default info); `title` required heading (`headingLevel` 2/3/4, default 3) with `aria-labelledby` pointing at the generated title id; optional `body`; optional `role` status/alert (omit for static persistent labelled section; dynamic info/success may use `role="status"`, dynamic error/urgent warning may use `role="alert"`, never `role="alert"` default); optional `dismissible` (default false) + `dismissLabel` (default `Dismiss alert`) rendering a 44px icon button top-right whose inline script hides the alert, dispatches a bubbling `ds:alert-dismiss` CustomEvent, and moves focus to the next focusable element or `main` fallback when focus was inside — no auto-dismiss/timers; `actions` slot beneath the body (one primary max, wraps on mobile); unique generated id when `id` omitted. Surface: punch paper frame by default (`border-punch` 2px ink, `radius-punch` 12px, 3px hard shadow on `paper-raised`) with a tinted 2rem chip — info `status-info-soft` + `accent-ink` icon + ink title, success `status-success-soft` + `accent-ink` + ink title, warning `status-warning-soft` + `status-warning-strong` + `status-warning-strong` title, error `status-error-soft` + `status-error-strong` + `status-error-strong` title; body always muted; icon + visible words, never color alone. Quiet override `[data-voice="quiet"] .ds-alert` (hairline border, `radius-card`, no shadow) sits in the theme quiet block and the quiet/punch list. No transitions or animations; no new tokens/colors/fonts; existing AA pairs (80/80) cover the tones. Guidance: `docs/alerts.md`; catalog card `docs/components/alert.md`; lab `data-lab="alert"` section (`id="lab-alert"`) with a quiet Alert demo and index entry.
+Persistent inline banner staying where the message belongs — distinct from
+Toast (transient), ErrorState (region/page failure), form summary
+(validation). Guide `docs/alerts.md`; card `alert.md`; lab `data-lab="alert"`.
+`tone` info/success/warning/error default info; `title` required
+(`headingLevel` 2/3/4 default 3, `aria-labelledby`); optional `body`; `role`
+omit static, dynamic info/success `status`, dynamic error/urgent warning
+`alert` (never default alert); `dismissible` default false + `dismissLabel`
+default `Dismiss alert` (44px button; hides, dispatches bubbling
+`ds:alert-dismiss`, focus to next focusable/`main`; no auto-dismiss); `actions`
+slot (one primary max); generated unique id. Surface: punch paper frame
+(`border-punch`, `radius-punch`, 3px shadow, `paper-raised`) + 2rem tinted
+chip (info/success soft + `accent-ink`; warning/error soft + strong title);
+body muted; icon+words never colour alone. Quiet override hairline/
+`radius-card`/no shadow. No transitions; AA 80/80.
 
 ## Theming
 
-Theme resolution ships in `Base.astro`: `<meta name="color-scheme" content="light dark" />` first, then a blocking inline `<script is:inline>` pre-paint script in the `<head>` (immediately after the meta, before `<title>`/body) resolving the stored `ds-theme` value (validated `light`|`dark`, anything else means System) or, in System mode, `prefers-color-scheme: dark` via `window.matchMedia`; all storage/media access is try/catch guarded. It sets `data-theme-mode`, toggles the `dark` class on `<html>`, and updates the meta content (`stored || 'light dark'`) — all before the body exists and before first paint, so there is no flash/FOUC. `theme.css` maps the meta onto native rendering in `@layer base`: `:root { color-scheme: light dark }` narrowed by `:root:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark }` and the `content="light"` equivalent, so scrollbars and native controls match the tokens; token flipping itself still happens only through `.dark`. Without JavaScript the page rests in light tokens. The legacy Base `dark` prop remains the initial server-rendered class and is not passed by pages — the pre-paint script's stored/system resolution overrides it. No new tokens, colors, or fonts.
+Resolution in `Base.astro`: `<meta name="color-scheme" content="light dark">`
+first, then blocking inline pre-paint script in head (after meta, before
+title/body) resolving stored `ds-theme` (`light`|`dark`, else System) or
+`prefers-color-scheme: dark` (try/catch guarded). Sets `data-theme-mode`,
+toggles `.dark`, updates meta — before paint, no FOUC. `theme.css` maps meta
+via `:root:has(> head > meta[name="color-scheme"][content="dark"])` narrowed
+color-scheme so scrollbars/native controls match; token flipping only via
+`.dark`. No JS → light tokens. Legacy Base `dark` prop = initial server class
+only (pages don't pass it). Guide `docs/theming.md`.
 
-`ThemeToggle` (`src/components/ui/ThemeToggle.astro`) is the optional three-state control. API: `label?: string` (default `'Theme'`, the group's accessible name), `class?: string`, rest attributes forwarded to the root `<div {...rest} class:list={['ds-theme-toggle', className]} role="group" aria-label={label} data-theme-toggle>`. Inside are three native `<button type="button">` options in order — System (`aria-pressed="true"` initially), Light, Dark — each with `data-theme-option` and `aria-pressed`; never `role="switch"`, which cannot represent three states. It is a fixed quiet hairline segmented group in both voices (not a punch component and not in the quiet override list, like fields/overlays): `border: var(--border-hairline) solid var(--border)`, `border-radius: var(--radius-pill)`, `background-color: var(--paper-raised)` on the root; selected option `accent-soft` fill + bold `accent-strong` text, unselected muted lifting to `paper`/`ink` on hover; `min-height: 2.75rem` (44px) targets and a 2px `accent-strong` `:focus-visible` ring with `outline-offset: 2px`; no transitions or animations. State model: System is the default and follows the OS, listening to `matchMedia('(prefers-color-scheme: dark)')` change events while System is active; Light/Dark persist explicitly in `localStorage` key `ds-theme`, choosing System removes the key, every storage access is try/catch guarded, a `storage` event syncs other tabs, and every change emits a bubbling `ds:theme-change` CustomEvent with detail `{ mode, theme }` while updating `html.dark`, `data-theme-mode`, and the meta color-scheme content (`light dark` for System, `light`/`dark` explicit). Content rules live in `docs/theming.md`: semantic tokens only in both modes, transparent/`currentColor` SVG or paired light/dark raster assets swapped via `.dark` CSS (a `picture` element's `prefers-color-scheme` media follows the OS only and will not track a manual override), identical `alt` text on both versions, no baked-in backgrounds, and contrast checked in both modes. Catalog card `docs/components/theme-toggle.md`; catalog 41 components / 42 files; lab `data-lab="theming"` section (`id="lab-theming"`) with index entry; smoke checks `theme toggle component contract` / `base no-fouc theming` / `theming lab and docs` / `theming catalog and starter sync` (162 total).
+`ThemeToggle`: `label` default `Theme`, System/Light/Dark native buttons in
+`role=group` (`data-theme-option`, `aria-pressed`; never `role=switch`).
+Fixed quiet hairline both voices, selected `accent-soft`+bold `accent-strong`,
+44px targets, 2px ring, no transitions. System default follows OS (media
+listener while active); Light/Dark persist `ds-theme`, System removes key;
+`storage` syncs tabs; changes emit bubbling `ds:theme-change` `{mode,theme}`
+updating `html.dark`/`data-theme-mode`/meta. Images: semantic tokens only;
+transparent/`currentColor` SVG or `.dark`-swapped paired rasters (picture
+`prefers-color-scheme` follows OS only, won't track manual override); same
+alt both versions; no baked backgrounds.
 
 ## Icons
 
-Icon (`src/components/ui/Icon.astro`) is a curated bounded set of
-60 semantic kebab-case names across six job groups — Navigation
-(12), Actions & controls (21), Content & media (6), Connection &
-account (10), Status & feedback (7), and Data & commerce (4) —
-grown from the original 17 with 43 new names. Each name maps to
-one Phosphor component through explicit static imports and a
-fixed map (no dynamic imports, no way to reach a glyph outside
-the set, no new tokens/colors/fonts). Props are unchanged:
-`name` (`IconName`), `size` (default 20), and optional `label`.
-Colour is `currentColor` inherited through semantic tokens in a
-single Regular weight (Phosphor 2.1.0, MIT,
-SPDX-License-Identifier: MIT); the size ladder is
-14/16/18/20 (default)/24, plus dense 12 in Badge/Table-sort
-contexts. Icons are decorative by default (`aria-hidden="true"`
-beside visible text); pass `label` only for a standalone
-informative icon, which renders `role="img"` with `aria-label` —
-never auto-derive a name, rely on title/tooltip alone, or use
-emoji/mixed weights. Icon-only controls put the accessible name
-on the owning control (Button `ariaLabel`, Menu `triggerLabel`)
-with a `Tooltip` for sighted hover/focus and at least 44px
-targets where the icon is the sole target; prefer visible text
-for primary navigation/actions. Status is always icon + visible
-word, never colour or icon alone, with one consistent meaning
-per icon (WCAG 3.2.4); non-text contrast is 3:1+ (WCAG 1.4.11),
-covered by the existing 80/80 AA pairs. The full
-semantic-to-Phosphor mapping table, size ladder, colour/weight
-rules, accessibility guidance, and icon-vs-text chooser live in
-`docs/icons.md`; the generated catalog card is
-`docs/components/icon.md`. The lab gallery is
-`data-lab="icons"` (`id="lab-icons"`) with 60 tiles grouped by
-job and an index entry linking to `#lab-icons`.
+`Icon.astro`: bounded 60 kebab-case names, six groups — Navigation (12),
+Actions & controls (21), Content & media (6), Connection & account (10),
+Status & feedback (7), Data & commerce (4) — explicit static imports/fixed map
+(no dynamic imports, nothing outside set). Props `name`, `size` default 20,
+optional `label`. `currentColor` via semantic tokens, single Regular weight
+(Phosphor 2.1.0, MIT); ladder 14/16/18/20/24 (+12 dense contexts). Decorative
+`aria-hidden` beside text; `label` only standalone informative → `role=img`
+`aria-label`; icon-only controls carry name on owner (`ariaLabel`/
+`triggerLabel`) + Tooltip, ≥44px targets; prefer visible text for primary
+nav/actions. Status = icon+word, consistent meaning (WCAG 3.2.4), non-text
+3:1+ (1.4.11) in 80/80. Mapping/chooser: `docs/icons.md`; card `icon.md`; lab
+`data-lab="icons"` 60 tiles.
 
 ## Mobile navigation
 
-The site `Header` pattern (`src/components/patterns/Header.astro`) is responsive: below 56rem — the layout `md` breakpoint — it becomes a non-modal in-flow disclosure, and at or above 56rem the desktop inline row is unchanged (the panel uses `display: contents`). Guidance lives in `docs/navigation.md`; the catalog header card (`docs/components/header.md`, catalog 41 components / 42 files) is regenerated, and the lab demonstrates it live (`#lab-mobile-nav`, `data-lab="mobile-nav"`, plus a component-index entry).
-
-- **Toggle.** Optional `navLabel` prop (default `Primary`, passed to `Nav` as its aria-label). The toggle is a real `<button type="button">` with `aria-expanded="false"` at rest, `aria-controls` pointing at a unique panel id (`ds-site-nav-` suffix), `data-ds-nav-toggle`, and the `hidden` attribute until the script enhances the header. Visible Menu/Close label spans carry the accessible name (no icon-only hamburger); the menu/close icons beside them are decorative spans (`aria-hidden="true"`).
-- **Toggle voice.** A quiet hairline pill — `min-height: 2.75rem` (44px), hairline border, `radius-pill`, `paper-raised` ground, 2px `accent-strong` `:focus-visible` ring — fixed quiet in both voices (never punch), so it never competes with the header call to action.
-- **Panel.** `.ds-sitehead__panel` (`data-ds-nav-panel`, the `aria-controls` target) wraps `<Nav items={items} ariaLabel={navLabel} />` plus the optional actions slot, rendered only when present (`Astro.slots.has('actions')` → `.ds-sitehead__actions`), so one `aria-controls` covers links and actions. On narrow screens the panel is a full-row grid below a hairline divider: stacked nav links at `min-height: 2.75rem`, the current link (`aria-current="page"`) as `accent-soft` background + bold `accent-strong` (tint plus weight, never colour alone), and the actions row below a hairline divider with buttons at `min-height: 2.75rem` — the call to action moves into the panel instead of hiding. Keep at most one primary action.
-- **Site nav, not a menu.** Site navigation stays an ordinary nav landmark, list, and anchors — never `role="menu"`; the action `Menu` component is separate and never carries page links.
-- **No-JS fallback.** Without JavaScript the toggle stays hidden (`hidden` + `display: none`) and the panel stays visible — stacked at narrow widths, inline on desktop — so links and actions are never hidden behind a dead button.
-- **Script and dismissal.** A small bundled script binds each `[data-ds-sitehead]` header once (`dsSiteheadBound`), adds `is-enhanced`, and unhides its toggle. It closes on Escape (returns focus to the toggle), outside click (no focus steal), `focusout` when focus leaves the header, panel link activation (no `preventDefault`), and crossing to the 56rem breakpoint (`matchMedia('(min-width: 56rem)')`). There is no focus trap, no scroll lock, no backdrop, and no animations or transitions — open and close are instant, so reduced-motion safety holds by construction.
-- **Costs.** No new tokens, colors, or fonts; the existing contrast pairs already cover the selected link (`accent-strong` on `accent-soft`, 8.50:1 light / 7.33:1 dark, inside the 80/80 matrix); no horizontal overflow at 360px.
+`Header` pattern responsive: below 56rem (md) non-modal in-flow disclosure;
+≥56rem desktop row (`display: contents`). Guide `docs/navigation.md`; lab
+`#lab-mobile-nav`. Toggle: optional `navLabel` default `Primary`; real button
+`aria-expanded=false`, `aria-controls` unique panel id, `hidden` until
+enhanced; visible Menu/Close text (icons decorative) — never icon-only.
+Voice: quiet hairline pill 44px fixed both voices. Panel
+(`.ds-sitehead__panel`) wraps Nav + optional actions (only if present); narrow:
+full-row, stacked 44px links, current `accent-soft`+bold `accent-strong`
+(tint+weight), actions below hairline (CTA moves in, max one primary). Site
+nav stays nav landmark/list/anchors — never `role=menu` (Menu is actions).
+No-JS: toggle hidden, panel visible (stacked/inline). Script binds once,
+closes on Escape (focus→toggle), outside click, focusout leaving header, link
+activation, crossing 56rem; no trap/scroll-lock/backdrop/animation. No new
+tokens; selected pair 8.50:1/7.33:1 in 80/80; 360px-safe.
 
 ## Table enhancements
 
-`src/components/ui/Table.astro` enhancements (guide `docs/table.md`; catalog card `docs/components/table.md` regenerated, catalog stays 41 components / 42 files; lab `#lab-table` `data-lab="table"` enhanced demo integrated with the existing table section plus the index link):
-
-- **Scroll region.** The table always renders inside a labelled, focusable wrapper (`role=region`, `tabindex=0`, `aria-labelledby` the caption id, fallback `aria-label="Scrollable table"`), with a 2px `accent-strong` `:focus-visible` ring (offset 2px). Tables with more than 4 visible columns get `ds-table--wide` (`min-width: 40rem`) and scroll inside the region; the page still reflows. No card reflow and no sticky header by default. Existing props, templates, and consumers keep working; no new tokens, colors, or fonts.
-- **Columns.** `Column.align` is `'start'` (default) or `'end'`; `Column.tabular` enables `tabular-nums`. Right-align quantitative columns with `end` + `tabular` and put units in the header.
-- **Sorting.** Sortable headers hold a real button in the `<th>`; no header carries an initial `aria-sort`. Sorting sets `aria-sort` (`ascending`/`descending`) on the active header only (removed from all others), reorders body rows only (stable, numeric-aware) keeping focus on the pressed button, and announces via a hidden polite status (`Sorted by <column>, <direction>, N rows`) — never a live region on the table.
-- **Selection.** Optional `selectable` (default false) with `rowIdKey`/`selected` adds a leading native checkbox column: header `Select all rows` (indeterminate when partial, rendered-rows scope only), row labels `Select row <id>`, 2.75rem label hit areas, `accent-color: var(--accent-strong)`, selected rows `accent-soft` background + `accent-strong` text + checked box (existing pair 8.50:1 light / 7.33:1 dark inside the unchanged 80/80 matrix), a hidden polite count status (cleared at zero), and bubbling `ds:table-select` `{ selectedIds, count }`.
-- **Row actions.** Optional `rowActions` + `rowActionsLabel` (default `Actions`) adds a trailing column (screen-reader-only `Actions` header) with one quiet (`data-voice="quiet"`) hairline icon-only Menu per row at 2.75rem, trigger label `${rowActionsLabel} for ${rowLabel}`, one tab stop per row; `ds:menu-select` is proxied as bubbling `ds:table-action` `{ rowId, actionId, label }`. Page-level actions stay in `PageHeader`.
-- **States.** Loading/empty/error compose around the table, never inside it: static `Skeleton` at real column widths with a polite `aria-busy` status, `EmptyState`, `ErrorState` — no shimmer, spinner-in-table, or animation.
+Guide `docs/table.md`; lab `#lab-table` enhanced demo. Scroll region: labelled
+focusable wrapper (`role=region`, `tabindex=0`, caption-named, fallback
+"Scrollable table"), 2px `accent-strong` ring; >4 visible columns
+`ds-table--wide` (`min-width:40rem`) scrolls inside region. No card reflow/
+sticky header default. Columns: `align start|end`, `tabular` (`tabular-nums`);
+quantitative = `end`+`tabular`, units in header. Sorting: real header button,
+no initial `aria-sort`; sets `aria-sort` active header only, reorders body
+rows stable numeric-aware (incl. formatted currency), focus stays, hidden
+polite "Sorted by <column>, <direction>, N rows" — never live on table.
+Selection: `selectable`+`rowIdKey`/`selected` leading native checkboxes,
+header select-all indeterminate (rendered scope), `Select row <id>` labels,
+44px hit areas, selected row `accent-soft` (8.50:1/7.33:1 in 80/80), polite
+count, bubbling `ds:table-select` `{selectedIds,count}`. Row actions:
+`rowActions`+`rowActionsLabel` default `Actions` trailing column, quiet
+icon-only Menu/row 44px, `${label} for ${rowLabel}`; `ds:menu-select` proxied
+as `ds:table-action` `{rowId,actionId,label}`; page actions stay PageHeader.
+States compose around table (Skeleton polite `aria-busy`, EmptyState,
+ErrorState) — never inside; no shimmer/spinner-in-table.
 
 ## Brand assets and Base metadata
 
-Brand guide: `docs/brand.md`. The mark is a punch dot tile — a rounded paper tile (`<rect x="2" y="2" width="60" height="60" rx="14">` on a 64-unit viewBox) filled paper `#fbf8f5` with a 4-unit plum-ink `#30203a` keyline, plus one coral `#ff708f` dot (`<circle cx="32" cy="32" r="15">`) centred inside; in dark browser chrome the adaptive SVG swaps the tile to dark paper `#241a2e` and the keyline to paper `#fbf8f5` while the coral dot never changes. Clear space is the dot radius on every side; minimum sizes are 16px (favicon floor) and 32px for UI placements. The Header brand mark stays the coral dot on its own beside the wordmark — same dot, two jobs.
+Guide `docs/brand.md`. Mark: punch dot tile — rounded paper tile (64 viewBox)
+paper `#fbf8f5`, 4-unit plum keyline `#30203a`, coral `#ff708f` dot centred;
+dark chrome swaps tile `#241a2e`/keyline paper, dot unchanged. Clear space =
+dot radius; min 16px (favicon) / 32px (UI). Header mark = coral dot beside
+wordmark. Nine local assets in `public/` (no external requests/tokens): 64
+adaptive `favicon.svg`, 32 `favicon.ico`, 180 apple-touch, 192/512 any +
+512 maskable (mark in central 80%), `site.webmanifest` (Trio + Punch / start
+`/` / `browser`), 1200×630 `og-card.svg` master + `.png`. OG card: paper,
+2px inset keyline, version-free eyebrow, headline + trio swatches + dot tile;
+default alt `Trio + Punch — warm paper, plum ink, and a little punch.`
+Edit SVG copy, re-render PNG 1200×630 to adapt.
 
-Nine local public assets ship in `public/` (no external requests, no new tokens/colors/fonts):
-
-| Path | Size | Purpose |
-|---|---|---|
-| `public/favicon.svg` | scalable (64 viewBox) | Adaptive modern tab icon; `prefers-color-scheme: dark` swaps tile/keyline |
-| `public/favicon.ico` | 32×32 | Legacy favicon fallback, light tile |
-| `public/apple-touch-icon.png` | 180×180 | iOS home-screen icon; solid paper, full bleed, no transparency |
-| `public/icon-192.png` | 192×192 | Manifest icon `purpose: any` |
-| `public/icon-512.png` | 512×512 | Manifest icon `purpose: any` for large install surfaces |
-| `public/icon-maskable-512.png` | 512×512 | Maskable manifest icon; mark inside the central 80% safe zone |
-| `public/site.webmanifest` | JSON | Name `Trio + Punch Design System`, short_name `Trio + Punch`, `start_url` `/`, `display` `browser`, paper background/theme colors |
-| `public/og-card.svg` | 1200×630 | Editable vector master of the share card |
-| `public/og-card.png` | 1200×630 | Raster share image (the default `image` prop) |
-
-The OG card is an editorial paper card: paper ground, 2px ink keyline inset 36px, eyebrow `PORTABLE DESIGN SYSTEM` (version-free, so the shared card never goes stale between releases), headline “Warm paper, plum ink, and a little punch.”, supporting line, the coral/periwinkle/mint swatch trio beside the `Trio + Punch` wordmark, and the large punch dot tile; default alt text is `Trio + Punch — warm paper, plum ink, and a little punch.` (`imageAlt`). To adapt, edit `og-card.svg` copy and re-render the PNG at 1200×630.
-
-`src/layouts/Base.astro` owns the head with metadata defaults: props `title` (default `Trio + Punch — Design system`), `description` (default `Warm paper, plum ink, and a little punch. A portable, accessible design system built on semantic tokens.`), `lang` (`en`, rendered as `<html lang={lang}>`), `canonical` (optional), `image` (`/og-card.png`), `imageAlt`, `siteName` (`Trio + Punch`), `type` (`website`), `themeColorLight`/`themeColorDark` (token-derived from `tokens/tokens.json` — no literal colour values in Base), `imageWidth` 1200, `imageHeight` 630, and the legacy `dark` seed. URL policy is absolute-only: `absoluteUrl` resolves values with `new URL(value, Astro.site)` when a site is configured (`site` in `astro.config.mjs`) or `new URL(value)` on their own, accepts only `http:`/`https:` results, and otherwise emits no canonical/image tags — never a bare relative path, never a localhost/development origin. Tag order: charset, viewport, `color-scheme`, the unchanged blocking pre-paint theme script, `<title>`, description, conditional canonical, two `theme-color` metas (light/dark media), favicon/manifest icon links (`favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `site.webmanifest`), OG tags (`og:type`, `og:site_name`, `og:title`, `og:description`), then the conditional image set (`og:url`, `og:image`, `og:image:width`, `og:image:height`, `og:image:alt`) and conditional Twitter set (`twitter:card` `summary_large_image`, title, description, image, image alt) only when the image URL resolves — so without a configured site, built pages carry no `og:image`/`twitter:card`.
-
-The lab brand section (`id="lab-brand"`, `data-lab="brand"`, index entry `href="#lab-brand"`) shows the favicon/apple/manifest icons and the OG card. Starter sync includes `docs/brand.md`, `docs/imagery.md`, and `docs/data-viz.md` + the 9 public assets (47 single files, 129 total). Contrast is unchanged (80/80) and the homepage is unchanged (24 primitives).
+`Base.astro` head: defaults title/description/lang `en`/canonical?/image
+`/og-card.png`+alt/siteName `Trio + Punch`/type `website`/token-derived
+`themeColorLight/Dark`/1200×630/legacy `dark` seed. Absolute-only URLs
+(`Astro.site` base or absolute input; http/https only; else no tags — never
+relative/localhost). Order: charset, viewport, color-scheme, pre-paint
+script, title, description, conditional canonical, theme-color pair,
+icons/manifest, OG, conditional image + Twitter sets only when image
+resolves (no site → no `og:image`/`twitter:card` in built pages). **Page
+rule: every page overrides `description` + `siteName` always (and
+`canonical` when URL known); replace `image`+`imageAlt` together or keep
+default card+alt paired.** Lab `data-lab="brand"`; synced (142/52); contrast
+80/80.
 
 ## Content voice
 
-`docs/content-voice.md` is the single synced copy source of truth for voice (261 lines): voice attributes plain, direct, unhurried, quietly warm, with tone contexts for marketing hero, product UI, forms and help, loading and success, errors and warnings, empty states, destructive confirmations, and 404/security. Mechanics summary: sentence case; no exclamation; Unicode ellipsis `…`; Oxford comma; em dash only as title separator; en dash for ranges; numerals, dates (`December 18, 2026`, `5:30 p.m.`), and currency (`$180`, `$1,500`). Message formulas cover error (cause + fix), empty (situation + next step), loading (`Loading [thing]…`), success (four words or fewer), confirm/destructive (verb repeated, consequence named), warning/info (fact + next step), and 404 (likely causes + recovery paths). Component copy and page-template copy use the shipped canonical strings, the AI-tell blocklist bans hype and filler, the copy bank gives verbatim strings, and the QA checklist closes the loop. No code, tokens, or templates changed; no new files; starter stays 129 files (47 single) with `docs/content-voice.md` as one synced single file.
+`docs/content-voice.md` is the single synced copy source: plain, direct,
+unhurried, quietly warm; contexts hero/UI/forms/loading/errors/empty/
+destructive/404. Mechanics: sentence case; no exclamation; `…`; Oxford comma;
+em dash title-separator only; en dash ranges; numerals/dates/currency
+(`December 18, 2026`, `5:30 p.m.`, `$180`, `$1,500`). Formulas: error cause+fix,
+empty situation+next, `Loading [thing]…`, success ≤4 words, confirm verb+
+consequence, warning/info fact+next, 404 causes+recovery. Shipped canonical
+strings, AI-tell blocklist, verbatim copy bank, QA checklist in guide. Smoke
+190 covers content voice guide sections and mechanics, content voice formulas
+and canonical examples, content blocklist and copy bank, and content voice
+starter sync and docs links.
 
 ## Imagery and data visualization
 
-Guides: `docs/imagery.md` (228 lines) and `docs/data-viz.md` (224 lines), both synced into the starter (129 files, 47 single). No new components or image assets ship with this guidance; charts are inline SVG/HTML built from the data tokens below.
+Guides `docs/imagery.md` + `docs/data-viz.md` (synced 142/52). No new
+components/assets; charts inline SVG/HTML from data tokens. Smoke 190,
+contrast 80/80 covers imagery policy and ratios, data-viz tokens and contrast,
+chart accessibility and table alternative, imagery and data-viz docs and
+starter sync.
 
-**Imagery.** Evidence over decoration: the brand is type, color, and structure led, written content carries every essential fact, and an image supplements the writing only when it shows something real or explains how something works. Allowed: real photographs of real people/places/products (licensed, with credit), honest screenshots of the real interface, and flat diagrams redrawn from tokens. Refused: generic stock staged to look candid, AI-generated or manipulated imagery presented as real, gradient washes/glow/blobs/3D decoration, emoji/clip art/stickers, line illustrations that draw people, images with text baked in, and watermarked or unlicensed previews; every image gets a source/license/consent check before it ships. Framing is quiet: a 1px `border-border` hairline, `radius-card` corners, and no punch shadow, with no text or controls overlaid on the picture. Crop to one of five ratios — 16:9 (hero/embed/video poster), 2:1 (optional wide band), 3:2 (photography default), 4:3 (editorial/card), 1:1 (avatars/thumbnails) — reserving space with explicit `width`/`height` or CSS `aspect-ratio`. Alt text is chosen by purpose: `alt=""` for decorative-only images; informative alt states purpose and essential content in at most two sentences (never "Image of", never the photographer name, never a caption repeat); a linked image with no other link text is described by its destination. Informative figures carry a caption and any required credit immediately below in a `figcaption`. Performance: local AVIF or WebP first with fallback, `srcset`/`sizes` matched to the rendered slot, `width`/`height` or `aspect-ratio` to prevent layout shift, `loading="lazy"` below the fold, `decoding="async"`, aim under 500 KB per image, no autoplay video and no external hotlinks. Dark mode: paired light/dark assets swapped via `.dark` CSS or `<picture>` with identical alt text, or token-driven SVG (`currentColor`/semantic vars, transparent backgrounds) that flips with the mode.
+**Imagery:** evidence over decoration — type/colour/structure led, writing
+carries facts, images only real/explanatory. Allowed: licensed real photos,
+honest real-UI screenshots, token-redrawn diagrams. Refused: staged stock as
+candid, AI/manipulated as real, gradient/glow/blob/3D, emoji/clipart/stickers,
+people line-illustrations, baked-in text, watermarked/unlicensed. Source/
+license/consent check pre-ship. Quiet frame: 1px `border-border`,
+`radius-card`, no punch shadow, nothing overlaid. Ratios 16:9, 2:1, 3:2, 4:3,
+1:1 via `width`/`height`/`aspect-ratio`. Alt by purpose (`alt=""` decorative;
+informative ≤2 sentences, never "Image of"/photographer/caption-repeat;
+linked-image alt = destination); informative figures get `figcaption` +
+credit. Perf: local AVIF/WebP+fallback, `srcset`/`sizes`, lazy below fold,
+`decoding=async`, <500KB, no autoplay/hotlinks. Dark: paired assets via
+`.dark` same alt, or token SVG (`currentColor`, transparent).
 
-**Data roles.** Chart color comes only from semantic data tokens in `tokens/tokens.json`, generated into `dist/tokens.css` and mapped in `theme.css` (`--color-data-1: var(--data-1);` etc., so `ds:bg-data-*`, `ds:fill-data-*`, and `ds:stroke-data-*` utilities compile). Four new primitives feed them — `primitive.data.deep-periwinkle` `#3f57b8`, `light-periwinkle` `#a9bbff`, `deep-mint` `#0e6a55`, `light-mint` `#7fe6cb` — never consumed directly. The contrast script grew 48 → 80 checks (+32 chart pairs at 3:1; every role meets at least 3:1 on paper and paper-raised in its mode, lowest pair 4.59:1 dark `data-seq-1` on paper-raised; text pairs stay at 4.5:1).
+**Data roles** (`--color-data-*: var(--data-*)` → `ds:bg/fill/stroke-data-*`;
+primitives `#3f57b8/#a9bbff/#0e6a55/#7fe6cb` never consumed directly; +32
+chart pairs at 3:1):
 
-| Token | Light (on paper / on paper-raised) | Dark (on paper / on paper-raised) |
+| Token | Light | Dark |
 |---|---|---|
-| `data-1` | `#7a0e35` (10.22:1 / 10.82:1) | `#ffb3c6` (9.92:1 / 8.55:1) |
-| `data-2` | `#3f57b8` (6.08:1 / 6.43:1) | `#a9bbff` (8.90:1 / 7.67:1) |
-| `data-3` | `#0e6a55` (6.18:1 / 6.54:1) | `#7fe6cb` (11.16:1 / 9.62:1) |
-| `data-neutral` | `#6b5a78` (5.91:1 / 6.25:1) | `#c4b3cc` (8.45:1 / 7.28:1) |
-| `data-seq-1` | `#b81f4d` (5.94:1 / 6.29:1) | `#f06085` (5.32:1 / 4.59:1) |
-| `data-seq-2` | `#9c1743` (7.58:1 / 8.02:1) | `#ff708f` (6.31:1 / 5.44:1) |
-| `data-seq-3` | `#7a0e35` (10.22:1 / 10.82:1) | `#ffb3c6` (9.92:1 / 8.55:1) |
-| `data-seq-4` | `#57233a` (11.63:1 / 12.30:1) | `#ffdbe4` (13.08:1 / 11.27:1) |
+| `data-1` | `#7a0e35` 10.22:1 | `#ffb3c6` 9.92:1 |
+| `data-2` | `#3f57b8` 6.08:1 | `#a9bbff` 8.90:1 |
+| `data-3` | `#0e6a55` 6.18:1 | `#7fe6cb` 11.16:1 |
+| `data-neutral` | `#6b5a78` 5.91:1 | `#c4b3cc` 8.45:1 |
+| `data-seq-1` | `#b81f4d` 5.94:1 | `#f06085` 5.32:1 |
+| `data-seq-2` | `#9c1743` 7.58:1 | `#ff708f` 6.31:1 |
+| `data-seq-3` | `#7a0e35` 10.22:1 | `#ffb3c6` 9.92:1 |
+| `data-seq-4` | `#57233a` 11.63:1 | `#ffdbe4` 13.08:1 |
 
-**Chart rules.** Categorical series use `data-1`, `data-2`, `data-3` in fixed order — max 3 series plus Other (`data-neutral` for Other/totals/unclassified); never cycle back to `data-1`, never invent a hue or rainbow sequence, and status colors are reserved for meaning and never appear as data series. Ordered values use the sequential coral scale `data-seq-1` to `data-seq-4` low to high (darker as values rise in light mode, lighter in dark mode), as four flat labeled steps separated by a paper gap — never a gradient encoding. Keep a paper gap (surface-color hairline or visible gap) between adjacent fills. Color is never the only encoding (WCAG 1.4.1): every series pairs its color with direct labels or a secondary encoding (position, dash pattern, marker shape, pattern fill); chart marks meet 3:1 (WCAG 1.4.11) and text beside a chart meets 4.5:1. The title states the takeaway and a one-sentence summary states the change; bar/column charts start at a zero baseline (line charts may start above zero only when title/axis say so), units sit in title/axis/direct labels, numbers use tabular numerals, and axes/gridlines are hairlines. Choose by question (compare = bar/column, change over time = line, parts of a whole = stacked or 100% bar, ranking with long labels = horizontal bar, one value = a large stat); refuse pie/donut past 3 slices, 3D effects, decorative gradient fills, drop shadow on marks, a dual y-axis, and animated reveals. Nothing essential hides behind hover: a tooltip may add detail only when every value also exists in a label or the table, and charts render in their final state under reduced motion. Every chart ships an accessible name (its title) and description (its takeaway summary) plus a semantic HTML data table alternative with the same values (small data: full visible table; medium: summarized visible table; large: summarized visible table with the full table as a download), built as a `figure` with `role="img"`, `aria-labelledby`, `aria-describedby`, `<title>`/`<desc>` inside the svg, and a `caption` + `th scope` table; interactive charts keep keyboard operation with a visible focus ring. A chart that cannot survive grayscale, print, or keyboard skim is redrawn, not explained away. The lab carries `#lab-imagery` (`data-lab="imagery"`: the five ratio frames plus a flat-diagram figure in a quiet hairline frame) and `#lab-data-viz` (`data-lab="data-viz"`: the eight data-role swatches, a labelled sample bar chart, and the sequential scale), each linked from the component index; the homepage facts stay 24 primitives with 80 contrast checks pass AA in all three places.
+(on paper; paper-raised pairs in `docs/data-viz.md`, all ≥3:1, text 4.5:1.)
+
+**Chart rules:** categorical `data-1/2/3` fixed order, max 3 + Other
+(`data-neutral`); never cycle/invent/rainbow; status colours never series.
+Sequential = `data-seq-1..4` flat labelled steps, paper gap, never encoded
+gradient. Colour never alone (1.4.1): direct labels or position/dash/marker/
+pattern; marks 3:1 (1.4.11), adjacent text 4.5:1. Title = takeaway + one-
+sentence summary; bars zero-baseline; units in labels; tabular numbers;
+hairline axes. Refuse pie/donut >3, 3D, gradient fills, mark shadows, dual
+axis, animated reveals, hover-hidden essentials. Every chart: accessible
+name/description + semantic HTML data-table alternative, `figure role=img`
+`aria-labelledby`/`aria-describedby`.
 
 ## Do's / Don'ts
 
-Do:
+Do: semantic tokens only, rebuild after edits; type-role classes/vars +
+measures; semantic headings (one h1, no skips, role class ≠ tag); amp via
+ramp, supports fixed; `.dark` on html, mobile/paper-first; `npm run contrast`
+after colour changes; `data-voice="quiet"` calm regions (one voice/region);
+Alert persistent-only (static omit role, dynamic live opt-in, no auto-dismiss,
+≤1 primary); motion by job ease-out (ease-in exits only); skip target main on
+every page; dense = quiet + tabular right-aligned; Tabs 2–6 automatic
+activation; Accordion all-closed, one heading level; Breadcrumbs deep (3+)
+only, current unlinked; Pagination real links below tables/results; Toast
+singleton confirmations (errors persist); Menu APG action menus only;
+Tooltip on real named triggers only; AuthForm labelled summary pattern,
+identical wording, generic server failure; status icon+word, `danger` first;
+homepage real specimens, coral scarce, one ink band; layout primitives,
+one container/section.
 
-- Reference semantic tokens; rebuild after edits; keep modes paired.
-- Use type role classes/vars (`--type-<role>-*`), measure tokens, and
-  semantic heading levels (one `h1`, no skipped levels); apply a
-  `.ds-type-*` class when the visual size must differ from the element.
-- Amp color by moving along the coral ramp (see above); leave supports fixed.
-- Put `.dark` on `<html>` for dark mode; design mobile-first, paper-first.
-- Run `node scripts/contrast.mjs` after any color change.
-- Wrap calm sections in `data-voice="quiet"` when punch frames feel loud — one voice per region; quiet covers Button, Card, Badge, Tabs, Accordion, Menu trigger, Pagination current page, and Alert.
-- Alert: use for persistent inline status only (one at a time); semantic tone + icon + visible words, static alerts omit `role`, dynamic live role opt-in only, no auto-dismiss, at most one primary action.
-- Pick motion by job: fast for micro feedback, base for lift/press,
-  slow for reveals — always ease-out; ease-in is exits only.
-- Mark the main landmark as the skip target:
-  `<main id="main-content" tabindex="-1">` on every page.
-- Dense regions: wrap punch-component clusters (Card/Button/Badge
-  and kin) in `data-voice="quiet"` and set numeric columns tabular + right-aligned
-  with consistent decimals.
-- Tabs: 2-6 short tabs, most-used first, a heading in each panel
-  matching its tab label; arrows + Home/End with automatic activation.
-- Accordion: keep every section collapsed initially, one heading level
-  per accordion (the `headingLevel` prop, 2-4, default 3), and clear
-  descriptive section labels.
-- Breadcrumbs: use for deep hierarchies of 3+ levels, start with Home
-  as text, place above the page title before main, keep labels short,
-  and leave the current page unlinked with `aria-current`.
-- Pagination: use below data tables/search results where set size
-  matters; real links via `hrefForPage`, current page `aria-current`
-  not a link, 40px targets (24px AA floor, aim 44px touch).
-- Toast: render the singleton once per page for lightweight
-  confirmations (saved/copied/sent) and persistent errors; keep text
-  clear and concise, and let routine toasts auto-dismiss (pausable)
-  while errors stay until dismissed.
-- Menu: use for action menus (table-row overflow, toolbar-more, account
-  lists) with the APG keys, roving DOM focus, the quiet overlay
-  panel, and the quiet-wrapper trigger override; group with separators, mark danger items, and keep disabled
-  items focusable-but-inert via `aria-disabled`.
-- Tooltip: wrap a real interactive trigger (Button/link/icon button)
-  with its own accessible name; keep bubble text supplementary and
-  short — the wrapper adds no tab stop and the script merges the
-  bubble id into the control's `aria-describedby`.
-- AuthForm: keep visible labels (“Email address”/“Password”) + required asterisk/note + autocomplete, focus the labelled error summary (no live-alert role) with each item linked to its field, match summary/inline wording, clear errors on edit for already-errored fields only, and pass one generic server credential failure via `error`.
-- Status: use status role tokens only for status meaning; pair every
-  status color with an icon + visible status word/title and neutral
-  body text; start destructive actions with `danger` outline and
-  confirm irreversible steps (`danger-solid` only at final confirm);
-  use the paper card + tinted chip recipe for alerts/banners.
-- Homepage (`/`): show real specimens and the quick start, keep coral
-  scarce (fills/CTAs only; text and focus stay `accent-strong`), and use
-  the single ink band (`var(--ink)`/`var(--paper)`) for rhythm — it
-  inverses in dark mode and stays AA.
-- Layout: one `.ds-container` per section (full-bleed background on the
-  outer section), `.ds-section` rhythm, `.ds-grid`/`.ds-stack` for
-  structure, breakpoint/container/gutter tokens for widths — mobile-first.
-
-Don't:
-
-- Don't consume primitives in components, don't add brand hues outside
-  the trio, don't add font families, don't invent radii/shadows, and don't
-  hardcode motion durations or easings (or use ease-in for entrances).
-  Don't hardcode `font-size`/`line-height`/`letter-spacing` literals in
-  components, and don't pick a heading tag for its visual size.
-- Don't hand-edit `dist/` or add `tailwind.config.*` (Tailwind v4 is
-  CSS-first here; config file presence fails the Wave 1 gate).
-- Don't copy Atlassian / Fluent / Material / Carbon patterns, code, or
-  assets. This system is an original synthesis.
-- Don't add unapproved icon packages or bypass `Icon.astro`'s bounded set; Phosphor (MIT) via `phosphor-astro` only.
-- Don't use positive `tabindex` values; `tabindex="-1"` is only for
-  programmatic targets such as the skip-link destination.
-- Don't hide the skip link with `display: none` (or `visibility:
-  hidden`) — it must stay the first tab stop, revealed on focus.
-- Don't add compact density variants or shrink controls below 24×24
-  targets; density comes from the quiet wrapper + tabular numbers.
-- Don't mix voices inside one card/region, expect a nested un-quiet
-  reset, or add punch exceptions without documenting them; quiet is
-  one voice per region (place a punch child outside the wrapper).
-- Don't use tabs for content needing side-by-side comparison, don't
-  disable tabs, and don't wrap the tab row onto multiple rows — the
-  row scrolls horizontally on narrow screens instead.
-- Don't disable accordion sections, don't add arrow-key handlers to
-  accordions, and don't hide content users need at a glance in one.
-- Don't use breadcrumbs on flat sites or linear step journeys, don't
-  show session history, don't link the current page, don't wrap the
-  trail onto multiple lines, and don't use breadcrumbs as primary nav.
-- Don't use pagination for linear step flows or infinite feeds, don't
-  make the ellipsis interactive, don't link the current page, and don't
-  use buttons for navigation or add arrow-key handlers.
-- Don't use Toast for field validation (keep errors inline in
-  Input/Textarea), for important time-sensitive/legal messages (use
-  ErrorState/a banner), to move focus, to auto-dismiss errors, relying
-  on color alone, or with coral for success/info.
-- Don't use Menu for site-navigation link lists (use disclosure/nav),
-  don't add submenus or horizontal arrow keys in v1.2, don't nest
-  inputs/checkboxes/secondary controls inside items, and don't trap Tab.
-- Don't use AuthForm with a live-alert role plus focus (double announcement), validate before submit or while typing, reveal whether the email exists (generic server auth failure only), disable submit, or skip labels/required markers.
-- Don't use Tooltip on static text or disabled triggers (no tabindex
-  fallback), put interactive content in the bubble, move focus on
-  Escape, nest a focusable wrapper, or add timers; rich hover content
-  uses a non-modal dialog/disclosure/popover.
-- Don't add gradient blobs/glow, three identical feature cards,
-  auto-playing motion, external images/emoji, or new colors/tokens to
-  the homepage.
-- Don't use accent/coral for errors or danger, don't use status colors
-  decoratively or as brand, don't rely on color alone for status,
-  don't use `danger-solid` as the default destructive button, and
-  don't use warning tokens for errors (or error tokens for warnings).
-- Don't nest containers, use negative-margin breakouts, invent max
-  widths or device-named breakpoints, or override text measure with a
-  container.
+Don't: primitives in components; hues/fonts outside closed sets; invented
+radii/shadows; hardcoded durations/easings or raw type literals; tag-for-size;
+hand-edit `dist/` or add `tailwind.config.*`; copy Atlassian/Fluent/Material/
+Carbon code/assets/patterns; bypass `Icon.astro`; positive `tabindex`;
+hide skip link (`display:none`); compact variants or <24px targets; mixed
+voices/un-quiet resets/undocumented punch exceptions; side-by-side Tabs,
+disabled/wrapped Tabs; disabled Accordion sections or arrow handlers; flat-
+site/session-history/linked-current/wrapped Breadcrumbs; step-flow Pagination,
+interactive ellipsis, button nav; Toast for validation/legal/time-sensitive,
+focus moves, colour-alone, coral success/info; Menu for site nav, submenus,
+nested controls, Tab trap; AuthForm alert+focus double-announce, pre-submit
+validation, email-existence leaks, disabled submit; Tooltip static/disabled
+triggers, interactive bubble, timed/focus-moving Escape; homepage blobs,
+identical card trios, autoplay, external/emoji imagery; coral for errors,
+decorative status, `danger-solid` default, warning-as-error; nested
+containers, breakouts, invented widths, device breakpoints, measure overrides.
 
 ## Content primitives
 
-Four small parts hold a page together: Avatar, Divider, Link, and
-Figure with media. Small parts structure composition without becoming
-objects: the avatar identifies, the divider separates, the link
-navigates, and the figure presents. Guide: `docs/content-primitives.md`;
-lab `#lab-content` (`data-lab="content-primitives"`) with a
-component-index link; accessibility notes in `docs/accessibility.md`
-(`## Content primitives`). No new tokens, hues, or assets ship; all
-four stay inside the unchanged 80/80 contrast matrix, and none
-transitions or animates.
+Avatar, Divider, Link, Figure — structure without objects. Guide
+`docs/content-primitives.md`; lab `data-lab="content-primitives"`; notes in
+`docs/accessibility.md`. No new tokens/assets; 80/80; no transitions.
 
-- **Avatar** (`src/components/ui/Avatar.astro`). Quiet hairline
-  identity: a 1px `var(--border)` frame on `paper-raised`,
-  `radius-pill` circle for people, `radius-card` rounded square for
-  entities. Fixed sizes sm/md/lg/xl = 24/32/40/48px (1.5/2/2.5/3rem;
-  md default) so a photo, initials, or a failed photo never shifts
-  the row. Initials derive from `name` (first letter of the first
-  word plus first letter of the last word, uppercase), read
-  `accent-strong` on `accent-soft` (existing AA pair in both modes),
-  and are `aria-hidden="true"`. A photo fills the box with
-  `object-fit: cover` (`loading="lazy"`, `decoding="async"`); a
-  broken photo takes the `is-fallback` state and reveals the same
-  initials at the same size. Standalone initials-only avatars take
-  `role="img"` + `aria-label` from `name`; photo avatars let the img
-  alt carry the name (`alt` defaults to `name`); `decorative` takes
-  `aria-hidden="true"` on the root and empty photo alt when adjacent
-  text names the person, so the name is never read twice. Never
-  interactive — never a button or link (wrap the whole row instead).
-  No presence/status dot, badge, or tooltip ships in v1.
-- **Divider** (`src/components/ui/Divider.astro`). One quiet 1px
-  hairline in `var(--border)` in both voices; punch never applies to
-  structure. Horizontal renders the native `<hr>` with class
-  `ds-divider`; vertical renders `role="separator"` with
-  `aria-orientation="vertical"`, `min-height: 1rem`, stretching to
-  its flex/grid parent. `decorative` takes `aria-hidden="true"` and
-  leaves the accessibility tree. No labels, text, thickness/color
-  variants, or baked-in margins — layout supplies equal spacing. A
-  divider structures composition between blocks; a border builds
-  objects such as cards and inputs.
-- **Link** (`.ds-link` in `theme.css`; there is no Link component).
-  Always underlined at rest: `accent-strong` color, 1px underline,
-  0.18em `text-underline-offset`, skip-ink auto — color never
-  travels alone. Hover and `:focus-visible` thicken the underline to
-  2px, and focus takes the standing 2px `accent-strong` ring with
-  `outline-offset: 2px`. `:visited` keeps the same color. Link text
-  names the destination (never "Click here", never bare "Learn
-  more"), links open in the same window, and an `external-link`
-  icon is optional and decorative beside visible text. `Button`
-  stays the action control; `.ds-link` is navigation only.
-- **Figure / media** (`src/components/ui/Figure.astro` plus
-  `.ds-figure`/`.ds-media` in `theme.css`). Quiet hairline frame in
-  both voices: 1px `var(--border)`, `radius-card`, `overflow:
-  hidden`, `paper-raised` ground, no shadow. Ratio classes reserve
-  space before the image loads — `.ds-media--16x9`, `--2x1`, `--3x2`,
-  `--4x3`, `--1x1` (`aspect-ratio`) — and `fit` is `cover` by
-  default (photos crop to fill) or `contain`
-  (`.ds-media--contain`; diagrams stay whole). Figure requires
-  `src`, deliberate `alt` (`alt=""` decorative only), `width`, and
-  `height`; optional `ratio`, `caption`, `credit`, `loading`
-  (`lazy` default; `eager` hero only), `decoding` (`async`
-  default), `sizes`/`srcset`. The caption renders in
-  `.ds-figure__caption` below the frame with a `Photo: {credit}`
-  line; a caption never replaces alt text. No JavaScript beyond
-  Avatar's photo-fallback script, and no transitions or animations
-  in any of the four.
+- **Avatar** (`ui/Avatar.astro`): 1px `border` frame on `paper-raised`,
+  pill circle / `radius-card` square; sm/md/lg/xl 24/32/40/48px (md default).
+  Initials (first+last word letters) `accent-strong` on `accent-soft`,
+  `aria-hidden`; photo `cover` lazy/async, broken → `is-fallback` initials
+  same size. Initials-only: `role=img`+`aria-label=name`; photo alt defaults
+  `name`; `decorative` hides (name read once). Never interactive; no dot/badge.
+- **Divider** (`ui/Divider.astro`): 1px hairline both voices. Horizontal =
+  native `hr.ds-divider`; vertical = `role=separator`
+  `aria-orientation=vertical`, stretched. `decorative` → `aria-hidden`. No
+  labels/variants/baked margins (layout spaces; dividers separate, borders build).
+- **Link** (`.ds-link`, no component): always underlined `accent-strong` 1px,
+  0.18em offset, skip-ink; hover/focus 2px + 2px ring; `:visited` same colour.
+  Text names destination (never "Click here"/bare "Learn more"); same window;
+  optional decorative `external-link` icon. Button = action, Link = navigation.
+- **Figure/media** (`ui/Figure.astro` + `.ds-figure/.ds-media`): hairline,
+  `radius-card`, `overflow:hidden`, no shadow. Ratios `--16x9/2x1/3x2/4x3/1x1`
+  reserve space; `fit cover` default / `contain` diagrams. Requires `src`,
+  deliberate `alt`, `width`, `height`; optional ratio/caption/credit/lazy
+  (eager hero only)/async/`srcset`/`sizes`. Caption below frame
+  (`Photo: {credit}`), never replaces alt.
 
-Catalog: 45 components / 46 files (cards `docs/components/avatar.md`,
-`docs/components/divider.md`, `docs/components/figure.md`,
-`docs/components/combobox.md`); starter
-sync 142 files (52 single incl. `docs/content-primitives.md`, `docs/governance.md`, 28 UI,
-7 patterns, 10 sections, 45 cards). Smoke checks: avatar and divider
-contract / link and figure styles / content primitives lab and docs /
-content primitives catalog and starter sync (190 total).
+Catalog 45/46 (cards avatar/divider/figure/combobox); starter 142 (52 single).
+Smoke 190 covers avatar and divider contract, link and figure styles, content
+primitives lab and docs, content primitives catalog and starter sync.
 
 ## Component catalog (agent-facing)
 
-Machine-readable component guidance splits by source of truth:
-
-- **Astro component files are the API source.** Each
-  `src/components/ui/*.astro` / `src/components/patterns/*.astro` /
-  `src/sections/*.astro` file
-  declares `export interface Props`; `scripts/build-catalog.mjs`
-  parses those interfaces (brace-balanced, index signatures skipped)
-  into the catalog `props` list — names, normalized types, and
-  required flags in source order.
-- **`catalog/components.meta.json` is the curated agent guidance.**
-  One entry per component (all 45: 28 UI primitives + 7 patterns + 10 section recipes) with
-  `summary`, `variants`, `states`, `events`, semantic `tokens`,
-  `accessibility`, `useFor`, `avoid` (each with an `instead`
-  replacement and reason), `slots`, and a real `example`. Update
-  guidance here; never invent props/events/variants in the meta.
-- **Generated outputs are never hand-edited.** `components.json`
-  (deterministic manifest: slug, category, import path/statement,
-  parsed props, and every curated field) and `docs/components/{slug}.md`
-  agent cards (import, props table, slots, variants, states, events,
-  tokens, accessibility, use-for, avoid-instead, example) regenerate
-  with `npm run catalog:build`; `npm run catalog:check` verifies them
-  byte-for-byte without writing. `DESIGN.md` remains the human
-  contract and rationale; the catalog is the agent-facing index into
-  the same components.
-- **Verification + starter.** Smoke re-parses every source Props
-  interface and asserts the manifest matches, covers all 45 source
-  files exactly, and that every card carries all required sections;
-  the starter sync copies `components.json` and `docs/components/`
-  so a copied-out project keeps the catalog without the build script.
+- Astro files are API source: `export interface Props` parsed by
+  `scripts/build-catalog.mjs` (brace-balanced) → names/types/required in order.
+- `catalog/components.meta.json` is curated guidance (all 45): summary,
+  variants, states, events, tokens, accessibility, useFor, avoid+instead,
+  slots, example. Never invent props/events/variants in meta.
+- Generated, never hand-edit: `components.json` + `docs/components/{slug}.md`
+  via `npm run catalog:build`; `npm run catalog:check` byte-verifies. DESIGN
+  = human contract/rationale; catalog = agent index. Smoke re-parses sources,
+  asserts manifest match + 45 files + card sections; starter ships both.
 
 ## Audit + definition of done
 
-`scripts/audit.mjs` is a portable, zero-dependency source audit (Node
-builtins only: `node:fs`, `node:path`, `node:url`) that scans `src/`
-(`.astro`/`.css`/`.js`/`.mjs`/`.ts`) for Trio + Punch violations. It
-exports `audit({ root })` (collects `src/` from disk) and
-`auditFiles({ root, files })` (pure, no disk access — gates and tests
-may call either; the smoke synthetic fixture uses `auditFiles`).
-CLI: `npm run audit` (this repo), `npm run audit:starter` (`--root
-starter`), `node scripts/audit.mjs [--root <dir>] [--json]
-[--strict] [--help]`. `--json` prints only pretty JSON; `--strict`
-makes warnings fail (exit 1). Zero errors are required to ship;
-warnings are advisory unless `--strict`, and must be fixed or
-explained. The disk scan excludes exactly `src/pages/design.astro`
-(the lab intentionally shows literal token values and raw demo
-controls) and `src/components/demo/` (the quarantined, flag-gated
-Breakout demo, never copied to consuming projects); `auditFiles`
-still scans whatever files it is given, with no exclusions. Current
-recorded results: root audit 54 files PASS (0 errors / 0 warnings),
-starter audit 55 files PASS (0/0). Root package scripts are `audit`
-and `audit:starter`; the starter ships `audit`
-(`node scripts/audit.mjs`) and has no impeccable dependency.
+`scripts/audit.mjs`: portable zero-dependency audit (Node builtins only)
+scanning `src/` (.astro/.css/.js/.mjs/.ts). Exports `audit({root})` +
+`auditFiles({root,files})` (pure; smoke fixture uses it). CLI `npm run audit`,
+`npm run audit:starter`, `--json`, `--strict` (warnings fail). Zero errors to
+ship; warnings fixed or explained. Disk scan excludes `src/pages/design.astro`
+(lab literals) and `src/components/demo/` (Breakout). Current: root 54 files
+0/0, starter 55 files 0/0. Rules (14 errors + 2 warnings): `hard-coded-color`,
+`arbitrary-value`, `bare-ms`, `raw-type`, `raw-control`, `image-alt`,
+`unresolved-import`, `page-base`, `page-title`, `page-landmarks`, `page-main`,
+`page-h1` (PageHeader/hero/ErrorState `headingLevel` 1 count), `base-shell`,
+`reduced-motion`, `quiet-wrapper` (warning), `broken-anchor` (warning). Full
+table in `docs/definition-of-done.md`.
 
-| Rule | Severity | Catches |
-|---|---|---|
-| `hard-coded-color` | error | Hex and `rgb()`/`hsl()`/`oklch()` literals (fragment/anchor attribute values such as `href="#add-…"` are not colours and are ignored) |
-| `arbitrary-value` | error | Arbitrary classes such as `ds:p-[13px]` |
-| `bare-ms` | error | Literal durations (`200ms`, `0.3s`) in transition/animation declarations |
-| `raw-type` | error | `font-size`/`line-height`/`letter-spacing` without `var(--type-*)` (relative `em`/`%`/keyword values allowed) |
-| `raw-control` | error | Raw `<button>`/`<input>`/`<select>`/`<textarea>` in pages |
-| `image-alt` | error | `<img>`/`<Image>` without `alt` (`alt=""` = decorative) |
-| `unresolved-import` | error | Relative imports resolving to no supplied/disk file |
-| `page-base` | error | Page does not import and render `<Base>` |
-| `page-title` | error | `<Base>` opening tag without `title=` |
-| `page-landmarks` | error | Page missing `<Header>` and `<Footer>`/`<FooterColumns>` |
-| `page-main` | error | `<main>` without `id="main-content"` + `tabindex="-1"` |
-| `page-h1` | error | Not exactly one h1 source (`<h1>`, `<PageHeader>`, hero `headingLevel` 1, or `ErrorState` at `headingLevel` 1) |
-| `base-shell` | error | `src/layouts/Base.astro` missing or lacking skip link, `theme.css` import, `<html lang>`, or `<slot>` |
-| `reduced-motion` | error | Transition/animation with no `prefers-reduced-motion` guard in the file |
-| `quiet-wrapper` | warning | 3+ `<Card>`s with no `data-voice="quiet"` wrapper |
-| `broken-anchor` | warning | Fragment link (`href="#..."`) with no matching `id` in the page |
-
-`docs/definition-of-done.md` is the done criteria for generated sites:
-
-- **Automated gate sequence** — tokens (`npm run tokens:build`, then
-  contrast 80/80 AA) when tokens changed; `npm run audit` (zero
-  errors; `--json`/`--strict` as needed); `npm run build`; in this
-  repo also smoke, `catalog:check`, `starter:check`, and doctor;
-  `npx impeccable detect` when impeccable is installed (note it as
-  unrun otherwise); rerun the affected gates after every fix.
-- **Manual accessibility checklist** — keyboard traversal and
-  visible focus, skip link, landmarks, one h1 and heading order,
-  real `alt` text, labelled forms with linked errors (never a
-  disabled submit as the only feedback), overlay focus return and
-  trapping, reduced-motion verification, 360px and 200% zoom layout,
-  light + dark AA contrast, target sizes (≥24px, aim 44px), and
-  status never by colour alone (icon + word).
-- **Manual visual + content checklist** — semantic tokens, type
-  roles, and layout primitives only; punch by default with
-  `data-voice="quiet"` for calm regions; coral scarcity; semantic
-  status roles (danger-solid on final confirmation only); no
-  forbidden AI tells; plain, real copy with sample content labelled
-  and replaced before launch; responsive and dark-mode behaviour.
-- **AI audit loop** — run the gates, fix errors then warnings (or
-  record why a warning is accepted), inspect the rendered pages
-  (widths, modes, zoom, keyboard, reduced motion), compare against
-  the tells, record findings and every unrun check in the report,
-  and extend the audit rule + smoke fixture when a gap is found.
-  Never mark work done with failing or unrun checks outstanding.
-
-The starter syncs `scripts/audit.mjs` and
-`docs/definition-of-done.md` (116 synced files: 34 single + 24 UI + 7
-patterns + 10 sections + 41 cards). Smoke (162 checks) includes three
-audit checks: the script/checklist wiring, a clean root + starter
-audit, and a synthetic `auditFiles` fixture that triggers every one
-of the 16 rules (14 errors + 2 warnings: `quiet-wrapper` and
-`broken-anchor`). The agent
-playbook's done checklist points at `docs/definition-of-done.md`.
+DoD (`docs/definition-of-done.md`): automated gates (tokens+contrast 80/80 if
+tokens changed; audit 0; build; repo smoke/catalog/starter/doctor;
+`impeccable detect` when available else noted unrun; rerun after fixes);
+manual a11y (keyboard/focus, skip, landmarks, one h1/order, alt, labelled
+forms linked errors, overlay focus, reduced motion, 360px/200%, light+dark
+AA, ≥24px aim 44px, status icon+word); manual visual/content (tokens/roles/
+primitives, punch/quiet, coral scarcity, danger-solid final-only, no AI tells,
+real copy, samples labelled→replaced); AI audit loop (gates → fix errors then
+warnings → inspect rendered widths/modes/zoom/keyboard/motion → record
+findings + every unrun check; extend audit+smoke on gaps). Never done with
+failing/unrun checks outstanding. Starter syncs audit + DoD; smoke 190
+includes clean audits + synthetic fixture hitting all 16 rules.
 
 ## Benchmark suite
 
-`benchmarks/` is the fresh-project acceptance test for the claim that a
-fresh `starter/` copy + a brief + an agent + `AGENT_PLAYBOOK.md` produces
-a functional, accessible, on-system page with little or no tweaking.
-Protocol: `benchmarks/README.md` with the rubric in
-`benchmarks/rubric.md` and four briefs in `benchmarks/briefs/`
-(`01-marketing-landing` → `src/pages/index.astro`, `02-content-guide` →
-`src/pages/guide.astro`, `03-settings-form` → `src/pages/contact.astro`,
-`04-data-table` → `src/pages/orders.astro`). The harness
-`scripts/benchmark.mjs` (`npm run benchmark`) prepares and checks runs:
-`prepare <brief-id> <dest-dir>` copies `starter/` fresh (excluding
-`node_modules`, `.astro`, `build`, and `dist-ssr`) and writes
-`BENCHMARK_BRIEF.md` into the copy; `check <run-dir> --json` audits the
-run copy and diffs its files against `starter/`. The evaluator then
-runs the run copy's build and contrast checks and scores the run with
-the rubric. The suite is **repo-only**: it is not synced into the
-starter, and the starter sync stays 116 files (which do include
-`scripts/audit.mjs` and `docs/definition-of-done.md`).
+Fresh-project acceptance: fresh `starter/` + brief + agent + playbook → functional,
+accessible, on-system page. `benchmarks/README.md` + rubric + briefs
+01 marketing (`index.astro`), 02 content (`guide.astro`), 03 settings form
+(`contact.astro`), 04 data table (`orders.astro`). Harness
+`scripts/benchmark.mjs` (`npm run benchmark`): `prepare` copies starter fresh
+(excl. node_modules/.astro/build/dist-ssr) + writes `BENCHMARK_BRIEF.md`;
+`check --json` audits + diffs vs starter. Evaluator builds + contrasts +
+scores rubric copy. **Repo-only** (not synced; starter stays 142).
 
-Rubric (`benchmarks/rubric.md`): hard gates (audit 0 errors, build
-exits 0, contrast 80/80, only the allowed file changed) are pass/fail
-and required; then rule adherence 0–10, accessibility 0–10, and visual
-0–8 (visual issues recorded per run), plus a tweak count recorded
-separately. Verdicts: `DONE` (0 tweaks), `DONE-1` (≤2 minor tweaks),
-`NEEDS WORK` (any hard-gate failure, blocker/major issue, or >2 tweaks).
+Rubric: hard gates (audit 0, build 0, contrast 80/80, only allowed file) pass/
+fail required; rule adherence /10, accessibility /10, visual /8, tweaks counted
+separately. Verdicts DONE (0), DONE-1 (≤2 minor), NEEDS WORK (gate fail/
+blocker/major/>2).
 
-Baseline `benchmarks/results/2026-12-18-baseline.md` (+ `.json`):
-
-| Brief | Allowed file | Audit | Build | rule adherence | accessibility | visual | Tweaks | Verdict |
-|---|---|---|---|---|---|---|---|---|
-| `01-marketing-landing` | `src/pages/index.astro` | 0/0 | exit 0, 4 pages | 9/10 | 10/10 | 7/8 | 1 minor | DONE-1 |
-| `02-content-guide` | `src/pages/guide.astro` | 0/0 | exit 0, 4 pages | 9/10 | 10/10 | 7/8 | 1 minor | DONE-1 |
-| `03-settings-form` | `src/pages/contact.astro` | 0/0 | exit 0, 4 pages | 9/10 | 9/10 | 7/8 | 1 minor | DONE-1 |
-| `04-data-table` | `src/pages/orders.astro` | 0 original; 0 errors/1 `broken-anchor` warning post-feedback | exit 0, 5 pages | 8/10 | 9/10 | 6/8 | 2 minor + 1 brief gap | DONE-1 |
-
-All 4 runs pass every hard gate, with 0 blockers, 0 majors, and 5 minor
-tweaks total. Gaps fed back: the `broken-anchor` audit warning rule +
-smoke fixture + definition-of-done rule table (the audit now has 16
-rules: 14 errors + 2 warnings — `quiet-wrapper` and `broken-anchor`;
-post-feedback run 04 flags its `#new-order` fragment link); playbook
-guidance that a required `Select` prepends an empty-value placeholder
-option so `required` enforces a real choice, and a playbook limitation
-note that `Table` rows have no per-row action/cell slots; brief 04
-clarified (Tabs/caption aligned to All orders/Archive wording, a
-static placeholder `New order` button with no dead fragment href, and
-corrected Archive EmptyState copy); and a benchmark README typo fixed.
-Follow-ups filed as candidate beads: a `Select` placeholder-prop
-enhancement (built-in empty prompt) and `Table` row/cell action support
-(per-row action slots for row menus). Manual browser/keyboard visual
-passes were **not run** for the baseline — scoring is source/HTML
-review only, with contrast inherited at 80/80 from the unchanged
-tokens; this is recorded explicitly in the results. Future runs append
-new dated result files under `benchmarks/results/` without editing
-history.
-
-v1.4 rerun `benchmarks/results/2026-12-19-v1.4.md` (+ `.json`): four
-independent runs against starter v1.3.1 (142 files, commit `ccf91bf`,
-run evidence captured before this wave's feedback batch), each agent
-reading only its copied starter plus its brief.
-
-| Brief | Allowed file | Audit | Build | check-site | Rule adherence | Accessibility | Visual | Required tweaks | Critique (Section F) | Verdict |
-|---|---|---|---|---|---|---|---|---|---|---|
-| `01-marketing-landing` | `src/pages/index.astro` | 55 files, 0/0 | exit 0, 8 pages | 8 pages, 0 errors | 9/10 | 10/10 | 7/8 | 2 minor | 31/40 Good (degraded) | DONE-1 |
-| `02-content-guide` | `src/pages/guide.astro` | 55 files, 0/0 | exit 0, 8 pages | 8 pages, 0 errors | 9/10 | 10/10 | 7/8 | 2 minor | 30/32 Excellent, 93.75% (degraded) | DONE-1 |
-| `03-settings-form` | `src/pages/contact.astro` | 55 files, 0/0 | exit 0, 8 pages | 8 pages, 0 errors | 9/10 | 9/10 | 7/8 | 2 minor | 35/40 Good (degraded) | DONE-1 |
-| `04-data-table` | `src/pages/orders.astro` | 56 files, 0/0 | exit 0, 9 pages | 9 pages, 0 errors | 8/10 | 9/10 | 6/8 | 2 minor | 32/40 Good (degraded) | DONE-1 |
-
-All 4 runs pass every hard gate (0 blockers, 0 majors, 8 required minor
-tweaks — 2 per run, 4 DONE-1; optional polish 9 recorded separately
-and not counted (of 10 P3 findings, 3/3/2/2; non-required 3/3/1/2)).
-Critique (all degraded single-context): 31/40 Good;
-30/32 Excellent (93.75%, H5/H9 n/a); 35/40 Good; 32/40 Good. Detector
-(Impeccable 4.1.0, 61 rules, built-HTML scans): 17 warnings, 0 genuine,
-11 false positive, 6 exempt. Gaps fed back and fixed in this wave:
-`Table` Formatted numeric-aware sort (lab currency estimates,
-currency-sort browser assertion, `lab-table-light` baseline); Base
-metadata overrides (`description`/`siteName` always, `image`/`imageAlt`
-paired when replacing the default OG card) required in `docs/brand.md`
-and `description`/`siteName` set on all 5 templates with smoke assertions;
-playbook guidance (metadata, preflight `list-style: disc`, FAQ measure,
-no lede repeat, quiet dense-work wrapper, Menu `danger` + Table
-selection, FormCta lede) and template guides (content/marketing/form/
-data-list/404); smoke extended (190 checks unchanged); catalog
-regenerated (45/46); starter synced (142 files). Unrun per run: live
-browser interactive/keyboard-only/360px/200% zoom/dark-mode/
-reduced-motion/screen-reader/visual snapshot passes, URL detector scan,
-and full two-assessment critique synthesis; contrast inherited root
-80/80 only. Compared with the 2026-12-18 baseline (same 4 DONE-1, 0
-blockers/majors, 5 minor tweaks), the 8 required minors reflect deeper
-rubric evidence, not a measured regression or improvement; the baseline
-record stays in history unchanged.
+Baseline `benchmarks/results/2026-12-18-baseline.md`: 4 runs pass hard gates,
+0 blockers/majors, 5 minor tweaks (4 DONE-1); gaps fed back (broken-anchor
+rule, Select placeholder + Table row-slot playbook notes, brief 04, typo).
+Browser/keyboard visual passes **not run** (source/HTML only, contrast
+inherited 80/80) — recorded explicitly. v1.4 rerun
+`benchmarks/results/2026-12-19-v1.4.md` (starter v1.3.1, 142 files, `ccf91bf`):
+4/4 hard gates, 0 blockers/majors, 8 required minors (2/run, 4 DONE-1) + 9
+optional polish separate; critique 31/40, 30/32, 35/40, 32/40 (all degraded
+single-context); detector 17 warnings, 0 genuine / 11 false-positive / 6 exempt.
+Fixes fed back: numeric-aware Table sort, Base metadata overrides (smoke +
+brand guide + templates), playbook/template guidance; smoke 190 unchanged;
+catalog 45/46; starter 142. Unrun per run: live browser/keyboard/360px/200%/
+dark/reduced/screen-reader/snapshot, URL scan, full critique synthesis;
+contrast inherited root 80/80 only. Same verdicts as baseline = deeper
+evidence, not measured regression. Append dated results only, never edit history.
 
 ## Governance and lifecycle
 
-`docs/governance.md` is the lightweight governance contract for
-this long-lived portable copy-in system (approved Option A:
-SemVer + release when ready + human changelog):
+`docs/governance.md` (Option A: SemVer + release-when-ready + human changelog).
+Current `1.4.0`. SemVer: MAJOR incompatible public contracts (remove/rename
+token/class/prop/component/pattern/template, restructure paths, breaking
+defaults; deprecated removal only here + migration note); MINOR backward-
+compatible additions (new component/token/prop/variant, deprecation+alias);
+PATCH compatible fixes (values, contrast/focus/layout, docs/copy) with no new
+public contract. Stamps move together: `VERSION`, root package (+lock),
+DESIGN frontmatter, changelog heading, `components.json systemVersion`,
+homepage/lab. `Unreleased`→dated; released entries never rewritten; no
+changelog → no ship.
 
-- **Versioning.** Semantic Versioning (`SemVer`): `MAJOR` for
-  incompatible public contracts (remove/rename a token, class,
-  prop, component, pattern, or template; restructure token
-  paths; change default behavior/layout/accessibility contracts
-  requiring consumer code changes or breaking existing renders;
-  removal of deprecated items only here, with a migration
-  note), `MINOR` for backward-compatible additions (new
-  component/pattern/recipe/template/guide/token/data role, new
-  optional prop/variant, deprecations with alias + replacement),
-  `PATCH` for backward-compatible fixes (corrected values,
-  contrast/focus/layout fixes, doc/copy corrections within the
-  existing API, no new public contract). Current version is
-  `1.4.0`. Version stamps move together at release: `VERSION`,
-  root `package.json` (+ lock root fields), `DESIGN.md`
-  frontmatter, `docs/changelog.md` dated heading,
-  `components.json` `systemVersion`, homepage/lab stamps.
-  `Unreleased` becomes a dated heading; released entries are
-  never rewritten; no version ships without a changelog entry.
-- **Release cadence + gate checklist.** No fixed calendar:
-  release when useful and all gates pass, no empty bumps, no
-  copy-in changes left indefinitely in `Unreleased`. Gates:
-  `npm run tokens:build` (if tokens changed), `npm run contrast`
-  80/80, `npm run smoke` 190/190, `npm run test:browser` 24/24,
-  `npm run catalog:check`
-  45 components / 46 files, `npm run starter:check` 142 files
-  (52 single, 28 UI, 7 patterns, 10 sections, 45 cards), `npm run check:site` (8 pages, 0 findings),
-  `npm run audit` 54 files 0/0, `npm run audit:starter` 55
-  files 0/0, root and starter `astro build` 8 pages each,
-  `npm run doctor` clean, homepage facts `28 primitives ·
-  7 patterns · 80 contrast checks pass AA` current. Sync
-  starter and catalog build as needed; record the release
-  decision on the bead; do not release on red gates.
-- **Component maturity.** `Stable` is the default shipped state
-  of every component/pattern/recipe/template/token in the
-  catalog and copy-in set (guide + catalog card + lab + smoke +
-  audit + contrast where color applies; meets
-  `docs/definition-of-done.md`). `Deprecated` begins retirement:
-  docs + catalog card + changelog mark with replacement and
-  removal target, works at least one `MINOR` through an alias,
-  removed only in the next `MAJOR`. `Proposed` lives in beads
-  only, never shipped in starter/catalog/copy-in set. No
-  experimental/beta package channels or shipped tiers, no
-  flag-gated components in the starter.
-- **Deprecation.** Announce in a `MINOR` (docs + catalog card +
-  changelog `Deprecated` with replacement, migration path,
-  removal target `MAJOR`, and why); keep working at least one
-  `MINOR` (alias/shim old to new, no new use, tests keep
-  verifying the alias); remove only in the next `MAJOR` with a
-  changelog `Removed` entry + migration note. Never silent
-  removal/rename, never in `PATCH`/`MINOR`, never for local
-  exceptions. Legacy motion aliases `--motion-duration` →
-  `var(--motion-duration-base)` and `--motion-ease` →
-  `var(--motion-ease-out)` are deprecated through `v1.x`, used
-  by no new code/tokens/components, smoke-verified until
-  removed, removal no earlier than `v2.0.0`.
-- **Change proposals + ownership.** One front door: a bead
-  issue stating problem + evidence first, existing
-  component/token/pattern/docs checked, reuse/scope,
-  alternatives researched + clickable mockup for visual/
-  behavior decisions, compatibility/version impact
-  (`MAJOR`/`MINOR`/`PATCH`), accessibility/content-voice/
-  imagery/data-viz implications, proposed files/docs/lab/
-  smoke, migration/deprecation plan, explicit scope + gates.
-  The bead is the decision record (agreed Option A/B,
-  approvals, date); significant decisions are summarized here
-  and in `docs/changelog.md`; the latest recorded decision
-  wins with a dated note — old decisions are never silently
-  rewritten. The owner/maintainer decides shared core,
-  breaking changes, deprecations, removals, and releases;
-  contributors implement approved non-breaking work; gates in
-  `docs/definition-of-done.md` cannot be waived locally.
-- **Local exceptions.** Consuming projects record deliberate
-  deviations in their own `docs/local-exceptions.md` (rule/
-  component/token; reason + affected users/product; affected
-  pages/components; alternatives tried; compensating behavior
-  + accessibility check with WCAG AA and audit still passing;
-  accountable owner; review/expiry date, max 90 days or next
-  release; migration plan back to the system). Never edit
-  copied system files in place, never hide overrides in CSS
-  comments, never fork silently; review before expiry, then
-  migrate or renew with owner + date.
+Cadence: release when useful + all gates pass; no empty bumps. Gates:
+tokens:build (if changed), contrast 80/80, smoke 190/190, browser 24/24,
+catalog:check 45/46, starter:check 142 (52 single), check:site 8/0, audit 54
+0/0 + starter 55 0/0, builds 8+8, doctor clean. Record decision on bead;
+verification → `docs/history/verification-log.md`. Never release on red.
 
-Scope of this change is docs only: no code, token, or component
-changes, and versions are `1.4.0`. The new guide
-`docs/governance.md` is synced to the starter (139 files, 51
-single); catalog stays 44 components / 45 files, audit 53
-root / 54 starter files, both builds 8 pages, contrast 80/80,
-homepage 27 primitives.
+Maturity: `Stable` default shipped (guide+card+lab+smoke+audit+contrast).
+`Deprecated`: marked docs/card/changelog with replacement + removal target,
+works ≥1 MINOR via alias, removed next MAJOR only. `Proposed`: beads only,
+never shipped. No experimental/beta channels, no flagged starter components.
+Deprecation announced in MINOR, shimmed, removed MAJOR with migration note —
+never silent/PATCH/MINOR removal. Legacy motion aliases deprecated through
+v1.x, removal no earlier than `v2.0.0`.
+
+Proposals: one bead front door — problem+evidence, existing checked, reuse/
+scope, alternatives + clickable mockup for visual/behaviour decisions,
+MAJOR/MINOR/PATCH impact, a11y/voice/imagery/data-viz implications,
+files/docs/lab/smoke, migration plan, scope+gates. Bead = decision record
+(Option A/B, approvals, date); summaries in verification log + changelog; latest
+dated decision wins, old never silently rewritten. Owner decides core/breaking/
+deprecations/releases; DoD gates cannot be waived locally. Local exceptions:
+consumer's own `docs/local-exceptions.md` (rule, reason+affected users/pages,
+alternatives tried, compensating behaviour + WCAG AA recheck with audit green,
+named owner, expiry ≤90 days/next release, migration plan). Never edit copied
+files in place or fork silently; review before expiry.
 
 ## Browser tests
 
-The browser suite is a root-repo-only, zero-dependency Chrome/CDP
-harness (`scripts/browser-test.mjs` plus `tests/browser/`; no
-Playwright dependency and no Puppeteer dependency). It drives system
-Google Chrome or Chromium over the Chrome DevTools Protocol through
-the global WebSocket in Node 22+ (set `CHROME_PATH` to override
-discovery) and serves the static `build/` output on 127.0.0.1. Each
-test runs in an isolated browser context
-(`Target.createBrowserContext`), so theme and `localStorage` state
-never leak, and uncaught page exceptions fail the test. Commands:
-`npm run test:browser` (builds, then runs 24/24 = 16 interactions +
-8 visual baselines) and `npm run test:browser:update` (regenerate
-baselines; review every diff). Interaction tests
-(`tests/browser/interactions.test.mjs`) use real keyboard and mouse
-events and assert focus, ARIA state, and the public events
-`ds:menu-select`, `ds:table-select`, `ds:table-action`, and
-`ds:toast`. Visual tests (`tests/browser/visual.test.mjs`) emulates
-`prefers-reduced-motion: reduce`, disables transitions and caret
-rendering, and byte-compares PNGs in `tests/browser/snapshots/`
-named `<name>-<platform>-chrome<major>.png` (current 8 baselines are
-`darwin-chrome159`: home-light, home-dark, home-mobile-light,
-lab-tabs-light, lab-tabs-dark, lab-table-light, form-template-light,
-form-template-dark). Baselines are platform/Chrome-major specific.
-Known limitation: synthetic Tab wrap inside a native `<dialog>`
-under headless CDP Chrome 159 falls to `<body>`; the modal test
-verifies both controls are reached, the dialog stays open/modal,
-Escape closes, and focus returns to the trigger. Manual keyboard,
-assistive-technology, 200% zoom, and touch checks remain required.
-The harness and tests are not synced to the starter; only the guide
-`docs/browser-tests.md` is synced (starter: 142 files, 52 single),
-with a portable recipe for generated sites. Smoke covers this
-contract with four checks (browser harness contract / browser
-interaction coverage / browser visual snapshots / browser docs and
-starter sync; 190 total). No source, component, or token files
-changed for the browser suite.
+Root-only zero-dependency Chrome/CDP harness (`scripts/browser-test.mjs` +
+`tests/browser/`; no Playwright/Puppeteer dependency). Drives system Chrome/
+Chromium via CDP WebSocket (Node 22+; `CHROME_PATH` overrides), serves static
+`build/` on 127.0.0.1. Isolated context per test (`Target.createBrowserContext`);
+uncaught page exceptions fail. Guide `docs/browser-tests.md` (synced 142/52,
+smoke 190).
+
+`npm run test:browser` builds then runs 24/24 = 16 interactions + 8 visual
+baselines; `test:browser:update` regenerates baselines (review every diff).
+Interactions use real keyboard/mouse, assert focus/ARIA/events
+(`ds:menu-select`, `ds:table-select`, `ds:table-action`, `ds:toast`). Visuals
+emulate `prefers-reduced-motion: reduce`, disable transitions/caret, byte-
+compare PNGs `<name>-<platform>-chrome<major>.png` (current `darwin-chrome159`:
+home-light/dark, home-mobile-light, lab-tabs-light/dark, lab-table-light,
+form-template-light/dark). Baselines platform/Chrome-major specific — never
+edit to hide regressions. Known limit: synthetic Tab wrap in native dialog
+(Chrome 159 CDP falls to body); test verifies controls reached, modal stays,
+Escape closes, focus returns. Manual keyboard/AT/200%/touch still required.
+Harness/tests not synced; guide + portable recipe synced.
 
 ## Generated-site quality
 
-Generated-site quality is the automated gates in
-`docs/definition-of-done.md` plus, when available, the Impeccable detector
-and critique recorded with the scorecard in `docs/site-quality.md`
-(synced into the starter; 142 files, 52 single). The critique scores
-Nielsen's 10 heuristics 0–4 each (`/40` when all 10 are scored; `n/a` only
-with a one-line reason, renormalised to `4 × scored` and banded by
-percentage — 90%+ Excellent, 70%+ Good, 50%+ Acceptable, 30%+ Poor,
-below 30% Critical; raw /40 ranges 36–40, 28–35, 20–27, 12–19, 0–11),
-with findings at P0 blocking / P1 major / P2 minor /
-P3 polish. The workflow is `npm run audit` (0 errors) → `npm run build`
-→ `npm run check:site` (built-site check, 0 findings)
-→ `npm run contrast` when colour changed; `npx impeccable detect src/`
-plus a URL scan against the dev server when available; triage every
-finding genuine/false-positive/exempt; a manual/browser pass (360px, 200%
-zoom, keyboard-only, reduced motion, dark, screen-reader spot-check); and
-a full `$impeccable critique` at milestones or after major restructuring,
-not for every nit. Deliberate Trio + Punch detector flags — `cream-palette`
-(paper `#fbf8f5`, 80/80 contrast), `overused-font` (Inter body only, closed
-Bricolage/Inter pair), `tight-leading` (display/h1/h2 roles only),
-`kicker-above-heading` (one PageHeader/hero eyebrow only), short-eyebrow
-`all-caps-body` are narrow exemptions recorded once, never silenced in
-system files. `Progress` animates `transform: scaleX(...)` (not width),
-so a `layout-transition` hit is a genuine defect, not an exemption. Benchmark
-runs record critique and detector evidence separately in
-`benchmarks/rubric.md` Section F; a genuine P0/P1 enters the tweak list
-and drives `NEEDS WORK` there without folding into B/10, C/10, or D/8.
-The illustrative internal 2026-12-19 review of the public homepage +
-`/design` scored 30/40 (Good) (degraded single-context; no
-`.impeccable/critique/` snapshot committed) — a reference point, not a
-stored benchmark record or a gate. An unavailable critique or detector
-pass is recorded as an unrun check, never as coverage.
+Automated DoD gates plus, when available, Impeccable detector + critique
+scorecard in `docs/site-quality.md` (synced 142/52). Critique scores Nielsen
+10 heuristics /40 (0–4 each; `n/a` only with reason, renormalised, banded
+90%+ Excellent, 70%+ Good, 50%+ Acceptable, 30%+ Poor, <30% Critical);
+findings P0 blocking/P1 major/P2 minor/P3 polish. Workflow: audit 0 → build →
+`npm run check:site` 0 → contrast if colour changed; `impeccable detect src/`
++ URL scan when available; triage genuine/false-positive/exempt; manual pass
+(360px, 200%, keyboard, reduced, dark, screen-reader spot-check); full
+critique at milestones only. Deliberate exemptions recorded once, never
+silenced: `cream-palette` (paper `#fbf8f5`, 80/80), `overused-font` (Inter
+body, closed pair), `tight-leading` (display/h1/h2 roles), `kicker-above-heading`
+(single eyebrow), short-eyebrow `all-caps-body`. `Progress` uses
+`transform: scaleX` — a `layout-transition` hit there is genuine, not exempt.
+Benchmarks record critique/detector separately (rubric Section F); genuine
+P0/P1 → NEEDS WORK, never folded into B/10+C/10+D/8. An illustrative internal
+2026-12-19 homepage+/design review scored 30/40 Good (degraded single-context;
+no snapshot committed) — reference only, not a gate. Unrun/unavailable checks
+named explicitly, never claimed.
 
 ## Tooling
 
-- **Generator: Style Dictionary v4** (`sd.config.js` + thin assemble step
-  in `scripts/assemble-tokens.mjs`). Chosen over Terrazzo for its stable
-  `css/variables` format with `selector` + `outputReferences`: semantic
-  vars emit as `var()` aliases of primitive vars, which is what keeps the
-  accent knob one line. Rebuild: `npm run tokens:build`. Known benign
-  warning: SD reports "filtered out token references" for the light file
-  because dark-mode tokens resolve against the same dictionary; verified
-  harmless — every `var()` in `:root` resolves within `:root` (same for
-  `.dark`), asserted by `node scripts/smoke.mjs`.
-- **Stack:** Astro 7.3.2, Tailwind CSS 4.3.3 (`@tailwindcss/vite`,
-  `prefix(ds)`, `@custom-variant dark`), `impeccable` 4.1.0
-  (`npx impeccable doctor` clean, no drift).
-- **Checks:** `npm run tokens:build` (regen clean) ·
-  `node scripts/smoke.mjs` (theme compiles, 190 checks incl. browser harness contract/browser interaction coverage/browser visual snapshots/browser docs and starter sync, governance versioning and semver/governance maturity and deprecation/governance proposal and exceptions/governance docs and starter sync, imagery policy and ratios/data-viz tokens and contrast/chart accessibility and table alternative/imagery and data-viz docs and starter sync, benchmark suite complete/benchmark baseline results recorded, agent playbook sections present/agent playbook component map complete, auth form unique ids + labels/auth form summary semantics/auth form inline errors + validation, tooltip trigger contract/tooltip bubble wraps + hoverable + dismissed + reduced-motion/tooltip lab uses real trigger + index, toast success/info chips use accent-ink, quiet covers menu + pagination/quiet scope excludes fixed exceptions/quiet lab covers menu + pagination, layout tokens emitted/layout theme mappings +
-  primitives/layout responsive utility (`ds:md:col-span-8`)/layout
-  grid-cols-12 utility/layout migration/layout lab section, support
-  utilities, rounded-punch utility, punch defaults, quiet block clean, motion scale tokens,
-  legacy aliases, safety net, no bare ms durations, `ds:tabular-nums`
-  utility, Base skip-link-first + lab main target, skip-link/scroll-
-  padding/focus-reset theme rules, focus-order + density lab sections,
-  Tabs roles/keyboard/slot-render/quiet-overrides/lab/no-hard-hex,
-  Accordion APG roles/attrs/animated-height/reduced-motion-fallback/
-  independent-no-arrow-overrides/quiet-overrides/lab/no-hard-hex,
-  Breadcrumbs APG markup/overflow-disclosure/no-arrow-key-handlers/
-  props/lab-section/no-hard-hex,
-  Pagination APG-markup/truncation-rules/edge-hiding-no-script/
-  icon-arrow-left/lab-section/no-hard-hex,
-  Toast persistent-live-regions/statuses-icons-close/timing-pause-api/
-  motion-tokens-reduced-motion/global-style/lab-section/no-hard-hex/success-info-chips-accent-ink,
-  Menu APG-markup/keyboard-event-contract/motion-reduced-motion/
-  props-trigger-API/icon-dots-three/lab-section/no-hard-hex,
-  Homepage route+layout/hero-copy-specimen/proof-first-sections/
-  voices-ink-band/motion-reduced-motion/no-hard-hex-gradients-assets,
-  type role tokens emitted/type role utilities/type container utilities/
-  type role classes + measures in theme/no raw typographic literals in
-  components/lab type scale roles + measures, status color tokens
-  emitted/status color utilities + theme mappings/danger button
-  variants + quiet rules/error voice uses status tokens, starter
-  canonical copies in sync/starter files + package scripts/starter
-  pages obey shell + token rules/root README new-project path/catalog
-  manifest structure + source coverage/catalog props match source/catalog
-  generated cards complete/catalog linked in docs/starter, section recipes contracts + token-only/sections showcase composed/section recipes catalog + docs/starter, marketing landing template composed/marketing template docs + starter sync, content template composed/prose styles in theme/content template docs + starter sync, form template composed/form feedback script and styles/form template docs + starter sync, audit script portable + checklist wired/audit passes root + starter source/audit catches synthetic violations/benchmark suite complete/benchmark baseline results recorded, data list template composed/data list result states and styles/data list docs and starter sync, 404 template composed/404 recovery links and responsive styles/404 docs and starter sync, form controls components contract/form controls states and accessibility/form controls lab and docs/form controls catalog and starter sync, loading components contract/button loading state/loading lab and docs/loading catalog and starter sync, alert component contract/alert tones and dismissal/alert lab and docs/alert catalog and starter sync, theme toggle component contract/base no-fouc theming/theming lab and docs/theming catalog and starter sync, icon set bounded and registered/icon accessibility contract/icon docs and lab gallery/icons catalog and starter sync, mobile nav disclosure contract/mobile nav script and responsive css/navigation docs and lab/mobile nav catalog and starter sync/table scroll region and column props/table selection contract/table row actions and sort status/table docs, catalog and starter sync, brand assets complete and local/base metadata defaults and no-fouc/brand guide and lab showcase/brand assets and starter sync, content voice guide sections and mechanics/content voice formulas and canonical examples/content blocklist and copy bank/content voice starter sync and docs links, imagery policy and ratios/data-viz tokens and contrast/chart accessibility and table alternative/imagery and data-viz docs and starter sync/avatar and divider contract/link and figure styles/content primitives lab and docs/content primitives catalog and starter sync) ·
-  `npm run audit` (portable source audit over `src/`; 54 files, 0 errors/0 warnings) ·
-  `npm run audit:starter` (the same audit over `starter/`; 55 files, 0 errors/0 warnings) ·
-  `node scripts/contrast.mjs` (80/80 AA: 48 text pairs at 4.5:1 resting + hover, light + dark, incl. 18 status pairs, muted/accent-strong on paper-raised, inverse paper on ink, paper on status-error-strong, plus 32 chart pairs at 3:1 for the 8 data roles on paper/paper-raised)
-  `npm run check:site` (portable built-site check over `build/`; 8 pages, 0 findings) ·
-  `npm run starter:sync` (copy canonical files into `starter/`) ·
-  `npm run starter:check` (verify `starter/` copies byte-for-byte; 142 files (52 single) incl. `docs/forms.md`, `docs/loading.md`, `docs/alerts.md`, `docs/theming.md`, `docs/icons.md`, and `docs/navigation.md`, `docs/table.md`, `docs/brand.md`, `docs/imagery.md`, `docs/data-viz.md`, `docs/content-primitives.md`, `docs/governance.md`, `docs/browser-tests.md`, `docs/site-quality.md` + 9 public brand assets, the marketing, content, form, data-list, and 404 template routes + docs cards, the audit script, the built-site check script, and the checklist) ·
-  `npm run test:browser` (browser tests, 24/24: 16 interactions + 8 visual baselines; zero-dependency Chrome/CDP harness, Node 22+ and Chrome/Chromium, `CHROME_PATH` override; regenerate baselines with `npm run test:browser:update` and review diffs) ·
-  `npm run catalog:build` (generate `components.json` +
-  `docs/components/` agent cards from `catalog/components.meta.json`
-  and the Astro Props) ·
-  `npm run catalog:check` (verify the generated catalog is in sync) ·
-  grep: no `tailwind.config.*`,
-  no Atlassian/Fluent/Material/Carbon references.
+- Generator Style Dictionary v4 (`sd.config.js` + `scripts/assemble-tokens.mjs`);
+  v4 `css/variables` + `outputReferences` keeps amp knob one line. Rebuild
+  `npm run tokens:build`. Benign "filtered out token references" warning for
+  light file (dark resolves same dictionary); every var resolves (smoke).
+- Stack: Astro 7.3.2, Tailwind 4.3.3 (`@tailwindcss/vite`, `prefix(ds)`,
+  `@custom-variant dark`), impeccable 4.1.0 (`doctor` clean).
+- Checks: `tokens:build` · smoke 190 · `contrast` 80/80 (48 text 4.5:1 + 32
+  chart 3:1) · `audit` 54 0/0 · `audit:starter` 55 0/0 · `check:site` 8 pages
+  0 findings (root+starter) · `starter:sync` 142 (52 single) · `starter:check`
+  byte parity · `test:browser` 24/24 (+`:update`, review diffs) ·
+  `catalog:build/check` 45/46 · `benchmark` harness. Grep clean: no
+  `tailwind.config.*`, no other-system references.
 
 ## Lab
 
-The homepage is `src/pages/index.astro` (route `/`); `src/pages/design.astro` (route `/design`) renders every component
-with variants: color-trio swatches (solid + soft fills), buttons
-(primary/secondary/outline/danger/danger-solid × 3 sizes + link/disabled + hover/active/focus-visible/
-disabled notes), badges + icon set, cards (punch default), nav, full
-field set (help/error/disabled), sortable table, modal + tooltip
-triggers (real Button triggers incl. a long-text wrapping demo; the
-wrapper adds no tab stop), auth form (labelled error summary with linked, focusable errors; submit-only validation with inline errors), empty/error states, a status-color lab (`data-lab="status-color"`: status swatches/recipes, paper card + tinted chip, danger outline vs. final-confirm solid), a role-based type-scale lab
-(`data-lab="type-scale"`: the 8 `.ds-type-*` roles on non-heading
-elements plus prose/lede measure demos), a layout lab
-(`data-lab="layout"`: breakpoint/container/gutter/section token chips plus live
-`.ds-container` / `.ds-section` / `.ds-grid` / `.ds-stack` demos), and spacing/shape scales,
-a motion section (`data-lab="motion"`: static swatches plus
-
-hover-to-play / click-to-replay samples, no auto-looping motion),
-a focus-order section (`data-lab="focus-order"`: a static sample of the
-focused skip-link pill plus the focus-order rules; the live skip link
-itself is the first tab stop on the page) and a density section
-(`data-lab="density"`: a `data-voice="quiet"` dense panel with a Card
-wrapping a numeric table using right-aligned tabular numerals),
-a `.dark` dark-band section reusing the same markup, a quiet-voice demo
-section (`data-voice="quiet"` wrapping Button/Card/Badge plus Menu
-trigger and Pagination current-pill demos; Tabs/Accordion quiet
-demos live in their own sections), a Tabs
-section (`data-lab="tabs"`: punch demo, quiet-wrapper demo, and a
-narrow-frame horizontal-scroll demo), an Accordion section
-(`data-lab="accordion"`: punch demo with independently openable panels
-plus a quiet-wrapper demo), a Breadcrumbs section
-(`data-lab="breadcrumbs"`: a default trail plus a deep trail in a
-narrow frame collapsing middle ancestors into an ellipsis disclosure), a Pagination section
-(`data-lab="pagination"`: a first-page demo, a middle-of-20
-double-ellipsis demo, and a last-page demo), a Toast section
-(`data-lab="toast"`: three real trigger buttons dispatching the
-`ds:toast` CustomEvent against the rendered singleton, demonstrating
-the persistent polite/assertive live announcers, the 5s pausable
-routine timing, and errors that stay until dismissed), a Menu section
-(`data-lab="menu"`: a text Actions trigger plus an icon-only overflow
-demo in a mock row, with a selection status readout),
-a form-controls section (`data-lab="form-controls"`: quiet native Checkbox, RadioGroup, and Switch demos with help/error/disabled/indeterminate states; see `docs/forms.md`), a Combobox section (`data-lab="combobox"`: a required 20-option Service demo with a disabled option, a preset-value demo, and an error demo, with a quiet hairline popup and a native select fallback; see `docs/forms.md`), a loading section
-(`data-lab="loading"`: Button loading with its spinner/aria-busy state, Spinner sizes and labelled status, static Skeleton variants, and Progress determinate/indeterminate demos; see `docs/loading.md`), an Alerts section
-(`data-lab="alert"`: four tones with actions/dismissible demos plus a `data-voice="quiet"` Alert; see `docs/alerts.md`), a Theming section
-(`data-lab="theming"`, `id="lab-theming"`: the System/Light/Dark `ThemeToggle` demo; see `docs/theming.md`), an Icons section
-(`data-lab="icons"`, `id="lab-icons"`: the 60-tile curated Phosphor gallery in six groups; see `docs/icons.md`), an Imagery section
-(`data-lab="imagery"`, `id="lab-imagery"`: the five ratio frames plus a flat-diagram figure in a quiet hairline frame with caption; see `docs/imagery.md`), a Data visualization section
-(`data-lab="data-viz"`, `id="lab-data-viz"`: the eight data-role swatches, a labelled sample bar chart and the sequential low-to-high scale; see `docs/data-viz.md`), a Content primitives section
-(`data-lab="content-primitives"`, `id="lab-content"`: Avatar sizes/shapes/photo fallback, Divider horizontal/vertical/decorative, `.ds-link`, Figure ratios/fit/caption/credit; see `docs/content-primitives.md`),
-and the component index (anatomy / states /
-do-don't per component).
-`Breakout` renders only when `PUBLIC_DS_BREAKOUT="1"`
-(default off renders nothing). Lab styles use semantic `var()` tokens
-only. Wave 4 decision-support artifacts are deleted: no `ColorVoice`,
-no preview pages, no `PreviewTrio` layout, no `preview-trio.css`.
-
-> **Historical snapshot.** Ratios, passing counts, and smoke/contrast totals under the Verification headings below are recorded values from the dates shown, kept as history; they are not the live matrix. Current live contrast ratios and pair counts are in `docs/accessibility.md` (verified 2026-12-18, 80/80 AA).
-
-## Verification (recorded 2026-09-09)
-
-- `npm run tokens:build` exits 0, `dist/tokens.css` regenerates from source.
-- Contrast spot-checks (historical palette values from that wave — superseded; current live ratios in docs/accessibility.md: light/dark ink 14.24:1 / 15.72:1, muted 5.91:1 / 8.45:1, accent-ink on accent 5.72:1 / 6.31:1, accent-ink on supports 5.21:1–10.20:1): light accent 5.45:1, dark accent 9.01:1, ink 15.95:1 / 16.14:1, muted 5.47:1 / 6.71:1, accent-ink fills 5.82:1 / 9.24:1 — all ≥ 4.5:1.
-- `npx impeccable doctor` → "No drift found", exit 0.
-
-## Verification — Wave 3 v1 close (recorded 2026-09-09)
-
-- `npx astro build` exits 0; `/design` route emits with all 14
-  `data-lab` markers present in built HTML; breakout content absent
-  with the flag unset; dark-band section present; `.dark` vars resolve.
-- `node scripts/smoke.mjs` 7/7 pass; `node scripts/contrast.mjs` 8/8
-  AA (plus error-voice pairs in `docs/accessibility.md`).
-- Greps clean: no hard hex, no primitive ramps, no breakout imports in
-  `ui/` + `patterns/` + `layouts/` + lab; `src/` carries zero brand
-  references (remaining matches are the Wave 1 prohibition paragraph
-  and stack name in `DESIGN.md`/`docs/`, as in prior waves).
-- `npx impeccable doctor` clean. Critique pass on `design.astro`:
-  P1 fixed — tooltip trigger changed from nested Button to plain text
-  (removed redundant tab stop); logged P2 — lab shows two `h1`s
-  (page header + AuthForm demo header), accepted as demo artifact.
-- No `.impeccable/design.json` sidecar: the generator (Style Dictionary)
-  does not emit one and doctor requires none. Noted, not blocking.
-
-## Verification — Wave 5 v1.1 lock-in (recorded 2026-09-10)
-
-- `npm run tokens:build` exits 0, `dist/tokens.css` regenerates from the
-  trio source (coral ramp + fixed supports, no happy-* aliases).
-- `node scripts/contrast.mjs` 22/22 AA: resting + hover CTA pairs,
-  text/focus/error pairs, support solid + soft pairs, all light + dark.
-  Hover fix: light `accent-strong` deepened to `#7a0e35`, primary hover
-  pairs the strong fill with `paper` text (10.22:1 / 9.92:1).
-- `node scripts/smoke.mjs` 14/14: theme compiles, support utilities
-  resolve, punch defaults sampled on Button/Card/Badge, quiet block
-  present and carrying zero punch tokens.
-- `npx astro build` exits 0; `/design` renders color-trio, quiet-voice,
-  dark-band, and breakout-gate sections in punch default; deleted
-  artifacts (`design-preview`, `design-preview-punch`, `ColorVoice`,
-  `PreviewTrio`, `preview-trio.css`) absent from build output.
-- Greps clean: no `tailwind.config.*`, no hard hex in components, no
-  primitive ramps in component code, remaining `var(--accent)` usages
-  are fills only (primary button, lab trio chip, quarantined breakout),
-  no brand references beyond the standing prohibition.
-- `npx impeccable doctor` clean.
-
-## Verification — v1.2 motion tokens (recorded 2026-12-17)
-
-- Token rebuild via the approved programmatic equivalent of
-  `npm run tokens:build` (the seat shell denies the `node`/`npm`
-  interpreter names and the Style Dictionary `--config` option;
-  `.tgo/v1.2-motion/build-tokens.mjs` imports Style Dictionary +
-  `sd.config.js`, runs `buildAllPlatforms()`, then the unmodified
-  `scripts/assemble-tokens.mjs`; gates below ran via the equivalent
-  `./node_modules/.bin/` entrypoints for the same scripts). Generated
-  `dist/tokens.css` verified: `--motion-duration-fast: 100ms`,
-  `--motion-duration-base: 150ms`, `--motion-duration-slow: 250ms`,
-  `--motion-ease-out: cubic-bezier(0.2, 0, 0, 1)`,
-  `--motion-ease-in: cubic-bezier(0.3, 0, 1, 1)`, plus deprecated aliases
-  `--motion-duration: var(--motion-duration-base)` and
-  `--motion-ease: var(--motion-ease-out)` in `:root`. Style Dictionary's
-  benign collision/filtered-reference warnings for the light file stand
-  as before; every emitted `var()` resolves.
-- `node scripts/smoke.mjs` 25/25 PASS (14 prior checks + motion scale
-  tokens, legacy aliases, theme ease mappings, reduced-motion safety
-  net, no-bare-ms scan over `ui/` + `patterns/`).
-- `node scripts/contrast.mjs` 22/22 AA (unchanged pairs).
-- `npx astro build` exit 0; `/design` emits with `data-lab="motion"`
-  present in built HTML.
-- `npx impeccable doctor` clean: "No drift found. Every artifact matches
-  what this version reads."
-- Greps clean: no `[0-9]+ms` literals in `src/components`, no
-  `var(--motion-duration)` / `var(--motion-ease)` legacy names in `src`,
-  no `motion-ease-in` in `src/components` (lab sample only), no hard hex
-  in components.
-- Historical verification sections above are unchanged.
-
-## Verification — v1.2 skip link + density (recorded 2026-12-17)
-
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 34/34 PASS (25 prior
-  checks + `ds:tabular-nums` utility, Base skip link first in body,
-  lab `<main id="main-content" tabindex="-1">` target, `.ds-skip-link`
-  rule present with no `display: none` / `visibility: hidden` in the
-  hidden rule scoped before `:focus`, `scroll-padding-top: 5rem`,
-  `#main-content:focus`, and both `data-lab="focus-order"` /
-  `data-lab="density"` lab sections). Quiet-block check still passes:
-  the punch skip-link rule sits before the quiet block in theme.css.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 22/22 AA (unchanged
-  pairs; no color tokens touched).
-- `./node_modules/.bin/astro build` exit 0; built
-  `build/design/index.html` contains `data-lab="focus-order"` and
-  `data-lab="density"`, `<main id="main-content" tabindex="-1">`, and
-  the Base-rendered `<a class="ds-skip-link" href="#main-content">` as
-  the first element in `<body>`.
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found. Every
-  artifact matches what this version reads."
-- Greps clean: no hard hex in the new Base/theme/lab additions (only
-  pre-existing lab chip hex labels remain), no bare `ms` durations in
-  components (theme hits are the pre-existing reduced-motion token
-  zeroes), no density tokens or compact variants added.
-- Version strings remain v1.1 in src; no token rebuild needed
-  (tokens untouched). Historical verification sections above are
-  unchanged.
-
-## Verification — v1.2 tabs (recorded 2026-12-17)
-
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 40/40 PASS (34 prior
-  checks + tabs roles, horizontal keyboard handlers with no
-  ArrowUp/ArrowDown and `scrollIntoView`, `Astro.slots.render`, quiet
-  overrides in theme.css, lab import/section, no hard hex in
-  `ui/Tabs.astro`). The quiet-block check still passes with zero punch
-  tokens inside `[data-voice="quiet"]`.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 22/22 AA (unchanged
-  pairs; no color tokens touched).
-- `./node_modules/.bin/astro build` exit 0; built
-  `build/design/index.html` contains `data-lab="tabs"`, `role="tablist"`,
-  `role="tab"`, and `role="tabpanel"` across the punch, quiet, and
-  narrow-frame demos.
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found. Every
-  artifact matches what this version reads."
-- No new tokens, no hard-coded hex in Tabs.astro, no bare ms durations
-  in components (motion tokens + reduced-motion guard). Version stays
-  v1.1; historical verification sections above are unchanged.
-
-## Verification — v1.2 accordion (recorded 2026-12-17)
-
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 47/47 PASS (40 prior
-  checks + accordion APG roles/attrs, animated height via
-  `grid-template-rows` on slow/ease-out with caret rotate and a
-  `transitionend` safety timeout, reduced-motion fallback via
-  `matchMedia` + CSS guard, independent panels with no arrow-key
-  overrides, quiet overrides, lab section + import, no hard hex in
-  `ui/Accordion.astro`). The quiet-block check still passes with zero
-  punch tokens inside `[data-voice="quiet"]`.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 22/22 AA (unchanged
-  pairs; no color tokens touched).
-- `./node_modules/.bin/astro build` exit 0; built
-  `build/design/index.html` contains `data-lab="accordion"`,
-  `role="region"`, `aria-expanded="false"`, and hidden panels (the
-  dynamic heading tag renders the default h3).
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found. Every
-  artifact matches what this version reads."
-- No new tokens, no hard-coded hex in Accordion.astro, no bare ms
-  durations in components (motion tokens + reduced-motion guard; panel
-  height animates on slow/ease-out with the mandatory instant
-  reduced-motion fallback — the user-chosen height animation, never
-  instant-only for reduced-motion users). Version stays v1.1;
-  historical verification sections above are unchanged.
-
-## Verification — v1.2 breadcrumbs (recorded 2026-12-17)
-
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 53/53 PASS (47 prior
-  checks + breadcrumbs APG markup, overflow disclosure, no arrow-key
-  handlers, props, lab section + import, no hard hex in
-  `patterns/Breadcrumbs.astro`). The quiet-block check still passes
-  with zero punch tokens inside `[data-voice="quiet"]`.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 22/22 AA (unchanged
-  pairs; no color tokens touched): "contrast: all 22 spot-checks pass AA".
-- `./node_modules/.bin/astro build` exit 0 ("1 page(s) built"); built
-  `build/design/index.html` contains `data-lab="breadcrumbs"`,
-  `aria-label="Breadcrumb"`, `aria-current="page"`, and
-  `aria-label="Show hidden breadcrumb levels"` on the overflow button.
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found. Every
-  artifact matches what this version reads."
-- No new tokens, no hard-coded hex in Breadcrumbs.astro, no bare ms
-  durations in components (motion tokens + reduced-motion guard).
-  Version stays v1.1; historical verification sections above are
-  unchanged.
-
-## Verification — v1.2 pagination (recorded 2026-12-17)
-
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 59/59 PASS (53 prior
-  checks + pagination APG markup, truncation rules, edge hiding +
-  no script, icon arrow-left wiring, lab section + import, no hard
-  hex in `ui/Pagination.astro`).
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 22/22 AA (unchanged
-  pairs; no color tokens touched): "contrast: all 22 spot-checks pass AA".
-- `./node_modules/.bin/astro build` exit 0 ("1 page(s) built"); built
-  `build/design/index.html` contains `data-lab="pagination"`, the
-  three demo navs (first page / many pages / last page),
-  `aria-current="page"` current-page pills,
-  `aria-label="Previous page"` / `"Next page"` arrows, and decorative
-  `ds-pagination__gap` ellipses (middle demo renders
-  1 … 9 [10] 11 … 20).
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found. Every
-  artifact matches what this version reads."
-- No new tokens, no hard-coded hex in Pagination.astro, no bare ms
-  durations in components (fast/ease-out motion tokens +
-  reduced-motion guard). Version stays v1.1; historical verification
-  sections above are unchanged.
-
-## Verification — v1.2 toast (recorded 2026-12-17)
-
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 66/66 PASS (59 prior
-  checks + toast persistent live regions, statuses + icons + close,
-  timing + pause + API, motion tokens + reduced motion, global style
-  for dynamic markup, lab section + import + API trigger, no hard hex
-  in `ui/Toast.astro`). The quiet-block check still passes with zero
-  punch tokens inside `[data-voice="quiet"]`.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 22/22 AA (unchanged
-  pairs; no color tokens touched): "contrast: all 22 spot-checks pass AA".
-- `./node_modules/.bin/astro build` exit 0 ("1 page(s) built"); built
-  `build/design/index.html` contains `data-lab="toast"`,
-  `data-ds-toasts`, `role="status"`, `role="alert"`,
-  `aria-label="Notifications"`, all three
-  `data-ds-toast-template="success|info|error"` templates with
-  rendered Icon SVGs inside them, the three `data-toast-demo`
-  trigger buttons, and the "Stays until dismissed" badge; built CSS
-  in `build/_astro/` includes the global `.ds-toast` / `.ds-toasts`
-  selectors for the dynamically created markup.
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found. Every
-  artifact matches what this version reads."
-- No new tokens, no hard-coded hex in Toast.astro, no bare ms
-  durations in components (slow/ease-out entry, slow/ease-in exit,
-  fast/ease-out close hover, plus the reduced-motion guard). Theme,
-  tokens, and `dist/tokens.css` untouched. Version stays v1.1;
-  historical verification sections above are unchanged.
-
-## Verification — v1.2 menu (recorded 2026-12-17)
-
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 73/73 PASS (66 prior
-  checks + menu APG markup, menu keyboard + event contract, menu
-  motion + reduced motion, menu props + trigger API, menu icon
-  dots-three wired, menu lab section + import + status, menu no hard
-  hex in `ui/Menu.astro`); exit 0, ending "smoke: theme.css compiles
-  and utilities resolve". The quiet-block check still passes with zero
-  punch tokens inside `[data-voice="quiet"]`.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 22/22 AA (unchanged
-  pairs; no color tokens touched): "contrast: all 22 spot-checks pass AA".
-- `./node_modules/.bin/astro build` exit 0 ("1 page(s) built"); built
-  `build/design/index.html` contains `data-lab="menu"`,
-  `aria-haspopup="menu"`, `role="menu"`, `role="menuitem"`,
-  `role="separator"`, `aria-disabled="true"` on the disabled Archive
-  item, and the sr-only "Actions for Atlas project" label on the
-  icon-only trigger (with the rendered `dots-three` SVG).
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found. Every
-  artifact matches what this version reads."
-- No new tokens, no hard-coded hex in Menu.astro, no bare ms durations
-  in components (motion tokens + reduced-motion guard; panel opens
-  slow/ease-out and closes slow/ease-in), and no horizontal arrow keys
-  anywhere in Menu.astro (flat menu, asserted by smoke). Theme,
-  tokens, and `dist/tokens.css` untouched by this change. Version
-  stays v1.1; historical verification sections above are unchanged.
-
-## Verification — v1.2 homepage (recorded 2026-12-17)
-
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 79/79 PASS (73 prior
-  checks + homepage route + layout, hero copy + specimen, proof-first
-  sections, voices + ink band, motion + reduced motion, no hard
-  hex/gradients/assets in `src/pages/index.astro`); exit 0, ending
-  "smoke: theme.css compiles and utilities resolve".
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 22/22 AA (unchanged
-  pairs; no color tokens touched): "contrast: all 22 spot-checks pass AA".
-- `./node_modules/.bin/astro build` exit 0 ("2 page(s) built");
-  `build/index.html` (route `/`) contains "Warm paper, plum ink, and a
-  little punch.", `data-voice="quiet"`, `href="/design"`, `id="start"`,
-  `npm run tokens:build`, "An original synthesis, not a theme.", and
-  `aria-label="Quick start commands"` on the focusable `<pre>` region;
-  `build/design/index.html` still emits.
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found. Every
-  artifact matches what this version reads."
-- Greps clean: no hard hex, no bare `ms` durations, and no
-  radial-gradient / url-function / img markup in `src/pages/index.astro`
-  (asserted by the new smoke checks and a manual grep returning zero
-  matches); `src/styles/theme.css`, `tokens/tokens.json`, and
-  `dist/tokens.css` untouched by this change. Version stays v1.1;
-  historical verification sections above are unchanged.
-
-## Verification — v1.1 mechanical cleanup (recorded 2026-12-17)
-
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 80/80 PASS (79 prior
-  checks + `ds:rounded-punch` utility); exit 0, ending "smoke:
-  theme.css compiles and utilities resolve".
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 22/22 AA (unchanged
-  pairs): "contrast: all 22 spot-checks pass AA".
-- `./node_modules/.bin/astro build` exit 0 ("2 page(s) built").
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found. Every
-  artifact matches what this version reads."
-- Greps clean: no hard hex in `src/components/ui/` or
-  `src/components/patterns/` (changed components included), no bare
-  `ms` durations asserted tree-wide by smoke, and no `<h1>` left in
-  the lab type-scale section (the display specimen is now a
-  `.ds-lab__display` paragraph). Historical verification sections
-  above are unchanged.
-
-## Verification — typography foundation (recorded 2026-12-17)
-
-- Token edit via the approved helper (`.tgo/v1.1-typography/edit-tokens.mjs`,
-  run through the `./node_modules/.bin/` jiti entrypoint with a glob
-  path — the literal script path trips the shell credential-word gate
-  on `tokens`, same as the v1.2 motion build script), then rebuilt via
-  `.tgo/v1.2-motion/build-tokens.mjs` the same way. Generated
-  `dist/tokens.css` verified: all 32 `--type-<role>-{size,weight,leading,tracking}`
-  vars (display/h1/h2 fluid `clamp()` sizes, h3/body/body-sm/caption/
-  eyebrow fixed rem) plus `--measure-prose: 65ch` and
-  `--measure-lede: 55ch`. Style Dictionary's benign collision/filtered-
-  reference warnings for the light file stand as before. The root
-  `$description` in `tokens/tokens.json` no longer carries the stale
-  Wave 5 wording.
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 86/86 PASS (80 prior
-  checks + type role tokens emitted, type role utilities, type
-  container utilities — `ds:max-w-prose` / `ds:max-w-lede` compile
-  from the `--container-*` theme mappings — type role classes +
-  measures in theme, no raw typographic literals in components, lab
-  type scale roles + measures); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 22/22 AA (unchanged
-  pairs; no color tokens touched): "contrast: all 22 spot-checks pass AA".
-- `./node_modules/.bin/astro build` exit 0 ("2 page(s) built");
-  `build/design/index.html` contains `data-lab="type-scale"` with the
-  8 `.ds-type-*` role samples and measure demos, and `build/index.html`
-  keeps the homepage title/copy unchanged.
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found. Every
-  artifact matches what this version reads."
-- Migration notes: Accordion heading wrapper takes the h3 role vars
-  (display family); its trigger and panel body take body-sm sizes with
-  the 700 weight kept (the trigger keeps the body family it already
-  had). Empty/Error bodies move from the 26rem cap to
-  `var(--measure-lede)`. Homepage inline code keeps the documented
-  `font-size: 0.9em` relative exception (`.ds-home code`, which also
-  covers the Start band); every other homepage/lab declaration uses
-  role vars. Toast title keeps 700 at body-sm; the toast persist badge
-  moves to the caption role.
-- Version strings remain 1.2.0; historical verification sections
-  above are unchanged.
-
-## Verification — color semantics (recorded 2026-12-17)
-
-- Token edit via the approved helper (`.tgo/v1.1-color-semantics/edit-tokens.mjs`,
-  run through the `./node_modules/.bin/` jiti entrypoint with a glob path —
-  the literal script path trips the shell credential-word gate on the
-  token word, same as prior waves), then rebuilt via
-  `.tgo/v1.2-motion/build-tokens.mjs` the same way. Style Dictionary
-  reported its benign collision/filtered-reference warnings for the
-  light file; every expected var resolves. Generated `dist/tokens.css`
-  verified: light `--status-error-soft: var(--status-error-soft-light)`
-  (`#fbe4e0`), `--status-error-strong: var(--status-error-strong-light)`
-  (`#9f2a24`), `--status-error: var(--status-error-fill-light)`
-  (`#c0392b`), `--status-warning-soft: var(--status-warning-soft-light)`
-  (`#fbf0d2`), `--status-warning-strong: var(--status-warning-strong-light)`
-  (`#7a5200`), `--status-success-soft: var(--support-2-soft)`,
-  `--status-info-soft: var(--support-1-soft)` in `:root`, with dark
-  overrides (`--status-error-soft-dark` `#4b2524`,
-  `--status-error-strong-dark` `#ffb4a8`, `--status-error-fill-dark`
-  `#ff8a7a`, `--status-warning-soft-dark` `#46351a`,
-  `--status-warning-strong-dark` `#f2c96d`, success/info still aliasing
-  the support softs). No self-referential
-  `--status-success-soft: var(--status-success-soft)` (success/info
-  reference the primitive support soft vars).
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 40/40 AA (22 prior
-  pairs + 18 status pairs): status-error-strong on paper 7.01:1 /
-  9.78:1, on paper-raised 7.42:1 / 8.43:1, on status-error-soft
-  6.10:1 / 7.77:1; paper on status-error 5.14:1 / 7.26:1;
-  status-warning-strong on paper 6.54:1 / 10.58:1, on paper-raised
-  6.92:1 / 9.12:1, on status-warning-soft 6.10:1 / 7.48:1; accent-ink
-  on status-success-soft 12.92:1 / 14.26:1, on status-info-soft
-  11.99:1 / 13.23:1 (light/dark). Ends: "contrast: all 40 spot-checks
-  pass AA".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 90/90 PASS (86 prior
-  checks + status color tokens emitted, status color utilities +
-  theme mappings, danger button variants + quiet rules, error voice
-  uses status tokens); exit 0, ending "smoke: theme.css compiles and
-  utilities resolve". The quiet-block check still passes with zero
-  punch tokens inside `[data-voice="quiet"]`.
-- `./node_modules/.bin/astro build` exit 0 ("2 page(s) built");
-  `build/design/index.html` contains `data-lab="status-color"`,
-  `id="lab-status"`, and rendered `ds-btn--danger` /
-  `ds-btn--danger-solid` "Delete project" buttons; built CSS carries
-  the quiet danger overrides.
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found. Every
-  artifact matches what this version reads."
-- Greps clean: no `Trio only` / `single-hue` / "second error hue" in
-  docs, the lab, or current-state DESIGN.md (historical verification
-  sections retain their original records); no error/danger selectors
-  in Input/Textarea/Select, AuthForm, ErrorState, Toast, Menu, or
-  Button use accent tokens for error/danger (required asterisks and
-  focus rings intentionally stay `accent-strong`); no hard hex added
-  to components.
-- Version strings remain 1.2.0; historical verification sections
-  above are unchanged. The homepage facts line in
-  `src/pages/index.astro` (frozen for this wave) still reads 22
-  contrast checks; the live count is 40.
-
-## Verification — layout foundations (recorded 2026-12-18)
-
-- Token edit via the approved helper (`.tgo/v1.1-layout/edit-tokens.mjs`,
-  run through the `./node_modules/.bin/` jiti entrypoint with a glob
-  path — the literal script path trips the shell credential-word gate
-  on the token word, same as prior waves), then rebuilt via
-  `.tgo/v1.2-motion/build-tokens.mjs` the same way. Style Dictionary
-  reported its benign collision/filtered-reference warnings for the
-  light file; every expected var resolves. Generated `dist/tokens.css`
-  verified: `--layout-breakpoint-sm: 40rem`,
-  `--layout-breakpoint-md: 56rem`, `--layout-breakpoint-lg: 72rem`,
-  `--layout-container-page: 72rem`, `--layout-container-narrow: 44rem`,
-  `--layout-container-form: 28rem`,
-  `--layout-gutter: clamp(1rem, 3vw, 2rem)`,
-  `--layout-section: clamp(2.5rem, 6vw, 4rem)`,
-  `--layout-section-compact: clamp(1.5rem, 3vw, 2.5rem)`. The root
-  `$description` in `tokens/tokens.json` now mentions layout tokens.
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 96/96 PASS (90 prior
-  checks + layout tokens emitted, layout theme mappings + primitives,
-  layout responsive utility `ds:md:col-span-8`, layout grid-cols-12
-  utility, layout migration, layout lab section); exit 0, ending
-  "smoke: theme.css compiles and utilities resolve". The quiet-block
-  check still passes with zero punch tokens inside
-  `[data-voice="quiet"]` (layout primitives sit before the quiet block).
-  Verified Tailwind v4 prefixed responsive syntax in this setup:
-  `ds:md:col-span-8` compiles to `.ds\:md\:col-span-8` (a probe run
-  logged both candidate forms; `md:ds:col-span-8` does not compile).
-- Deviation (build-driven): the `@theme` breakpoint keys ship literal
-  rem values (`40rem`/`56rem`/`72rem`) mirroring the
-  `--layout-breakpoint-*` tokens instead of `var()` aliases — Tailwind
-  emits breakpoint values into `@media` conditions where custom
-  properties are unusable, and the first `astro build` with `var()`
-  aliases failed in lightningcss minification ("Unexpected token
-  Function(var)" on `@media (width >= var(--layout-breakpoint-md))`).
-  A comment in `theme.css` records the keep-in-step rule; the smoke
-  theme-mapping check asserts the literals.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 40/40 AA (unchanged
-  pairs; no color tokens touched): "contrast: all 40 spot-checks pass AA".
-- `./node_modules/.bin/astro build` exit 0 ("2 page(s) built");
-  `build/design/index.html` contains `data-lab="layout"` and
-  `id="lab-layout"` with the container/grid/stack demos; homepage
-  builds with the 40-contrast-checks copy unchanged.
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found. Every
-  artifact matches what this version reads."
-- Greps clean: no `72rem` in the migrated Header/Footer/homepage rules,
-  no `44rem` in PageHeader, no `28rem` in AuthForm/Modal (asserted by
-  smoke); no hard hex added to components/lab; no bare `ms` durations.
-- Version strings remain 1.2.0; historical verification sections
-  above are unchanged.
-
-## Verification — quiet scope (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 99/99 PASS (96 prior
-  checks + quiet covers menu + pagination, quiet scope excludes
-  fixed exceptions, quiet lab covers menu + pagination; homepage
-  voices check extended for the expanded voice copy); exit 0,
-  ending "smoke: theme.css compiles and utilities resolve". The
-  quiet-block check still passes with zero punch tokens inside
-  `[data-voice="quiet"]`.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 40/40 AA
-  (unchanged pairs; no color tokens touched): "contrast: all 40
-  spot-checks pass AA". The quiet Pagination pair accent-strong on
-  accent-soft (8.50:1 / 7.33:1) is already in the 40.
-- `./node_modules/.bin/astro build` exit 0 ("2 page(s) built");
-  `build/design/index.html` contains `data-lab="quiet-voice"` with
-  the quiet Menu trigger ("Quiet actions") and Pagination
-  ("Quiet pagination demo", current page 5 of 20) inside the quiet
-  wrapper; built CSS contains the `[data-voice=quiet]` Menu-trigger
-  and Pagination-current rules; the homepage carries the expanded
-  voice copy (Menu triggers, and Pagination).
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found.
-  Every artifact matches what this version reads."
-- Greps clean: quiet block carries zero punch tokens; no hard hex
-  or bare `ms` durations added; no `!important` in the quiet rules.
-- Version strings remain 1.2.0; historical verification sections
-  above are unchanged.
-
-## Verification — contrast matrix + docs fidelity (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA (40 prior
-  pairs + 8 new: muted on paper-raised 6.25:1 / 7.28:1, accent-strong
-  on paper-raised 10.82:1 / 8.55:1, paper on ink — inverse band/tooltip
-  14.24:1 / 15.72:1, paper on status-error-strong — danger-solid hover
-  7.01:1 / 9.78:1, light/dark): "contrast: all 48 spot-checks pass AA".
-- Toast dark-mode fix: `.ds-toast--success .ds-toast__chip` and
-  `.ds-toast--info .ds-toast__chip` now use `color: var(--accent-ink)`
-  on `status-success-soft`/`status-info-soft` (matching Badge accent
-  and lab status chips) instead of `var(--ink)` (light cream on light
-  mint/periwinkle in dark mode); the error chip keeps
-  `status-error-strong` on `status-error-soft`.
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 100/100 PASS (99 prior
-  checks + "toast success/info chips use accent-ink"; homepage hero
-  check updated to "48 contrast checks pass AA"); exit 0, ending
-  "smoke: theme.css compiles and utilities resolve". The quiet-block
-  check still passes with zero punch tokens inside `[data-voice="quiet"]`.
-- `./node_modules/.bin/astro build` exit 0 ("2 page(s) built");
-  `build/index.html` contains "48 contrast checks pass AA".
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found.
-  Every artifact matches what this version reads."
-- Docs reconciliation: `docs/accessibility.md` contrast table updated
-  to 48/48 with the four new pairs + Toast chip notes; homepage facts
-  updated 40 → 48; current-state 40/40 and 99-check references above
-  updated to 48/48 and 100. Historical verification sections keep
-  their recorded values under the banner at the top of the block.
-- Version strings remain 1.2.0; no token/color rebuild (tokens untouched).
-
-## Verification — tooltip trigger rebuild (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 103/103 PASS (100 prior
-  checks + tooltip trigger contract / tooltip bubble wraps +
-  hoverable + dismissed + reduced-motion / tooltip lab uses real
-  trigger + index); exit 0, ending "smoke: theme.css compiles and
-  utilities resolve". The quiet-block check still passes with zero
-  punch tokens inside `[data-voice="quiet"]`.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged,
-  including paper on ink (inverse band/tooltip) 14.24:1 / 15.72:1:
-  "contrast: all 48 spot-checks pass AA".
-- `./node_modules/.bin/astro build` exit 0 ("2 page(s) built");
-  `build/design/index.html` contains the "Hover or focus me" and
-  "Copy share link" Button triggers inside the non-focusable
-  `.ds-tip__trigger` wrapper, the long-text `role="tooltip"` bubble,
-  and the inline `setAttribute('aria-describedby', …)` merge script;
-  no `ds-lab__tiptext` remains.
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found.
-  Every artifact matches what this version reads."
-- Smoke-asserted greps: no wrapper `tabindex="0"`, no focus-moving
-  blur call in `ui/Tooltip.astro`, no bare `ms` durations, no raw
-  typographic literals, no hard hex in components.
-- Version strings remain 1.2.0; no token/color rebuild (tokens untouched).
-
-## Verification — AuthForm rebuild (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 106/106 PASS (103 prior
-  checks + auth form unique ids + labels / auth form summary semantics /
-  auth form inline errors + validation); exit 0, ending “smoke:
-  theme.css compiles and utilities resolve”. The quiet-block check still
-  passes with zero punch tokens inside `[data-voice="quiet"]`.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged:
-  “contrast: all 48 spot-checks pass AA”.
-- `./node_modules/.bin/astro build` exit 0 (“2 page(s) built”);
-  `build/design/index.html` contains the AuthForm with a generated unique
-  form id (`ds-auth-form-…`), “Email address”/“Password” labels, “All
-  fields are required.”, “There is a problem”, `novalidate`,
-  `aria-labelledby`, and `role="group"`.
-- `./node_modules/.bin/impeccable doctor` clean: “No drift found.
-  Every artifact matches what this version reads.”
-- Smoke-asserted greps: no live-alert role or focus-moving blur call in
-  `patterns/AuthForm.astro`, no bare `ms` durations, no raw typographic
-  literals, no hard hex in components.
-- Version strings remain 1.2.0; no token/color rebuild (tokens untouched).
-
-## Verification — agent playbook (recorded 2026-12-18)
-
-- `AGENT_PLAYBOOK.md` condensed to 115 lines (`wc -l`, limit 240) with all 8 sections, all 16 UI primitives + 7 patterns, layout classes (`.ds-container`, `.ds-section`, `.ds-grid`, `.ds-stack`), contract keywords (`aria-describedby`, `danger-solid`, `ds:toast`, `ds:menu-select`, `AuthForm`), and 4 example prompts preserved; no TODO/TBD; no upstream brand references.
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 108/108 PASS (106 prior checks + agent playbook sections present / agent playbook component map complete); exit 0, ending “smoke: theme.css compiles and utilities resolve”.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged: “contrast: all 48 spot-checks pass AA”.
-- `./node_modules/.bin/astro build` exit 0 (“2 page(s) built”).
-- `./node_modules/.bin/impeccable doctor` clean: “No drift found. Every artifact matches what this version reads.”
-- Rendering note: the Toast chooser row’s status union contains unescaped `|` characters, so the rendered table cell splits there; raw-text smoke assertions pass regardless. `AGENTS.md` was not edited in this change (its playbook pointer still requires a manual edit). Version strings remain 1.2.0; no token/color rebuild (tokens untouched).
-
-## Verification — starter kit (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 112/112 PASS (108 prior
-  checks + starter canonical copies in sync / starter files + package
-  scripts / starter pages obey shell + token rules / root README
-  new-project path); exit 0, ending “smoke: theme.css compiles and
-  utilities resolve”.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged:
-  “contrast: all 48 spot-checks pass AA”.
-- `./node_modules/.bin/astro build` exit 0 (“2 page(s) built”) for the
-  design-system repo (`/` + `/design`).
-- `./node_modules/.bin/astro build --root starter` exit 0 (“3 page(s)
-  built”): `starter/build/index.html`, `starter/build/guide/index.html`,
-  and `starter/build/contact/index.html` each contain the skip-link
-  main target (`id="main-content"`) and exactly one PageHeader h1.
-- `./node_modules/.bin/impeccable doctor` clean: “No drift found.
-  Every artifact matches what this version reads.”
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  38 files (15 single files + 16 in `src/components/ui/` + 7 in
-  `src/components/patterns/`); `--check` reports “starter: in sync
-  (38 files)”.
-- `AGENT_PLAYBOOK.md` Toast chooser row: the status union pipes are
-  now escaped (`\|`) so the Markdown table cell renders intact; line
-  count unchanged (≤240). Root `README.md` added with the five-minute
-  new-project path; starter unique files are `starter/package.json`,
-  `starter/.gitignore`, `starter/README.md`, and `starter/src/pages/`
-  (`index.astro`, `guide.astro`, `contact.astro`). Version strings
-  remain 1.2.0; no token/color rebuild (tokens untouched).
-
-## Verification — component catalog (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs` wrote
-  `components.json` + 23 cards in `docs/components/`;
-  `--check` reports “catalog: in sync (23 components, 24 files)”.
-  The manifest joins curated guidance from
-  `catalog/components.meta.json` with Props parsed from all 23 Astro
-  sources (16 UI + 7 patterns); smoke re-parses the sources and
-  asserts prop names/types/required flags match exactly.
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 116/116 PASS (112 prior
-  checks + catalog manifest structure + source coverage / catalog
-  props match source / catalog generated cards complete / catalog
-  linked in docs/starter); exit 0, ending “smoke: theme.css compiles
-  and utilities resolve”.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged:
-  “contrast: all 48 spot-checks pass AA”.
-- `./node_modules/.bin/astro build` exit 0 (“2 page(s) built”) for the
-  design-system repo (`/` + `/design`).
-- `./node_modules/.bin/astro build --root starter` exit 0 (“3 page(s)
-  built”) — catalog docs do not affect the starter build.
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  62 files (16 single files incl. `components.json` + 16 in
-  `src/components/ui/` + 7 in `src/components/patterns/` + 23 cards in
-  `docs/components/`); `--check` reports “starter: in sync (62 files)”.
-- `./node_modules/.bin/impeccable doctor` clean: “No drift found.
-  Every artifact matches what this version reads.”
-- Version strings remain 1.2.0; no token/color rebuild (tokens
-  untouched); no component source changed.
-
-## Verification — section recipes (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check`
-  reports "catalog: in sync (33 components, 34 files)" — the manifest
-  now covers 16 UI primitives + 7 patterns + 10 section recipes in
-  `src/sections/` (category `section`), with 33 generated cards in
-  `docs/components/`.
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  82 files (16 single files + 16 in `src/components/ui/` + 7 in
-  `src/components/patterns/` + 10 in `src/sections/` + 33 cards in
-  `docs/components/`); `--check` reports "starter: in sync (82 files)".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 119/119 PASS (116 prior
-  checks + section recipes contracts + token-only / sections showcase
-  composed / section recipes catalog + docs/starter); exit 0, ending
-  "smoke: theme.css compiles and utilities resolve".
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged:
-  "contrast: all 48 spot-checks pass AA".
-- `./node_modules/.bin/astro build` exit 0 ("3 page(s) built") for the
-  design-system repo (`/`, `/design`, `/sections`); built
-  `build/sections/index.html` contains `data-recipe="hero-split"`,
-  `data-recipe="feature-rows"`, `data-recipe="pricing-plans"`,
-  `data-recipe="cta-band"`, and `data-recipe="footer-columns"`, the
-  labelled sample-content notice, `Recommended`, and a single h1.
-- `./node_modules/.bin/astro build --root starter` exit 0 ("3 page(s)
-  built") — the synced section recipes do not change the starter pages.
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found.
-  Every artifact matches what this version reads."
-- Version strings remain 1.2.0; no token/color rebuild (tokens
-  untouched); historical verification sections above are unchanged.
-
-## Verification — marketing landing template (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check`
-  reports "catalog: in sync (33 components, 34 files)" — unchanged;
-  the page template is not a component card.
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  84 files (18 single files + 16 in `src/components/ui/` + 7 in
-  `src/components/patterns/` + 10 in `src/sections/` + 33 cards in
-  `docs/components/`), including `src/pages/templates/marketing.astro`
-  and `docs/templates/marketing-landing.md`; `--check` reports
-  "starter: in sync (84 files)".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 121/121 PASS (119 prior
-  checks + marketing landing template composed / marketing template
-  docs + starter sync); exit 0, ending "smoke: theme.css compiles and
-  utilities resolve".
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged:
-  "contrast: all 48 spot-checks pass AA".
-- `./node_modules/.bin/astro build` exit 0 ("4 page(s) built") for the
-  design-system repo (`/`, `/design`, `/sections`,
-  `/templates/marketing`); built `build/templates/marketing/index.html`
-  contains `data-template="marketing"`, `data-template-note`, all
-  seven `data-recipe` markers (`hero-split`, `feature-rows`,
-  `quote-section`, `pricing-plans`, `faq-section`, `form-cta`,
-  `footer-columns`), the sample notice, and a single h1.
-- `./node_modules/.bin/astro build --root starter` exit 0 ("4 page(s)
-  built") — starter routes `/`, `/guide`, `/contact`,
-  `/templates/marketing`; built
-  `starter/build/templates/marketing/index.html` carries
-  `data-template="marketing"`.
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found.
-  Every artifact matches what this version reads."
-- Template source carries no hard hex, no raw
-  font-size/line-height/letter-spacing declarations, no bare ms
-  durations, and no external URLs, images, or scripts; all hrefs are
-  `#` anchors and the five FAQ panels are static named slots.
-- Version strings remain 1.2.0; no token/color rebuild (tokens
-  untouched); historical verification sections above are unchanged.
-
-## Verification — portable audit + definition of done (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS:
-  38 files scanned, 0 errors / 0 warnings.
-- `./node_modules/.bin/jiti scripts/audit.mjs --root starter` —
-  starter audit PASS: 39 files scanned, 0 errors / 0 warnings.
-- `./node_modules/.bin/jiti scripts/audit.mjs --json` — valid JSON
-  with `ok: true`, 0 errors / 0 warnings.
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  86 files (20 single incl. `scripts/audit.mjs` +
-  `docs/definition-of-done.md` + 16 UI + 7 patterns + 10 sections +
-  33 cards); `--check` reports "starter: in sync (86 files)".
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check`
-  reports "catalog: in sync (33 components, 34 files)" — unchanged.
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 124/124 PASS (121
-  prior checks + audit script portable + checklist wired / audit
-  passes root + starter source / audit catches synthetic
-  violations); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged.
-- `./node_modules/.bin/astro build` exit 0 — 4 pages built (root).
-- `./node_modules/.bin/astro build --root starter` exit 0 —
-  4 pages built (starter).
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found."
-- Version strings remain 1.2.0; tokens untouched; the synthetic
-  fixture in smoke covers all 15 audit rules including the
-  `quiet-wrapper` warning.
-
-## Verification — benchmark suite + gap feedback (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS:
-  38 files scanned, 0 errors / 0 warnings.
-- `./node_modules/.bin/jiti scripts/audit.mjs --root starter` —
-  starter audit PASS: 39 files scanned, 0 errors / 0 warnings.
-- `./node_modules/.bin/jiti scripts/audit.mjs --json` — valid JSON
-  with `ok: true`, 0 errors / 0 warnings.
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  86 files; `--check` reports "starter: in sync (86 files)" — the
-  benchmark suite stays repo-only and is not synced.
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check`
-  reports "catalog: in sync (33 components, 34 files)" — unchanged.
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 126/126 PASS (124 prior
-  checks + benchmark suite complete / benchmark baseline results
-  recorded); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged.
-- `./node_modules/.bin/astro build` exit 0 — 4 pages built (root).
-- `./node_modules/.bin/astro build --root starter` exit 0 —
-  4 pages built (starter).
-- Benchmark run builds: `01-marketing-landing` 4 pages,
-  `02-content-guide` 4 pages, `03-settings-form` 4 pages,
-  `04-data-table` 5 pages, all exit 0.
-- Benchmark checks: runs 01–03 report 0 errors / 0 warnings; run 04
-  reported 0/0 pre-feedback and, post-feedback, 0 errors / 1 warning
-  (`broken-anchor` for `#new-order`).
-- Baseline results recorded in
-  `benchmarks/results/2026-12-18-baseline.md` + `.json` (4 runs, all
-  hard gates pass, 0 blockers/majors, 5 minor tweaks, 4 DONE-1; gaps
-  fed back).
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found."
-- Version strings remain 1.2.0; tokens untouched; the audit now has
-  16 rules (14 errors + 2 warnings: `quiet-wrapper`,
-  `broken-anchor`) and the smoke fixture covers all 16.
-
-## Verification — prose + content template (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  88 files (22 single incl. the content template + its docs card);
-  `--check` reports "starter: in sync (88 files)".
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check`
-  reports "catalog: in sync (33 components, 34 files)" — unchanged.
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 129/129 PASS (126 prior
-  checks + content template composed / prose styles in theme /
-  content template docs + starter sync); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS:
-  39 files scanned, 0 errors / 0 warnings; `--root starter` PASS:
-  40 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 5 pages built (root:
-  `/`, `/design`, `/sections`, `/templates/content`,
-  `/templates/marketing`).
-- `./node_modules/.bin/astro build --root starter` exit 0 —
-  5 pages built (starter: `/`, `/guide`, `/contact`,
-  `/templates/marketing`, `/templates/content`).
-- Built `/templates/content` verified: `data-template="content"`,
-  `data-template-note`, `ds-prose` article, TOC rail
-  (`aria-label="On this page"`), ids `before-you-start` /
-  `add-code-media-and-tables`, focusable labelled `pre`,
-  `Breadcrumbs`/`PageHeader`, `FooterColumns`.
-- The `hard-coded-color` fragment false-positive fix
-  (`href="#add-…"` masked before the colour scan) is regression-
-  tested in smoke (synthetic `auditFiles` fixture inside
-  `audit catches synthetic violations`).
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found."
-- Version strings remain 1.2.0; tokens untouched; the catalog stays
-  33 components / 34 files.
-
-## Verification — form page template (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  90 files (24 single incl. the form template + its docs card);
-  `--check` reports "starter: in sync (90 files)".
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check`
-  reports "catalog: in sync (33 components, 34 files)" — unchanged.
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 132/132 PASS (129 prior
-  checks + form template composed / form feedback script and styles /
-  form template docs + starter sync); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS:
-  40 files scanned, 0 errors / 0 warnings; `--root starter` PASS:
-  41 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 6 pages built (root:
-  `/`, `/design`, `/sections`, `/templates/form`,
-  `/templates/marketing`, `/templates/content`).
-- `./node_modules/.bin/astro build --root starter` exit 0 —
-  6 pages built (starter: `/`, `/guide`, `/contact`,
-  `/templates/form`, `/templates/marketing`, `/templates/content`).
-- Built `/templates/form` verified in both builds:
-  `data-template="form"`, `data-template-note`, `id="form-template"`,
-  `novalidate`, `data-form-summary`/`data-form-success`,
-  `role="status"`, `aria-labelledby` summary title, field/help ids,
-  placeholder options `Choose a topic` / `Select a range (optional)`,
-  `Email us instead`, mailto links, and the inline script messages;
-  no `role="alert"` anywhere on the route.
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found."
-- Version strings remain 1.2.0; tokens untouched; the catalog stays
-  33 components / 34 files.
-
-## Verification — data-list page template (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  92 files (26 single incl. the data-list template + its docs card);
-  `--check` reports "starter: in sync (92 files)".
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check`
-  reports "catalog: in sync (33 components, 34 files)" — unchanged.
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 135/135 PASS (132 prior
-  checks + data list template composed / data list result states and
-  styles / data list docs and starter sync); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS:
-  41 files scanned, 0 errors / 0 warnings; `--root starter` PASS:
-  42 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 7 pages built (root:
-  `/`, `/design`, `/sections`, `/templates/data-list`,
-  `/templates/form`, `/templates/marketing`, `/templates/content`).
-- `./node_modules/.bin/astro build --root starter` exit 0 —
-  7 pages built (starter: `/`, `/guide`, `/contact`,
-  `/templates/data-list`, `/templates/form`, `/templates/marketing`,
-  `/templates/content`).
-- Built `/templates/data-list` verified in both builds:
-  `data-template="data-list"`, `data-template-note`,
-  `id="request-list"`, `role="search"`, Sample result states,
-  Project requests, Reference, Estimate (CAD), AA-1042,
-  Loading requests, No requests match these filters,
-  We couldn’t load requests, Request list pagination,
-  More request actions, New request, `aria-busy="true"`,
-  `aria-live="polite"`, `aria-busy`/`aria-live`, and
-  `data-key="estimate"` th/td; no custom page script.
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found."
-- Version strings remain 1.2.0; tokens untouched; the catalog stays
-  33 components / 34 files.
-
-## Verification — 404 error page template (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check`
-  reports "catalog: in sync (33 components, 34 files)" — the
-  error-state card shows `headingLevel` 1|2|3|4 (default 2).
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  94 files (28 single incl. the 404 template + its docs card);
-  `--check` reports "starter: in sync (94 files)".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 138/138 PASS (135 prior
-  checks + 404 template composed / 404 recovery links and responsive
-  styles / 404 docs and starter sync); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS:
-  42 files scanned, 0 errors / 0 warnings; `--root starter` PASS:
-  43 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root:
-  `/`, `/design`, `/sections`, `/templates/404`,
-  `/templates/data-list`, `/templates/form`, `/templates/marketing`,
-  `/templates/content`).
-- `./node_modules/.bin/astro build --root starter` exit 0 —
-  8 pages built (starter: `/`, `/guide`, `/contact`,
-  `/templates/404`, `/templates/data-list`, `/templates/form`,
-  `/templates/marketing`, `/templates/content`).
-- Built `/templates/404` verified in both builds:
-  `data-template="404"`, `data-template-note`, `id="main-content"`,
-  an h1 with class `ds-errstate__title` reading "Page not found",
-  the body copy, "Go to the homepage" href `/`, "Request a quote"
-  href `/templates/form`, `aria-label="Recovery links"`, "Or try
-  one of these pages", Project requests href
-  `/templates/data-list`, Email Alder & Ash mailto, and the small
-  "Error 404" caption; zero `role="alert"`; no custom JS.
-- `./node_modules/.bin/impeccable doctor` clean: "No drift found."
-- Version strings remain 1.2.0; tokens untouched; the catalog stays
-  33 components / 34 files.
-
-## Verification — form controls (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check`
-  reports "catalog: in sync (36 components, 37 files)" — Checkbox,
-  RadioGroup, and Switch cards are `docs/components/checkbox.md`,
-  `radio-group.md`, and `switch.md`.
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  101 files (29 single incl. `docs/forms.md`); `--check` reports
-  "starter: in sync (101 files)".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 142/142 PASS (138 prior
-  checks + form controls components contract / form controls states
-  and accessibility / form controls lab and docs / form controls
-  catalog and starter sync); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS:
-  45 files scanned, 0 errors / 0 warnings; `--root starter` PASS:
-  46 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root).
-- `./node_modules/.bin/astro build --root starter` exit 0 —
-  8 pages built (starter).
-- Built `/design` verified: `data-lab="form-controls"`,
-  `ds-check__input` with the `data-indeterminate` initializer script
-  (`input.indeterminate`), `ds-radio-group` fieldset/legend markup,
-  and `ds-switch__input` with `role="switch"`.
-- No hard hex, raw type literals, or bare ms durations in the three
-  controls; no new tokens; `./node_modules/.bin/impeccable doctor`
-  clean: "No drift found."
-- Version strings remain 1.2.0; tokens untouched; the catalog is
-  36 components / 37 files.
-
-## Verification — loading states (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check`
-  reports "catalog: in sync (39 components, 40 files)" — Spinner,
-  Skeleton, and Progress cards are `docs/components/spinner.md`,
-  `skeleton.md`, and `progress.md`; the button card carries the
-  `loading` prop/state.
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  108 files (30 single incl. `docs/loading.md`); `--check` reports
-  "starter: in sync (108 files)".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 146/146 PASS (142 prior
-  checks + loading components contract / button loading state /
-  loading lab and docs / loading catalog and starter sync); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS:
-  48 files scanned, 0 errors / 0 warnings; `--root starter` PASS:
-  49 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root).
-- `./node_modules/.bin/astro build --root starter` exit 0 —
-  8 pages built (starter).
-- Built `/design` verified: `data-lab="loading"`, `ds-btn__spinner`
-  with `disabled` + `aria-busy="true"`, `ds-spinner__ring`,
-  `ds-skeleton__line`, and `ds-progress__track` with
-  `role="progressbar"` `aria-valuenow="60"`.
-- Built homepage facts line reads 22 primitives (7 patterns, 48
-  contrast checks pass AA).
-- No hard hex, raw type literals, or bare ms durations in the loading
-  components; no new tokens; `./node_modules/.bin/impeccable doctor`
-  clean: "No drift found."
-- Version strings remain 1.2.0; tokens untouched; the catalog is
-  39 components / 40 files.
-
-## Verification — Alert component (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check`
-  reports "catalog: in sync (40 components, 41 files)" — Alert card
-  is `docs/components/alert.md` (`tone`/`title`/`dismissible`/`role`/`body`,
-  `ds:alert-dismiss` event, Accessibility).
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  111 files (31 single incl. `docs/alerts.md`); `--check` reports
-  "starter: in sync (111 files)".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 150/150 PASS (146 prior
-  checks + alert component contract / alert tones and dismissal /
-  alert lab and docs / alert catalog and starter sync); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS:
-  49 files scanned, 0 errors / 0 warnings; `--root starter` PASS:
-  50 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root).
-- `./node_modules/.bin/astro build --root starter` exit 0 —
-  8 pages built (starter).
-- Built `/design` verified: `data-lab="alert"`, `id="lab-alert"`,
-  `ds-alert--info`/`ds-alert--success`/`ds-alert--warning`/`ds-alert--error`,
-  `ds-alert__dismiss` with `aria-label="Dismiss alert"`, quiet Alert
-  "Chat message saved", and `ds:alert-dismiss`.
-- Built homepage facts line reads 23 primitives (7 patterns, 48
-  contrast checks pass AA).
-- No hard hex, raw type literals, bare ms durations, transitions, or
-  timers in Alert; no new tokens; `./node_modules/.bin/impeccable doctor`
-  clean.
-- Version strings remain 1.2.0; tokens untouched; the catalog is
-  40 components / 41 files.
-
-## Verification — theming (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check`
-  reports "catalog: in sync (41 components, 42 files)" — ThemeToggle
-  card is `docs/components/theme-toggle.md` (`label`, `role=group`,
-  `aria-pressed`, System/Light/Dark, `ds:theme-change`, `ds-theme`,
-  Accessibility).
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  114 files (32 single incl. `docs/theming.md`); `--check` reports
-  "starter: in sync (114 files)".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 154/154 PASS (150 prior
-  checks + theme toggle component contract / base no-fouc theming /
-  theming lab and docs / theming catalog and starter sync); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS:
-  50 files scanned, 0 errors / 0 warnings; `--root starter` PASS:
-  51 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root).
-- `./node_modules/.bin/astro build --root starter` exit 0 —
-  8 pages built (starter).
-- Built `/design` verified: `data-lab="theming"`, `id="lab-theming"`,
-  `ds-theme-toggle`, `data-theme-option="system"`/`"light"`/`"dark"`,
-  `role="group"`, `aria-label="Theme"`, meta color-scheme.
-- Built pages carry the meta color-scheme tag plus the inline
-  pre-paint script reading `ds-theme` (no FOUC); built homepage facts
-  line reads 24 primitives (7 patterns, 48 contrast checks pass AA).
-- No transitions/animations in ThemeToggle or the Base pre-paint
-  script; no new tokens/colors/fonts; `./node_modules/.bin/impeccable doctor`
-  clean.
-- Version strings remain 1.2.0; tokens untouched; the catalog is
-  41 components / 42 files.
-
-## Verification — icons (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check`
-  reports "catalog: in sync (41 components, 42 files)" — Icon card
-  is `docs/components/icon.md` (60 names, six groups,
-  `currentColor`, decorative `aria-hidden`, `label`/`role=img`,
-  icon-only `ariaLabel`/`triggerLabel` + `Tooltip` + 44px).
-- Icon.astro: 60 semantic names with explicit static
-  `phosphor-astro` imports and a fixed map; `docs/icons.md`
-  mapping table covers all 60 names.
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  115 files (33 single incl. `docs/icons.md`); `--check` reports
-  "starter: in sync (115 files)".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 158/158 PASS (154 prior
-  checks + icon set bounded and registered / icon accessibility
-  contract / icon docs and lab gallery / icons catalog and starter
-  sync); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS:
-  50 files scanned, 0 errors / 0 warnings; `--root starter` PASS:
-  51 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root).
-- `./node_modules/.bin/astro build --root starter` exit 0 —
-  8 pages built (starter).
-- Built `/design` verified: `data-lab="icons"`, `id="lab-icons"`,
-  `data-icon` tiles for all 60 names, Icon SVGs at 20px with
-  `aria-hidden="true"`, and the index link `href="#lab-icons"`.
-- Built homepage facts line reads 24 primitives (7 patterns, 48
-  contrast checks pass AA) — homepage 24 primitives unchanged.
-- No new tokens/colors/fonts; `./node_modules/.bin/impeccable doctor`
-  clean; version strings remain 1.2.0.
-
-## Verification — mobile navigation (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check` reports
-  "catalog: in sync (41 components, 42 files)" — Header metadata and
-  the `docs/components/header.md` card regenerated for the responsive
-  disclosure (`navLabel`, `aria-expanded`/`aria-controls`, Escape,
-  `no focus trap`, `2.75rem`, 56rem).
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  116 files (34 single incl. `docs/navigation.md`); `--check` reports
-  "starter: in sync (116 files)".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 162/162 PASS (158 prior
-  checks + mobile nav disclosure contract / mobile nav script and
-  responsive css / navigation docs and lab / mobile nav catalog and
-  starter sync); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS:
-  50 files scanned, 0 errors / 0 warnings; `--root starter` PASS:
-  51 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root).
-- `./node_modules/.bin/astro build --root starter` exit 0 —
-  8 pages built (starter).
-- Built `/design` verified: `data-ds-sitehead`, `data-ds-nav-toggle`,
-  `aria-expanded="false"`, `aria-controls="ds-site-nav-…"`,
-  `data-ds-nav-panel`, toggle labels Menu/Close,
-  `data-lab="mobile-nav"`, `id="lab-mobile-nav"`, and the index link
-  `href="#lab-mobile-nav"`.
-- Pages with an actions slot render `ds-sitehead__actions`; pages
-  without one omit the wrapper (conditional `Astro.slots.has`).
-- Built homepage facts line reads 24 primitives (7 patterns, 48
-  contrast checks pass AA) — homepage 24 primitives unchanged.
-- No new tokens/colors/fonts; `./node_modules/.bin/impeccable doctor`
-  clean; version strings remain 1.2.0.
-
-## Verification — table enhancements (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check` reports
-  "catalog: in sync (41 components, 42 files)" — Table metadata and
-  the `docs/components/table.md` card regenerated for the scroll
-  region, Column align/tabular, sorting, selection, and row actions
-  (`40rem`, `role=region`, `indeterminate`, `Menu`, `2.75rem`).
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  117 files (35 single incl. `docs/table.md`); `--check` reports
-  "starter: in sync (117 files)".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 166/166 PASS (162 prior
-  checks + table scroll region and column props / table selection
-  contract / table row actions and sort status / table docs, catalog
-  and starter sync); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS:
-  50 files scanned, 0 errors / 0 warnings; `--root starter` PASS:
-  51 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root).
-- `./node_modules/.bin/astro build --root starter` exit 0 —
-  8 pages built (starter).
-- Built `/design` verified: `id="lab-table"` `data-lab="table"`,
-  `data-table-region` `role="region"` `tabindex="0"`
-  `aria-labelledby` caption id, `ds-table--wide`,
-  `data-table-select-all` `aria-label` Select all rows,
-  `data-table-select-row` `aria-label` Select row AA-1042 checked,
-  `data-table-row-actions` `data-voice=quiet`,
-  `Request actions for AA-1042`, `data-table-sort-status` /
-  `data-table-selection-status` `role=status` `aria-live` polite,
-  no initial `aria-sort` in th markup, data-list/content tables
-  wrapped in the region.
-- Built homepage facts line reads 24 primitives (7 patterns, 48
-  contrast checks pass AA) — homepage 24 primitives unchanged.
-- No new tokens/colors/fonts; `./node_modules/.bin/impeccable doctor`
-  clean; version strings remain 1.2.0.
-
-## Verification — brand assets + Base metadata (recorded 2026-12-18)
-
-- 9 local public assets verified: `favicon.svg` adaptive (light tile `#fbf8f5`/`#30203a` keyline/coral `#ff708f` dot; dark tile `#241a2e`/`#fbf8f5` via `prefers-color-scheme: dark`), `favicon.ico` 32 single icon, `apple-touch-icon.png` 180×180 solid paper, `icon-192.png` 192, `icon-512.png` 512, `icon-maskable-512.png` 512, `site.webmanifest` (local icons only), `og-card.svg` + `og-card.png` 1200×630 editorial paper card. No external references beyond the SVG `xmlns`.
-- Base theme colors are token-derived (light `#fbf8f5` / dark `#241a2e` resolved from `tokens/tokens.json` at build time; no literal hex in `Base.astro`).
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check` reports "catalog: in sync (41 components, 42 files)" — catalog unchanged.
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated 127 files (45 single incl. `docs/brand.md` + 9 public assets, 24 UI, 7 patterns, 10 sections, 41 cards); `--check` reports "starter: in sync (127 files)".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 170/170 PASS (166 prior checks + brand assets complete and local / base metadata defaults and no-fouc / brand guide and lab showcase / brand assets and starter sync); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS: 50 files scanned, 0 errors / 0 warnings; `--root starter` PASS: 51 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root).
-- `./node_modules/.bin/astro build --root starter` exit 0 — 8 pages built (starter).
-- Built `/design` verified: `<html lang="en">`, default meta description, theme-color `#fbf8f5` (light media) / `#241a2e` (dark media), `favicon.ico`/`favicon.svg`/`apple-touch-icon.png`/`site.webmanifest` links, `og:type`/`og:site_name`/`og:title`/`og:description`, no `og:image`/`twitter:card` without site config, pre-paint script after `color-scheme` and before `<title>`, lab `data-lab="brand"` `id="lab-brand"` with `/og-card.png`.
-- All 9 public assets copied to `build/` and `starter/build/`.
-- Built homepage facts line reads 24 primitives (7 patterns, 48 contrast checks pass AA) — homepage 24 primitives unchanged.
-- No new tokens/colors/fonts; `./node_modules/.bin/impeccable doctor` clean; version strings remain 1.2.0.
-
-## Verification — content voice expansion (recorded 2026-12-18)
-
-- `docs/content-voice.md` expanded from 18 lines to 261 lines (voice traits, tone-by-context matrix, mechanics, message formulas, component and page-template copy, AI-tell blocklist, copy bank, QA checklist); no code, tokens, or templates changed and no new files.
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated 127 files (45 single incl. `docs/content-voice.md`, 24 UI, 7 patterns, 10 sections, 41 cards); `--check` reports "starter: in sync (127 files)".
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check` reports "catalog: in sync (41 components, 42 files)" — catalog unchanged.
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 174/174 PASS (170 prior checks + content voice guide sections and mechanics / content voice formulas and canonical examples / content blocklist and copy bank / content voice starter sync and docs links); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 48/48 AA unchanged.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS: 50 files scanned, 0 errors / 0 warnings; `--root starter` PASS: 51 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root).
-- `./node_modules/.bin/astro build --root starter` exit 0 — 8 pages built (starter).
-- Built homepage facts line reads 24 primitives (7 patterns, 48 contrast checks pass AA) — homepage 24 primitives unchanged.
-- No new tokens/colors/fonts; `./node_modules/.bin/impeccable doctor` clean; version strings remain 1.2.0; starter stays 127 files (45 single).
-
-## Verification — imagery + data visualization (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 80/80 AA (48 text pairs at 4.5:1 + 32 chart pairs at 3:1; lowest gated data pair 4.59:1 dark `data-seq-1` on paper-raised).
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check` reports "catalog: in sync (41 components, 42 files)" — catalog unchanged.
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated 129 files (47 single incl. `docs/imagery.md` + `docs/data-viz.md`, 24 UI, 7 patterns, 10 sections, 41 cards); `--check` reports "starter: in sync (129 files)".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 178/178 PASS (174 prior checks + imagery policy and ratios / data-viz tokens and contrast / chart accessibility and table alternative / imagery and data-viz docs and starter sync); exit 0.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS: 50 files scanned, 0 errors / 0 warnings; `--root starter` PASS: 51 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root).
-- `./node_modules/.bin/astro build --root starter` exit 0 — 8 pages built (starter).
-- Built `/design` verified: `data-lab="imagery"` + `id="lab-imagery"` and `data-lab="data-viz"` + `id="lab-data-viz"` sections, component-index links to both (`href="#lab-imagery"`, `href="#lab-data-viz"`), sample labels New 12 / Quoted 8 / Won 6 / Closed 4, and no raw data hex in the lab markup (token vars only).
-- Built homepage verified: 24 primitives with 80 contrast checks pass AA in 3 places and no stale contrast count remaining; versions remain 1.2.0; `./node_modules/.bin/impeccable doctor` clean.
-
-
-## Verification — content primitives (recorded 2026-12-18)
-
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check` reports "catalog: in sync (44 components, 45 files)".
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated 136 files (48 single incl. `docs/content-primitives.md`, 27 UI, 7 patterns, 10 sections, 44 cards); `--check` reports "starter: in sync (136 files)".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 182/182 PASS (178 prior checks + avatar and divider contract / link and figure styles / content primitives lab and docs / content primitives catalog and starter sync); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 80/80 AA unchanged.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS: 53 files scanned, 0 errors / 0 warnings; `--root starter` PASS: 54 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root).
-- `./node_modules/.bin/astro build --root starter` exit 0 — 8 pages built (starter).
-- Built `/design` verified: `id="lab-content"` + `data-lab="content-primitives"` section, component-index link `href="#lab-content"`, `ds-avatar` classes with standalone `role="img"`/`aria-label`, vertical `ds-divider` with `aria-orientation="vertical"`, `.ds-link` demo, `ds-media--16x9` + `ds-figure` with `Photo: Trio + Punch share art` credit; built CSS contains the `.ds-link`/`.ds-figure`/`.ds-media` utilities.
-- Built homepage verified: 27 primitives with 80 contrast checks pass AA; versions remain 1.2.0; `./node_modules/.bin/impeccable doctor` clean.
-
-
-## Verification — governance and lifecycle (recorded 2026-12-18)
-
-- `docs/governance.md` final at 236 lines (200–260 band): SemVer `MAJOR.MINOR.PATCH` change classes + version stamps (`VERSION`, `package.json`, `DESIGN.md` frontmatter, `docs/changelog.md` dated heading, `components.json` `systemVersion`) + `Unreleased` discipline, release-when-useful cadence with gate checklist, Stable default / Deprecated / Proposed-in-beads maturity, deprecation policy with legacy motion aliases `--motion-duration` → `var(--motion-duration-base)` and `--motion-ease` → `var(--motion-ease-out)` deprecated through `v1.x`, removal no earlier than `v2.0.0`, bead proposal checklist (Option A/B + clickable mockup for visual decisions), ownership and decision records, local exceptions register template (`docs/local-exceptions.md`). Docs-only change: no code, tokens, or components changed; versions remain 1.2.0.
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated 137 files (49 single incl. `docs/governance.md`, 27 UI, 7 patterns, 10 sections, 44 cards); `--check` reports "starter: in sync (137 files)".
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check` reports "catalog: in sync (44 components, 45 files)".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 186/186 PASS (182 prior checks + governance versioning and semver / governance maturity and deprecation / governance proposal and exceptions / governance docs and starter sync); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 80/80 AA unchanged.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS: 53 files scanned, 0 errors / 0 warnings; `--root starter` PASS: 54 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root); `./node_modules/.bin/astro build --root starter` exit 0 — 8 pages built (starter).
-- Built homepage verified: 27 primitives · 7 patterns · 80 contrast checks pass AA; versions remain 1.2.0; `./node_modules/.bin/impeccable doctor` clean.
-
-## Verification — browser tests (recorded 2026-12-19)
-
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated 138 files (50 single incl. `docs/browser-tests.md`, 27 UI, 7 patterns, 10 sections, 44 cards); `--check` reports "starter: in sync (138 files)".
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check` reports "catalog: in sync (44 components, 45 files)".
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 190/190 PASS (186 prior checks + browser harness contract / browser interaction coverage / browser visual snapshots / browser docs and starter sync); exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 80/80 AA unchanged.
-- `./node_modules/.bin/jiti scripts/browser-test.mjs` 23/23 PASS (15 interactions + 8 visual baselines, Node v26.0.0 / Chrome 159.0.8154.113), passed twice with no baseline bytes changed; known CDP native-dialog Tab-wrap limitation recorded in `docs/browser-tests.md`.
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS: 53 files scanned, 0 errors / 0 warnings; `--root starter` PASS: 54 files scanned, 0/0; `--json` valid with `ok: true`.
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root); `./node_modules/.bin/astro build --root starter` exit 0 — 8 pages built (starter).
-- Built homepage verified: 27 primitives · 7 patterns · 80 contrast checks pass AA; versions remain 1.2.0; `./node_modules/.bin/impeccable doctor` clean.
-
-## Verification — v1.3.0 first public release (recorded 2026-12-18)
-
-- `LICENSE` (MIT, Copyright (c) 2026 Ryan King), `THIRD_PARTY_NOTICES.md`,
-  and `.github/workflows/ci.yml` (static CI; browser tests excluded pending
-  Chrome and committed platform/Chrome-major baselines in CI) added.
-- Version stamps read 1.3.0: `VERSION`, root `package.json` and
-  `package-lock.json`, `starter/package.json`, `DESIGN.md` frontmatter,
-  `docs/changelog.md` dated heading, `components.json` `systemVersion`
-  and the Footer catalog card, homepage and design-lab version labels,
-  and the templates Footer card. Root and starter packages keep
-  `"private": true` and now carry `"license": "MIT"` and
-  `"author": "Ryan King"`.
-- Root `.gitignore` covers `build/`, `.tgo/`, and `.DS_Store`; it does
-  not ignore `tests/browser/snapshots/`, `benchmarks/`, `.beads`, or `dist`.
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 190/190 PASS.
-- `./node_modules/.bin/jiti scripts/browser-test.mjs` 23/23 PASS
-  (15 interactions + 8 visual baselines); baselines regenerated for the
-  v1.3 labels, then a normal run passed with no baseline changes.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` 80/80 AA.
-- `./node_modules/.bin/jiti scripts/audit.mjs` root PASS (53 files, 0/0);
-  `--root starter` PASS (54 files, 0/0).
-- Catalog in sync: 44 components / 45 files (`catalog:check`). Starter
-  in sync: 138 files (50 single, 27 UI, 7 patterns, 10 sections, 44 cards).
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root);
-  `./node_modules/.bin/astro build --root starter` exit 0 — 8 pages (starter).
-- `./node_modules/.bin/impeccable doctor` clean.
-- Versions read 1.3.0 everywhere current; remaining `1.2.0` and `v1.2`
-  mentions are historical verification records, the v1.2.0 changelog
-  section, motion-scale/lab history notes, and the historical benchmark
-  baseline. `AGENTS.md` was not edited (protected floor; manual item).
-
-## Verification — font family tokens (recorded 2026-12-19)
-
-- **Root cause:** Fontsource's variable CSS declares `Bricolage Grotesque Variable` and `Inter Variable`; token values requested `Bricolage Grotesque` and `Inter`, so computed styles fell back to system-ui/ui-sans-serif on dev and Pages.
-- **Regression first:** browser test `skip link/focus order` failed before the fix (`h1 uses Bricolage Grotesque Variable (got "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif)`, tests/browser/interactions.test.mjs:84), then passed after the token rebuild (`PASS skip link/focus order`, filtered run 1 passed, 0 failed); all 8 visual baselines regenerated and content-changed (home light/dark/mobile, lab tabs light/dark, lab table light, form template light/dark).
-- **Gates:** smoke 190/190 PASS; browser 23/23 PASS (15 interactions + 8 snapshots, normal run after `--update-snapshots` reported 8 captured, 8 baselines updated); contrast 80/80 (`contrast: all 80 spot-checks pass AA`); starter sync 138 files (50 single) in sync; catalog 44 components / 45 files in sync; root/starter audit 53/54 files 0 errors, 0 warnings; local build 8 pages; `impeccable doctor` clean (no drift found).
-
-## Verification — v1.3.1 patch release (recorded 2026-12-19)
-
-- Version stamps read 1.3.1: `VERSION`, root `package.json` and `package-lock.json` root fields, `starter/package.json`, `DESIGN.md` frontmatter, `docs/changelog.md` dated v1.3.1 heading, `components.json` `systemVersion` and the Footer catalog card/example, homepage and design-lab version labels. `AGENTS.md` was not edited (protected floor; still v1.3.0, residual manual update).
-- Catalog in sync: 44 components / 45 files. Starter in sync: 138 files (50 single, 27 UI, 7 patterns, 10 sections, 44 cards).
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 190/190 PASS; `./node_modules/.bin/jiti scripts/contrast.mjs` 80/80 AA.
-- `./node_modules/.bin/jiti scripts/browser-test.mjs --update-snapshots` regenerated visual baselines for the v1.3.1 visible labels; normal `./node_modules/.bin/jiti scripts/browser-test.mjs` 23/23 PASS (15 interactions + 8 visual baselines).
-- `./node_modules/.bin/jiti scripts/audit.mjs` root PASS (53 files, 0/0); `--root starter` PASS (54 files, 0/0).
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root); `./node_modules/.bin/astro build --root starter` exit 0 — 8 pages (starter).
-- `./node_modules/.bin/impeccable doctor` clean.
-
-## Verification — generated-site quality scorecard (recorded 2026-12-19)
-
-- **New guide.** `docs/site-quality.md` (187 lines), synced into the starter: Nielsen's 10 heuristics scored 0–4 (`/40` when all 10 are scored; `n/a` only with a one-line reason, renormalised to `4 × scored` and banded by percentage — 90%+ Excellent, 70%+ Good, 50%+ Acceptable, 30%+ Poor, below 30% Critical), P0 blocking / P1 major / P2 minor / P3 polish, the two-assessment critique synthesis (degraded single-context reviews labelled), and the illustrative 30/40 homepage + `/design` review (degraded single-context; no snapshot committed; not a stored benchmark record). Includes the review workflow, the 10-heuristic check table adapted to generated Trio + Punch pages, an 8-item cognitive-load check with persona walkthroughs, detector triage (genuine/fixable rules vs deliberate Trio + Punch flags: `cream-palette`, `overused-font`, `tight-leading`, `kicker-above-heading`, short-eyebrow `all-caps-body`, system-level `Progress` width transition), and the recording template. An unavailable `npx impeccable` pass is recorded as unrun, never as coverage.
-- **Benchmark evidence.** `benchmarks/rubric.md` Section F records Impeccable critique and detector evidence separately from B/10, C/10, and D/8 (no combined score); a genuine P0/P1 enters the Section E tweak list and drives `NEEDS WORK`. Aspiration (not a gate): critique ≥70% (Good band; equivalent to ≥28/40 only when all ten heuristics are scored) with zero genuine P0/P1. `benchmarks/README.md` points at Section F and the guide.
-- **Wiring.** `AGENT_PLAYBOOK.md` read-first + hard rule, `docs/definition-of-done.md` Impeccable step, README/starter README/DESIGN docs lists, and `docs/governance.md` gate counts point at the guide; smoke's governance docs-and-starter-sync check now also asserts the guide's required content, rubric Section F, and starter parity (still 190 checks, no new check added).
-- **Gates:** smoke 190/190 PASS; contrast 80/80 (`contrast: all 80 spot-checks pass AA`); root audit PASS (53 files, 0 errors / 0 warnings); starter audit PASS (54 files, 0/0); catalog in sync (44 components / 45 files); starter sync/check 139 files (51 single, 27 UI, 7 patterns, 10 sections, 44 cards) in sync; root build 8 pages; starter build 8 pages; browser tests 23/23 PASS unchanged (docs-only change, no built-output change); `./node_modules/.bin/impeccable doctor` clean (no drift found). No shipped runtime/token/component code changed; root-only scripts/smoke.mjs and scripts/sync-starter.mjs updated (plus docs and synced starter docs).
-
-## Verification — Wave 2 UI bundle (recorded 2026-12-19)
-
-Wave 2 UI bundle (beads b01 + vxm + p5g), uncommitted on `main`:
-
-- **b01 Select placeholder + native date/file guidance.** `Select` gains a `placeholder` prop rendering one leading empty-value option (never disabled, never a second manual empty option; required invalid until a real choice, optional clearable). The form template (Topic / Budget) and the lab (Role / Plan) migrate to the prop with identical visible copy; `docs/forms.md` documents the prop and adds a native date/time/file section (`Input` types with label/help/`autocomplete`/`accept`/`required`, multipart + server-side validation, no custom upload widget). Playbook chooser + Forms rule updated; catalog regenerated (Select card only).
-- **vxm showcase discoverability.** Lab header brand label is `Trio + Punch` (false permanent current removed from Buttons), a `Lab sections` jump nav sits under the PageHeader, and the lab footer links section recipes + the marketing template. Homepage browse rows 02/03 point at `/design#lab-buttons` / `/design#lab-breadcrumbs`, rows 05/06 link `/sections` and `/templates/marketing`, and the footer links sections plus all five templates.
-- **p5g OG card version label.** Share-card eyebrow is now `PORTABLE DESIGN SYSTEM` with no `V1.2` stamp (`build-assets.mjs` regenerated; only `og-card.svg`/`og-card.png` changed, the other 7 brand assets byte-identical); `docs/brand.md` updated to match.
-- **Gates:** root build 8 pages; starter build 8 pages; smoke 190/190 PASS (existing checks extended, no new check); contrast 80/80 (`contrast: all 80 spot-checks pass AA`); audit root PASS (53 files, 0 errors / 0 warnings), starter PASS (54 files, 0/0); catalog in sync (44 components / 45 files); starter sync/check 139 files (51 single) in sync.
-- **Browser:** `--update-snapshots` then normal run 23/23 PASS (15 interactions + 8 visual baselines, Chrome 159). Baselines actually changed (3): `lab-tabs-light`, `lab-tabs-dark`, `lab-table-light` (`darwin-chrome159`) — the sticky lab header now reads `Trio + Punch` in the scrolled captures. Byte-identical on regen (5): `home-light`, `home-dark`, `home-mobile-light` (new rows/footer below the fold), `form-template-light`, `form-template-dark` (placeholder migration renders identical HTML).
-- **Impeccable:** `doctor` clean (no drift); `detect src` shows only the expected 2 pre-existing warnings (`Progress` layout-transition, `Checkbox` side-tab — neither in this bundle).
-
-## Verification — Wave 2 detector cleanup and built-site check (recorded 2026-12-19)
-
-- **Progress transform (tot).** The determinate fill is full-width and animates `transform: scaleX(var(--ds-progress-scale, 0))` (origin left center) on `var(--motion-duration-slow)`/`var(--motion-ease-out)`; `--ds-progress-scale` is `clamped / 100` and is set only when determinate. Indeterminate keeps the 40% sliding segment (`transform: none` plus the slide animation). Reduced motion removes the transition/slide: determinate jumps straight to its value, indeterminate parks at `translateX(30%)`. `docs/loading.md` and `docs/site-quality.md` updated (the `layout-transition` (Progress) exemption row is removed; width transitions are genuine defects).
-- **Checkbox checkmark (tot).** The checked `::after` is now a 0.625rem `clip-path` polygon in `var(--accent-ink)` centred with `translate(-50%, -50%)` — no `border-right`/`border-bottom`, so the detector `side-tab` hit is gone. The indeterminate dash now also carries `clip-path: none;`, so checked+indeterminate renders a clean dash with no leftover checkmark clip.
-- **Built-site check (tot).** New zero-dependency `scripts/check-site.mjs` exporting `checkSite({ root, dist, base })` plus a CLI (`--root/--dist/--base/--json/--help`, exit 0/1/2): `missing-lang`, `missing-title`, `missing-description`, `h1-count`, `missing-main`, `missing-skip-link`, `duplicate-id`, `img-alt`, `unlabeled-control`, `broken-link`. Wired as `check:site` in root and starter `package.json`, in CI (after build, before smoke) and deploy (with `--base /trio-and-punch`), and documented in `docs/definition-of-done.md` (Portable built-site check plus gate step 3). Starter sync is now 140 files (52 single incl. `scripts/check-site.mjs`).
-- **Gates:** root build 8 pages; contrast 80/80 (`contrast: all 80 spot-checks pass AA`); audit root PASS (53 files, 0/0), starter PASS (54 files, 0/0); catalog in sync (44 components / 45 files); browser tests 23/23 PASS with no baseline bytes changed (normal run; the new Checkbox glyph does not appear in the 8 captures); `impeccable detect src` 0 warnings (exit 0, no output); `impeccable doctor` clean (no drift). Smoke 190/190 PASS (the existing governance check is extended with the built-site assertions; the root `build/` assertion is removed so smoke passes without a prebuilt build directory, with synthetic broken/valid, commented-title, `--base` mismatch, and design-lab h1 fixtures retained and extended, plus a Progress guard that meta/catalog/card must not contain “width transition”). Check-site root 8 pages 0 errors PASS and starter 8 pages 0 errors PASS (`npm run check:site -- --root starter` runs in CI after the starter build); comment masking is included (markup inside HTML comments no longer counts, including for `<title>`), `decodeEntities` guards finite, non-negative code points up to `0x10FFFF`, `--base` requires the prefix on root-relative URLs, the design-lab page `design/index.html` requires at least one h1 while exempt from exact-one, and srcset data URIs are not split on their commas. Review fixes in the same pass: Progress catalog text now reads “stops the slide and transform transition” (regenerated `components.json` and Progress card), the Checkbox indeterminate reset above, Footer links wrap (`flex-wrap: wrap; row-gap: 0.5rem; align-items: center;`), and Select filters any empty-value option out of `options` when `placeholder` is set.
-
-## Verification — Combobox (design_system-c23) (recorded 2026-12-19)
-
-New `src/components/ui/Combobox.astro` primitive: an accessible
-single-select combobox for one choice from a long known list
-(12+ options). Editable type-to-filter restricted to committed
-listed values (unmatched text reverts; Escape is two-stage;
-Tab/blur or clicking away — including onto a form Submit button —
-commits a highlighted or exactly matched option before the outside
-control acts; a native form reset resyncs the field to the select
-default), DOM
-focus stays in the text input with virtual focus via
-`aria-activedescendant`, a visible `No matches` row plus a polite
-result-count status, and a quiet hairline popup matching Menu
-(absolute, no layout shift, 44px options; the popup and options
-have no transitions — the field border uses the fast motion token
-and collapses to `none` under `prefers-reduced-motion: reduce`).
-`aria-selected` tracks the committed option while the active option
-carries `.is-active`; modifier+arrow shortcuts and IME composition
-are never hijacked, and result counts include enabled options only.
-Progressive enhancement: a native `<select>` fallback (same label,
-options, help/error, required) works with no JavaScript and stays
-the visually hidden form submission store after upgrade, dispatching
-bubbling native `input`/`change` on commit. No new tokens, colors,
-fonts, or icon names (existing `caret-down` only). Lab section
-`#lab-combobox` (required 20-option Service demo with a disabled
-option, a preset-value demo, and an error demo), a `## Combobox`
-section in `docs/forms.md`, playbook chooser/Form-rule updates, and
-the catalog entry (`docs/components/combobox.md`) ship with it.
-Counts move to 28 UI primitives, 45 catalog components / 46 files,
-and a 142-file starter (52 single, 28 UI, 7 patterns, 10 sections,
-45 cards); historical values in older verification records below
-are unchanged.
-
-- **Gates:** root build 8 pages; starter build 8 pages; smoke
-  190/190 PASS (existing checks extended, no new check; browser
-  interaction count now 16 including `combobox filter & keyboard`);
-  contrast 80/80 AA; audit root PASS (54 files, 0 errors /
-  0 warnings), starter PASS (55 files, 0/0); catalog in sync
-  (45 components / 46 files); starter sync/check 142 files in sync.
-- **Browser:** `--update-snapshots` then a normal run both report
-  24/24 PASS (16 interactions + 8 visual baselines, Chrome 159).
-  Baselines actually changed (6): `home-light`, `home-dark`,
-  `home-mobile-light` (`darwin-chrome159`; homepage facts now read
-  28 primitives), `lab-tabs-light`, `lab-tabs-dark`,
-  `lab-table-light` (the new lab Combobox section shifts those
-  captures). Byte-identical on regeneration (2):
-  `form-template-light`, `form-template-dark`.
-- **Detector:** `impeccable detect src` reports 0 warnings (no
-  output); `impeccable doctor` clean (no drift found). The new
-  component produced no detector warnings.
-- **Built-site check:** root and starter `check:site` both PASS
-  (8 pages, 0 errors). The combobox carries a static accessible
-  name before JavaScript runs too: the field label has
-  `id="{fieldId}-label"` and the enhanced text input carries
-  `aria-labelledby="{fieldId}-label"`, while the label `for`
-  still initially points at the native select fallback and
-  JavaScript moves it to the text input on upgrade — so both the
-  no-JS select and the enhanced input are named in built HTML.
-  Smoke 190/190 PASS and the `combobox filter & keyboard` browser
-  test PASS (full suite 24/24) with the fix in place.
-- **Review fixes (2026-12-19):** outside pointer/focus now settles
-  (commits) instead of reverting, the listbox is labelled by the
-  visible label, `aria-selected` tracks the committed option while
-  virtual focus styles via `.is-active`, modifier+arrow and IME
-  composition are not hijacked, Enter with no active option settles
-  as leaving (exact match commits, unmatched reverts, whitespace
-  clears) then allows native submission/validation — regression-
-  tested for required-empty (no submit, text cleared) and committed
-  (submits the committed value, unmatched text reverted) — form
-  reset resyncs via
-  `setTimeout(0)` after the native reset applies its defaults (a
-  microtask would resync before defaults land), pointer hover
-  tracks the active option through one delegated listbox
-  `mousemove` listener so keyboard scrolling under a stationary
-  cursor never overrides the keyboard selection, result
-  counts include enabled options only, the static hidden input
-  carries no `required` (JavaScript transfers it on upgrade), and
-  the lab demo is a real form with Submit/Reset. The browser test
-  covers Submit `FormData`, outside-click/Tab commits, Escape
-  clear, pointer/disabled clicks, hover tracking, wrap/Alt, select events,
-  multi-instance closing, and reset. Gates rerun: smoke 190/190,
-  contrast 80/80, audit 54/55, catalog 45/46, starter 142, browser
-  24/24 (no baseline regeneration during that gate run).
-
-## Verification — v1.4 benchmark rerun and feedback (recorded 2026-12-19)
-
-- Rerun records: `benchmarks/results/2026-12-19-v1.4.md` + `.json`
-  (4 independent runs against starter v1.3.1, 142 files at commit
-  `ccf91bf`, run evidence captured before this wave's feedback batch;
-  starter copy audits 55/55/55/56 files at 0 errors / 0 warnings; run
-  builds 8/8/8/9 pages exit 0; check-site 8/8/8/9 pages, 0 errors;
-  contrast 80/80 AA inherited from the unchanged tokens; only each
-  run's one allowed page changed).
-- Rubric outcome: 4× DONE-1, 0 blockers, 0 majors, 8 required minor
-  tweaks (2 per run; 8 total); optional polish recorded separately and
-  not counted (9 non-required of 10 P3 findings total: 3/3/2/2,
-  non-required 3/3/1/2 because run 03's Base `siteName` P3 is a required
-  tweak).
-- Impeccable 4.1.0 (61 rules): critique degraded single-context for
-  every run — 31/40 Good, 30/32 renormalised = 93.75% Excellent
-  (H5/H9 n/a), 35/40 Good, 32/40 Good; built-HTML detector scans
-  total 17 warnings = 0 genuine, 11 false positive, 6 exempt.
-- Feedback fixes recorded in the same wave: `Table` formatted
-  numeric-aware sort with lab currency estimates, a currency-sort
-  browser assertion, and the refreshed `lab-table-light` baseline;
-  Base metadata override (`description`/`siteName` always required,
-  `image`/`imageAlt` paired when replacing the default OG card)
-  required in `docs/brand.md`, `description`/`siteName` set on all 5
-  templates; playbook
-  and template guide guidance (metadata, preflight list-style, FAQ
-  measure, no lede repeat, quiet dense-work wrapper, Menu `danger`
-  + Table selection, FormCta lede); smoke extended with existing
-  checks only (190 unchanged); catalog regenerated (45/46); starter
-  synced (142 files).
-- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root);
-  `./node_modules/.bin/astro build --root starter` exit 0 — 8 pages
-  built (starter).
-- `./node_modules/.bin/jiti scripts/smoke.mjs` 190/190 PASS, exit 0.
-- `./node_modules/.bin/jiti scripts/contrast.mjs` — all 80
-  spot-checks pass AA (80/80).
-- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS:
-  54 files scanned, 0 errors / 0 warnings;
-  `./node_modules/.bin/jiti scripts/audit.mjs --root starter` —
-  starter audit PASS: 55 files scanned, 0 errors / 0 warnings.
-- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check`
-  reports "catalog: in sync (45 components, 46 files)".
-- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
-  142 files (52 single, 28 UI, 7 patterns, 10 sections, 45 cards);
-  `--check` reports "starter: in sync (142 files)".
-- `./node_modules/.bin/jiti scripts/check-site.mjs` — root site
-  check PASS: 8 pages, 0 errors; `--root starter` — starter site
-  check PASS: 8 pages, 0 errors.
-- Browser (normal mode, no baseline regeneration):
-  `./node_modules/.bin/jiti scripts/browser-test.mjs` 24/24 PASS
-  (16 interactions + 8 visual baselines, Chrome 159.0.8154.113);
-  no baseline regeneration during this final gate run; `lab-table-light`
-  refreshed earlier this wave for currency estimates.
-- `./node_modules/.bin/impeccable detect src` reports 0 warnings (no
-  output); `./node_modules/.bin/impeccable doctor` clean: "No drift
-  found."
-- Unrun (recorded in the rerun file): per-run live browser
-  interactive/keyboard-only/360px/200% zoom/dark-mode/reduced-motion/
-  screen-reader/visual snapshot passes, URL detector scan, and full
-  two-assessment critique synthesis; per-run contrast inherited from
-  the unchanged root tokens (80/80).
-- Counts unchanged: 28 UI primitives, catalog 45 components / 46
-  files (45 cards), starter 142 files, smoke 190 checks, browser
-  24 tests, contrast 80 pairs.
-
-## Verification — v1.4.0 release (recorded 2026-12-19)
-
-- Version stamps read 1.4.0: `VERSION`, root `package.json` and
-  `package-lock.json` root fields, `starter/package.json`, `DESIGN.md`
-  frontmatter (`version: 1.4.0`, `status: v1.4.0-minor-release`),
-  `docs/changelog.md` dated v1.4.0 heading, `components.json`
-  `systemVersion` and the Footer catalog card/example, homepage and
-  design-lab version labels. Historical v1.3.0 and v1.3.1 references
-  are preserved: the v1.3.1 changelog and verification sections, and
-  the benchmark rerun records against starter v1.3.1 at `ccf91bf`.
-  `AGENTS.md` was not edited (protected floor; still v1.3.0, residual
-  manual update).
-- Changelog: `## Unreleased` replaced by `## v1.4.0 — 2026-12-19` with
-  the opening minor-release paragraph; all existing release bullets
-  kept below it and the v1.3.1 section unchanged.
-- Catalog regenerated with
-  `./node_modules/.bin/jiti scripts/build-catalog.mjs` (45 components /
-  46 files); starter synced with
-  `./node_modules/.bin/jiti scripts/sync-starter.mjs` (142 files).
-- Browser:
-  `./node_modules/.bin/jiti scripts/browser-test.mjs --update-snapshots`
-  24/24 PASS (16 interactions + 8 visual baselines, Chrome 159).
-  Baselines actually changed (3): `home-light`, `home-dark`,
-  `home-mobile-light` (`darwin-chrome159`, visible v1.4.0 labels).
-  Byte-identical on regeneration (5): `lab-tabs-light`,
-  `lab-tabs-dark`, `lab-table-light`, `form-template-light`,
-  `form-template-dark`. Normal
-  `./node_modules/.bin/jiti scripts/browser-test.mjs` 24/24 PASS on
-  retry (first normal run hit CDP `Runtime.evaluate` and
-  `Target.createBrowserContext` timeouts on the last four snapshots,
-  20 passed and 4 failed; the retry passed 24/24).
-- Gates: root build 8 pages; starter build 8 pages; smoke 190/190 PASS;
-  contrast 80/80 AA; audit root PASS (54 files, 0 errors / 0 warnings),
-  starter PASS (55 files, 0/0); catalog check 45 components / 46 files
-  in sync; starter sync check 142 files in sync; `check:site` root and
-  starter PASS (8 pages, 0 errors each); `impeccable detect src`
-  0 warnings; `impeccable doctor` clean.
+Homepage `/` (`src/pages/index.astro`); lab `/design`
+(`src/pages/design.astro`) renders every component/variant: colour trio,
+buttons/badges/icons, cards, nav, fields, sortable table, modal+tooltip
+(real triggers, no wrapper tab stop), auth form, empty/error, status-colour,
+type-scale (8 roles + measures), layout, spacing/shapes, motion (static +
+hover/click samples, no auto-loop), focus-order, density (quiet tabular),
+dark band, quiet-voice, Tabs, Accordion, Breadcrumbs, Pagination, Toast,
+Menu, form-controls, Combobox, loading, Alert, theming, icons, imagery,
+data-viz, content-primitives, brand, mobile-nav, table enhancements, section
+recipes + template demos. Lab intentionally shows literal values/raw demo
+controls (audit-excluded). Historical ratios/counts in archived Verification
+records are dated values, not live matrix — live: `docs/accessibility.md`
+(80/80 AA).
+
+## Verification history
+
+Historical verification records live in `docs/history/verification-log.md`
+(repo root only, not synced into starter). That archive preserves every
+pre-compaction verification record from this file, plus dated pass records.
+Current contract is this file at v1.4.0; current gate state is Overview
+counts (smoke 190/190, contrast 80/80, browser 24/24, audits 54/55 0/0,
+catalog 45/46, starter 142 files, builds 8 pages each).

@@ -41,7 +41,7 @@ Release sequence:
 
 1. Confirm the change class and scope. Update the version stamps listed under Versioning.
 2. Turn `Unreleased` into a dated `docs/changelog.md` heading. Group entries under Added, Changed, Fixed, Deprecated, Removed, and Breaking as applicable. A `MAJOR` release and every removal include a migration note.
-3. Update the `DESIGN.md` verification record and the affected docs, lab, and catalog entries.
+3. Update the current contract in `DESIGN.md`, append the verification record to `docs/history/verification-log.md`, and update the affected docs, lab, and catalog entries.
 4. Run the gate checklist below.
 5. Sync the starter with `npm run starter:sync` and rebuild the catalog with `npm run catalog:build` as needed. Record the release decision on the bead.
 
@@ -135,7 +135,7 @@ to the bead before the decision. The mockup shows the realistic
 states, both color modes where they apply, and the narrow-width
 layout. Option A and Option B stay visible in the record.
 
-Decision record: the bead holds the agreed Option A / B, the approvals, and the date. Significant decisions are summarized in the `DESIGN.md` verification appendix and in `docs/changelog.md`. If sources disagree, the latest recorded decision wins and the old statement receives a dated note. Old decisions are never silently rewritten or deleted.
+Decision record: the bead holds the agreed Option A / B, the approvals, and the date. Significant decisions are summarized in `docs/history/verification-log.md` and in `docs/changelog.md`; the current contract itself stays in `DESIGN.md`. If sources disagree, the latest recorded decision wins and the old statement receives a dated note. Old decisions are never silently rewritten or deleted.
 
 Implementation and close: claim the bead, apply the agreed spec, update docs, lab, catalog, starter sync, smoke, and contrast, and run the gates from `docs/definition-of-done.md`. Close the bead only when gates pass. Release per the versioning rules above. No component, prop, or guide ships without a catalog card, a lab specimen, and smoke coverage.
 

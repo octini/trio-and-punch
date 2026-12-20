@@ -222,6 +222,11 @@ Copy-in set (the portable core):
   1200×630 share card); `Brand` mark: the Trio + Punch punch dot tile
 - `AGENT_PLAYBOOK.md` — agent operating guide
 - `DESIGN.md` — the design contract
+- `docs/history/` — repo-root-only archives, not synced into the starter:
+  `docs/history/verification-log.md` (historical verification records moved
+  out of `DESIGN.md`) and `docs/history/changelog-archive.md` (detailed
+  pre-v1.4 release history); the current contract and current release notes
+  stay in `DESIGN.md` and `docs/changelog.md`
 - `components.json` — generated machine-readable component catalog
   (45 components / 46 catalog files: 28 UI + 7 patterns + 10 section recipes; props
   parsed from the Astro sources, curated agent
