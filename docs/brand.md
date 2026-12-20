@@ -81,6 +81,8 @@ Default alt text is `Trio + Punch — warm paper, plum ink, and a little punch.`
 
 The theme-color defaults are derived from the token file at build time — the semantic paper aliases resolve to primitive paper 50 (light) and paper 900 (dark) — so this layout file contains no literal colour values. Pages may override `themeColorLight` / `themeColorDark` with their own colours.
 
+These defaults are for the Trio + Punch site itself. Every generated page must always override `description` and `siteName` with its own values (and `canonical` when the page URL is known). The default `image` is the Trio + Punch brand card, so replace `image` and `imageAlt` together when the site has its own OG card asset (otherwise keep the default card and alt paired) — a page-specific `imageAlt` without replacing `image` mismatches the brand card it describes. The templates under `src/pages/templates/` demonstrate sample `description`/`siteName` values for fictional brands.
+
 Simple page usage — set a unique title and description per page:
 
 ```astro
@@ -123,7 +125,7 @@ Adaptation checklist for a new project:
 
 - Set `site` in `astro.config.mjs`, or pass absolute `canonical`/`image` URLs, so share tags resolve.
 - Give every page a unique `title` and `description`; don't leave the defaults on real pages.
-- Write real `imageAlt` text describing the share image each page uses.
+- Replace `image` and `imageAlt` together when the site has its own OG card asset, writing real `imageAlt` text that describes that share image; otherwise keep the default `/og-card.png` card and its default alt together.
 - Replace the brand assets in `public/` (mark, icons, manifest, share card) for another project, and update `siteName`/`themeColorLight`/`themeColorDark` defaults if the palette changes.
 - Test the favicon in light and dark browser chrome, and both theme-color metas.
 - Keep the metadata defaults rather than blanking props: an omitted `description` still emits the default description.

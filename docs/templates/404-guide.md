@@ -16,7 +16,7 @@ template to src/pages/404.astro and adjust the relative imports `../../` to `../
 
 ## Composition
 
-- Base title: Page not found — Alder & Ash Woodworking sample 404 template.
+- Base title: Page not found — Alder & Ash Woodworking sample 404 template. Always override `description` and `siteName` for the page (and `canonical` when the URL is known) instead of keeping the Trio + Punch defaults; replace `image` and `imageAlt` together only when the site has its own OG card asset, otherwise keep the default card and alt paired.
 - Header: brand Alder & Ash Woodworking, brandHref `#top`, nav Home `/`, Request form
   `/templates/form`, and Project requests `/templates/data-list`. No Header action slot,
   so the primary action is never duplicated.

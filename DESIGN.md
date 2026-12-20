@@ -34,6 +34,7 @@ Props via `scripts/build-catalog.mjs`; `npm run catalog:build` /
 `benchmarks/rubric.md` (benchmark scoring rubric) ·
 `benchmarks/briefs/` (the 4 benchmark briefs) ·
 `benchmarks/results/2026-12-18-baseline.md` (benchmark baseline results) ·
+`benchmarks/results/2026-12-19-v1.4.md` (v1.4 rerun results) ·
 `scripts/benchmark.mjs` (benchmark harness; `npm run benchmark`). Homepage: `src/pages/index.astro`
 (route `/`). Lab + component index: `src/pages/design.astro`
 (route `/design`). Section recipes: `src/sections/` (10 recipes built from existing components/tokens); showcase `src/pages/sections.astro` (route `/sections`, labelled Tidewater Books sample copy). Marketing landing template: `src/pages/templates/marketing.astro` (route `/templates/marketing`, labelled Harborline Bicycle Works sample copy; agent card `docs/templates/marketing-landing.md`). Content/docs template: `src/pages/templates/content.astro` (route `/templates/content`, labelled Fieldnote sample copy; agent card `docs/templates/content-guide.md`); `.ds-prose` prose styles live in `src/styles/theme.css`. Form page template: `src/pages/templates/form.astro` (route `/templates/form`, labelled Alder & Ash Woodworking sample copy; agent card `docs/templates/form-guide.md`). Data-list page template: `src/pages/templates/data-list.astro` (route `/templates/data-list`, labelled Alder & Ash Woodworking sample copy; agent card `docs/templates/data-list-guide.md`). 404/error page template: `src/pages/templates/404.astro` (route `/templates/404`, labelled Alder & Ash Woodworking sample copy; agent card `docs/templates/404-guide.md`). Copy-in set: see
@@ -712,7 +713,7 @@ anchor → sample notice → `PageHeader` (eyebrow `Shop admin`, title
 the bench.", actions: primary `Button` `New request` href
 `/templates/form` + icon-only `Menu` triggerLabel `More request
 actions` with items Export CSV / Print summary / `separatorBefore`
-Archive closed requests) → `#request-list` section inside one
+Archive selected (`danger: true`, intended to be wired from `ds:table-select` in the consuming app) → `#request-list` section inside one
 `[data-voice="quiet"]` `.dl-layout` wrapper around the toolbar and the
 quiet state-preview `Tabs` → compact `Footer`.
 
@@ -1731,6 +1732,43 @@ review only, with contrast inherited at 80/80 from the unchanged
 tokens; this is recorded explicitly in the results. Future runs append
 new dated result files under `benchmarks/results/` without editing
 history.
+
+v1.4 rerun `benchmarks/results/2026-12-19-v1.4.md` (+ `.json`): four
+independent runs against starter v1.3.1 (142 files, commit `ccf91bf`,
+run evidence captured before this wave's feedback batch), each agent
+reading only its copied starter plus its brief.
+
+| Brief | Allowed file | Audit | Build | check-site | Rule adherence | Accessibility | Visual | Required tweaks | Critique (Section F) | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `01-marketing-landing` | `src/pages/index.astro` | 55 files, 0/0 | exit 0, 8 pages | 8 pages, 0 errors | 9/10 | 10/10 | 7/8 | 2 minor | 31/40 Good (degraded) | DONE-1 |
+| `02-content-guide` | `src/pages/guide.astro` | 55 files, 0/0 | exit 0, 8 pages | 8 pages, 0 errors | 9/10 | 10/10 | 7/8 | 2 minor | 30/32 Excellent, 93.75% (degraded) | DONE-1 |
+| `03-settings-form` | `src/pages/contact.astro` | 55 files, 0/0 | exit 0, 8 pages | 8 pages, 0 errors | 9/10 | 9/10 | 7/8 | 2 minor | 35/40 Good (degraded) | DONE-1 |
+| `04-data-table` | `src/pages/orders.astro` | 56 files, 0/0 | exit 0, 9 pages | 9 pages, 0 errors | 8/10 | 9/10 | 6/8 | 2 minor | 32/40 Good (degraded) | DONE-1 |
+
+All 4 runs pass every hard gate (0 blockers, 0 majors, 8 required minor
+tweaks — 2 per run, 4 DONE-1; optional polish 9 recorded separately
+and not counted (of 10 P3 findings, 3/3/2/2; non-required 3/3/1/2)).
+Critique (all degraded single-context): 31/40 Good;
+30/32 Excellent (93.75%, H5/H9 n/a); 35/40 Good; 32/40 Good. Detector
+(Impeccable 4.1.0, 61 rules, built-HTML scans): 17 warnings, 0 genuine,
+11 false positive, 6 exempt. Gaps fed back and fixed in this wave:
+`Table` Formatted numeric-aware sort (lab currency estimates,
+currency-sort browser assertion, `lab-table-light` baseline); Base
+metadata overrides (`description`/`siteName` always, `image`/`imageAlt`
+paired when replacing the default OG card) required in `docs/brand.md`
+and `description`/`siteName` set on all 5 templates with smoke assertions;
+playbook guidance (metadata, preflight `list-style: disc`, FAQ measure,
+no lede repeat, quiet dense-work wrapper, Menu `danger` + Table
+selection, FormCta lede) and template guides (content/marketing/form/
+data-list/404); smoke extended (190 checks unchanged); catalog
+regenerated (45/46); starter synced (142 files). Unrun per run: live
+browser interactive/keyboard-only/360px/200% zoom/dark-mode/
+reduced-motion/screen-reader/visual snapshot passes, URL detector scan,
+and full two-assessment critique synthesis; contrast inherited root
+80/80 only. Compared with the 2026-12-18 baseline (same 4 DONE-1, 0
+blockers/majors, 5 minor tweaks), the 8 required minors reflect deeper
+rubric evidence, not a measured regression or improvement; the baseline
+record stays in history unchanged.
 
 ## Governance and lifecycle
 
@@ -3331,4 +3369,69 @@ are unchanged.
   clear, pointer/disabled clicks, hover tracking, wrap/Alt, select events,
   multi-instance closing, and reset. Gates rerun: smoke 190/190,
   contrast 80/80, audit 54/55, catalog 45/46, starter 142, browser
-  24/24 (baselines unchanged).
+  24/24 (no baseline regeneration during that gate run).
+
+## Verification — v1.4 benchmark rerun and feedback (recorded 2026-12-19)
+
+- Rerun records: `benchmarks/results/2026-12-19-v1.4.md` + `.json`
+  (4 independent runs against starter v1.3.1, 142 files at commit
+  `ccf91bf`, run evidence captured before this wave's feedback batch;
+  starter copy audits 55/55/55/56 files at 0 errors / 0 warnings; run
+  builds 8/8/8/9 pages exit 0; check-site 8/8/8/9 pages, 0 errors;
+  contrast 80/80 AA inherited from the unchanged tokens; only each
+  run's one allowed page changed).
+- Rubric outcome: 4× DONE-1, 0 blockers, 0 majors, 8 required minor
+  tweaks (2 per run; 8 total); optional polish recorded separately and
+  not counted (9 non-required of 10 P3 findings total: 3/3/2/2,
+  non-required 3/3/1/2 because run 03's Base `siteName` P3 is a required
+  tweak).
+- Impeccable 4.1.0 (61 rules): critique degraded single-context for
+  every run — 31/40 Good, 30/32 renormalised = 93.75% Excellent
+  (H5/H9 n/a), 35/40 Good, 32/40 Good; built-HTML detector scans
+  total 17 warnings = 0 genuine, 11 false positive, 6 exempt.
+- Feedback fixes recorded in the same wave: `Table` formatted
+  numeric-aware sort with lab currency estimates, a currency-sort
+  browser assertion, and the refreshed `lab-table-light` baseline;
+  Base metadata override (`description`/`siteName` always required,
+  `image`/`imageAlt` paired when replacing the default OG card)
+  required in `docs/brand.md`, `description`/`siteName` set on all 5
+  templates; playbook
+  and template guide guidance (metadata, preflight list-style, FAQ
+  measure, no lede repeat, quiet dense-work wrapper, Menu `danger`
+  + Table selection, FormCta lede); smoke extended with existing
+  checks only (190 unchanged); catalog regenerated (45/46); starter
+  synced (142 files).
+- `./node_modules/.bin/astro build` exit 0 — 8 pages built (root);
+  `./node_modules/.bin/astro build --root starter` exit 0 — 8 pages
+  built (starter).
+- `./node_modules/.bin/jiti scripts/smoke.mjs` 190/190 PASS, exit 0.
+- `./node_modules/.bin/jiti scripts/contrast.mjs` — all 80
+  spot-checks pass AA (80/80).
+- `./node_modules/.bin/jiti scripts/audit.mjs` — root audit PASS:
+  54 files scanned, 0 errors / 0 warnings;
+  `./node_modules/.bin/jiti scripts/audit.mjs --root starter` —
+  starter audit PASS: 55 files scanned, 0 errors / 0 warnings.
+- `./node_modules/.bin/jiti scripts/build-catalog.mjs --check`
+  reports "catalog: in sync (45 components, 46 files)".
+- `./node_modules/.bin/jiti scripts/sync-starter.mjs` copied/updated
+  142 files (52 single, 28 UI, 7 patterns, 10 sections, 45 cards);
+  `--check` reports "starter: in sync (142 files)".
+- `./node_modules/.bin/jiti scripts/check-site.mjs` — root site
+  check PASS: 8 pages, 0 errors; `--root starter` — starter site
+  check PASS: 8 pages, 0 errors.
+- Browser (normal mode, no baseline regeneration):
+  `./node_modules/.bin/jiti scripts/browser-test.mjs` 24/24 PASS
+  (16 interactions + 8 visual baselines, Chrome 159.0.8154.113);
+  no baseline regeneration during this final gate run; `lab-table-light`
+  refreshed earlier this wave for currency estimates.
+- `./node_modules/.bin/impeccable detect src` reports 0 warnings (no
+  output); `./node_modules/.bin/impeccable doctor` clean: "No drift
+  found."
+- Unrun (recorded in the rerun file): per-run live browser
+  interactive/keyboard-only/360px/200% zoom/dark-mode/reduced-motion/
+  screen-reader/visual snapshot passes, URL detector scan, and full
+  two-assessment critique synthesis; per-run contrast inherited from
+  the unchanged root tokens (80/80).
+- Counts unchanged: 28 UI primitives, catalog 45 components / 46
+  files (45 cards), starter 142 files, smoke 190 checks, browser
+  24 tests, contrast 80 pairs.

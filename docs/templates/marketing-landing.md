@@ -45,6 +45,13 @@ keeps one conversion point (the form) and avoids duplicated asks.
   `id="quote"` for the form or adapters reintroduce a duplicate.
 - A visible sample notice and no fake proof: sample prices, quote,
   and FAQ answers are labelled until replaced with real content.
+- The `FormCta` lede names what to include in the message (for example the
+  plan, pickup time, or cake/job details) so the reader knows what to write.
+- `FeatureRows` titles and bodies must not restate each other: the title
+  names the outcome, the body adds the detail. Keep every eyebrow
+  meaningful (a real category or place), never filler.
+- The footer carries one Back to top link only; do not duplicate it in both
+  a column and the bottom links.
 
 ## Adaptation steps
 
@@ -59,7 +66,11 @@ keeps one conversion point (the form) and avoids duplicated asks.
    real, then remove the notice section and its scoped style.
 7. Keep form labels, `required`, autocomplete, unique ids, and the
    heading order (h1 → card h2 → section h2s → row/plan/accordion h3).
-8. Update the `Base` title to your business and page.
+8. Update the `Base` title, `description`, and `siteName` to your
+   business and page (always override `description` and `siteName`;
+   add `canonical` when the page URL is known); replace `image` and
+   `imageAlt` together only when the site has its own OG card asset,
+   otherwise keep the default card and alt paired.
 9. Run `npm run build` and check the page at 360px and in dark mode.
 10. Use only semantic tokens and type-role classes; add no raw
     type sizes, hard-coded colour, or bare durations.

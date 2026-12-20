@@ -18,7 +18,10 @@ place.
 ## Composition
 
 - Shell: Base (title Project requests — Alder & Ash Woodworking sample data-list
-  template), Header, PageHeader, and a compact Footer closing the page.
+  template), Header, PageHeader, and a compact Footer closing the page. Always
+  override Base `description` and `siteName` for the page (and `canonical` when
+  the URL is known); replace `image` and `imageAlt` together only when the site
+  has its own OG card asset, otherwise keep the default card and alt paired.
 - Header carries brand Alder & Ash Woodworking (`brandHref="#top"`) and nav items
   Requests (`#request-list`, current) and Request form (`/templates/form`). It has no
   actions slot: the single primary action lives in PageHeader, never duplicated.
@@ -27,11 +30,12 @@ place.
 - PageHeader: eyebrow Shop admin, title Project requests, lede "Review new enquiries,
   estimates, and jobs on the bench." Its actions slot holds the primary Button New
   request (href `/templates/form`) and an icon-only Menu (triggerLabel More request
-  actions) with items Export CSV, Print summary, and Archive closed requests
-  (separatorBefore). The Menu dispatches `ds:menu-select`; wire each item id in your app.
+  actions) with items Export CSV, Print summary, and Archive selected
+  (separatorBefore, `danger: true`). The Menu dispatches `ds:menu-select`; wire each item id in your app. A bulk or destructive item must use `danger: true` and match a real selection — this Table is `selectable` with `rowIdKey="reference"` (rows use `reference`) and the Archive selected item is intended to be wired from `ds:table-select` in the consuming app (the sample ships no custom page JS) — or omit the bulk wording.
 - Section `#request-list` (aria-label Project requests) holds one `data-voice="quiet"`
-  wrapper around the toolbar and the state-preview Tabs, so dense work uses hairlines
-  and soft shadows instead of the punch voice.
+  wrapper over the entire dense work area — the toolbar, the state-preview Tabs, and
+  the Table, Pagination, and state panels inside those tabs — so dense work uses
+  hairlines and soft shadows instead of the punch voice.
 
 ## Filter toolbar
 
@@ -51,12 +55,15 @@ place.
 
 - Table caption Project requests; columns Reference (sortable), Client, Service,
   Estimate (CAD) (sortable), Status, Due (sortable). Rows are plain
-  `Record<string, string>` values, so the Table renders string cells only.
-- Estimate values are raw numeric strings with no currency symbols, which keeps the
-  numeric-aware client sort working; the column is right-aligned with tabular numerals,
+  `Record<string, string>` values, so the Table renders string cells only. The
+  Table is `selectable` with `rowIdKey="reference"` so the Archive selected
+  bulk action (`danger: true`) matches a real row selection.
+- Estimate values are raw numeric strings in this sample; formatted values with
+  currency symbols, commas, spaces, or a trailing % also parse and sort numerically
+  (formatted numeric-aware sorting). The column is right-aligned with tabular numerals,
   header included, and Due is tabular too. Status values are visible words (New, Quoted,
   Won, Closed), never color-only.
-- Summary line above the table states the range in words: "Showing 6 of 42 requests ·
+- The results summary line sits above the Table, inside the quiet wrapper, and states the range in words: "Showing 6 of 42 requests ·
   Page 2 of 7" (sample figures). Pagination follows with currentPage 2, totalPages 7,
   ariaLabel Request list pagination, and hrefForPage building
   `/templates/data-list?page=${page}`; inside the quiet wrapper its current page takes
@@ -113,12 +120,13 @@ place.
 4. Update the summary figures, Pagination current/total pages, and hrefForPage.
 5. Render one real state (populated, loading, empty, or error) from server/query state
    instead of the sample Tabs; remove the Tabs wrapper and unused panels, pass `live`
-   on an asynchronous error if needed, and wire the Menu `ds:menu-select` item ids and
-   the New request link.
+   on an asynchronous error if needed, and wire the Menu `ds:menu-select` item ids,
+   the `ds:table-select` selection (for Archive selected), and the New request link.
 6. Adapt the EmptyState and ErrorState copy and actions to your filtered-empty,
    no-data, and failure wording.
-7. Keep Estimate values as raw numeric strings so sorting stays numeric, and keep the
-   tabular right alignment.
+7. Keep Estimate values numeric or formatted (such as `$1,850`) so sorting stays
+   numeric; keep the tabular right alignment and the quiet wrapper over the whole
+   dense work area (toolbar, Tabs, Table/Pagination, state panels).
 8. Remove the visible sample notice (`data-template-note`) once real content is in place.
 9. Run `npm run build` and `npm run audit` with zero errors, and resolve every
    broken-anchor warning before publishing.

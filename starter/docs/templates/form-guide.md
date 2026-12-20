@@ -17,6 +17,11 @@ publishing, then remove the notice once real content is in place.
 
 - Shell: Base, Header, PageHeader, and Footer, plus one quiet Card inside a single
   narrow container (`ds-container--narrow`, 44rem). No Breadcrumbs, no sidebar.
+- Base metadata: always override `description` and `siteName` for the page
+  (and `canonical` when the URL is known); replace `image` and `imageAlt`
+  together only when the site has its own OG card asset, otherwise keep the
+  default card and alt paired. Tailwind preflight strips list markers,
+  so any custom content list restores `list-style` explicitly or uses `.ds-prose`.
 - PageHeader carries eyebrow Contact, title Request a quote, the two-working-day reply
   promise as lede, and a meta line with address, phone, email, and hours.
 - One quiet Card holds the whole form. Inside it, two fieldsets — About you and Your

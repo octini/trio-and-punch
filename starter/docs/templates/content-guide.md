@@ -41,6 +41,12 @@ both voices, with no new tokens, colours, or fonts.
   left rule, figures pair media with a muted caption, and the raw
   `table` fallback uses hairline rows when the `Table` component
   and its `.ds-tablewrap` are not used.
+- FAQ disclosure stays within the reading measure: wrap an
+  `Accordion` in `.ds-measure-prose` or use `FaqSection` (now capped at
+  the 65ch prose measure) so answers never run wider than the prose
+  column, and do not repeat the `PageHeader` lede
+  in the first summary. Use an em dash as a title separator only, never
+  mid-sentence.
 
 ## Template composition
 
@@ -83,7 +89,11 @@ is inherited by construction.
    heading `id` should be reachable from the rail.
 6. Replace the figure steps and caption, and the `Table` caption,
    columns, and rows.
-7. Replace every link and the page title metadata.
+7. Replace every link and the page title metadata; always override
+   `Base` `description` and `siteName` for the page (and `canonical`
+   when the URL is known) instead of keeping the system defaults;
+   replace `image` and `imageAlt` together only when the site has its
+   own OG card asset, otherwise keep the default card and alt paired.
 8. Keep the visible `data-template-note` sample notice until the
    copy is real, then remove the notice section and its scoped
    style.

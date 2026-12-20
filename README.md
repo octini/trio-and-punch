@@ -178,6 +178,11 @@ the starter. The starter copy-in set stays 142 files (52 single) and includes
 - `benchmarks/results/2026-12-18-baseline.md` + `.json` — baseline:
   4 runs, all hard gates pass, 0 blockers/majors, 5 minor tweaks,
   4 DONE-1; gaps fed back into the audit, playbook, and brief 04
+- `benchmarks/results/2026-12-19-v1.4.md` + `.json` — latest rerun
+  (v1.4): 4 runs against starter v1.3.1, all hard gates pass,
+  0 blockers/majors, 8 required minor tweaks, 4 DONE-1; gaps fed back
+  and fixed in the same wave (Table formatted numeric sort, template
+  Base metadata, playbook/template guidance)
 
 Run `npm run benchmark -- --help` for usage.
 
@@ -361,7 +366,9 @@ Repo map:
   `check <run-dir> --json`), and
   `benchmarks/results/2026-12-18-baseline.md` + `.json` (baseline:
   4 runs, all hard gates pass, 0 blockers/majors, 5 minor tweaks,
-  4 DONE-1; gaps fed back)
+  4 DONE-1; gaps fed back), and
+  `benchmarks/results/2026-12-19-v1.4.md` + `.json` (latest rerun:
+  4 DONE-1, gaps fed back and fixed)
 
 ## License
 

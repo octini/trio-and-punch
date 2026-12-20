@@ -455,7 +455,7 @@ inherits every system contract above:
   toast-only feedback.
 - **Page actions.** The icon-only `Menu` in the PageHeader actions has
   an accessible name via `triggerLabel` ("More request actions", with
-  Export CSV / Print summary / Archive closed requests) and follows
+  Export CSV / Print summary / Archive selected, `danger: true`) and follows
   the Menu keyboard/focus contract. `Table` rows are plain strings
   with no per-row actions — there are no dead row controls; per-row
   action support is a future `Table` enhancement, and page actions
@@ -774,7 +774,7 @@ Brand assets (`docs/brand.md`) and the Base metadata defaults inherit every cont
 
 - **Mark by shape, not colour alone.** The punch dot tile reads as a rounded square plus ink keyline plus one large centred coral dot; the keyline/shape carry the mark in greyscale, dark chrome, and at 16px tab size — never colour alone. The dark adaptive SVG swaps tile/keyline while the coral dot stays constant. Keep the clear space and minimum sizes from `docs/brand.md`; no text is baked into icons, so small sizes stay clean for assistive tech.
 - **Icon surfaces.** The apple touch icon is solid paper with no transparency and is never auto-inverted; the maskable icon keeps the mark inside the central safe zone so platform masks never clip it.
-- **Share image alt text.** The OG card carries real `alt` text: the `imageAlt` default (`Trio + Punch — warm paper, plum ink, and a little punch.`) is emitted as `og:image:alt`/`twitter:image:alt` whenever the image resolves, and every page should set a unique `imageAlt` describing its share image. Lab showcase images carry descriptive `alt` attributes.
+- **Share image alt text.** The OG card carries real `alt` text: the `imageAlt` default (`Trio + Punch — warm paper, plum ink, and a little punch.`) is emitted as `og:image:alt`/`twitter:image:alt` whenever the image resolves, Override `description` and `siteName` on every page; replace `image` and `imageAlt` together only when the page supplies its own Open Graph image asset — otherwise keep the default `/og-card.png` card and its default alt paired. Lab showcase images carry descriptive `alt` attributes.
 - **Metadata defaults.** Every page gets a unique `title` and `description`, `<html lang={lang}>` carries the `lang` prop for assistive-tech pronunciation, light/dark `theme-color` metas match the papers, and `canonical`/`og:image` URLs are absolute-only (resolved via `Astro.site` or absolute props; omitted rather than relative/localhost when unresolvable). Icon and manifest links are local files.
 - **No FOUC.** The `color-scheme` meta and blocking pre-paint script order (script immediately after `color-scheme`, before `<title>`) are preserved exactly, so the theme settles before first paint with no FOUC in either mode.
 - **Local only.** All 9 brand assets are local `public/` files — no external assets, fonts, or CDNs — and palette contrast is the unchanged 80/80 token matrix.

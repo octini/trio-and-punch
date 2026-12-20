@@ -45,6 +45,7 @@ const tableStateFn = (caption) => {
     sortStatus: wrap?.querySelector('[data-table-sort-status]')?.textContent ?? null,
     selectionStatus: wrap?.querySelector('[data-table-selection-status]')?.textContent ?? null,
     firstRowRef: firstRow?.querySelector('td[data-key="reference"]')?.textContent.trim() ?? null,
+    estimates: [...table.querySelectorAll('tbody tr')].map((r) => r.querySelector('td[data-key="estimate"]')?.textContent.trim() ?? null),
     estimateCell: estimateCell ? {
       text: estimateCell.textContent.trim(),
       textAlign: estimateCs.textAlign,
@@ -543,7 +544,7 @@ export default function register({ test }) {
     assert.ok(await page.eval(focusSortFn, CAPTION, 'estimate'));
     await page.press('Enter');
     s = await state();
-    assert.equal(s.firstRowRef, 'AA-1041', 'smallest estimate (640) sorts first');
+    assert.equal(s.firstRowRef, 'AA-1041', 'smallest formatted estimate ($640) sorts first');
     assert.equal(s.estimateSort, 'ascending');
     assert.equal(s.referenceSort, null, 'Reference th loses aria-sort');
     assert.equal(s.ariaSortThs.length, 1);
@@ -551,6 +552,18 @@ export default function register({ test }) {
     assert.equal(await activeSortKey(), 'estimate');
     assert.equal(s.estimateCell.textAlign, 'right');
     assert.ok(s.estimateCell.fontVariantNumeric.includes('tabular-nums'), `estimate cells use tabular numerals (got ${s.estimateCell.fontVariantNumeric})`);
+    assert.deepEqual(s.estimates, ['$640', '$1,850', '$4,820', '$5,600'], 'currency estimates sort numerically ascending');
+    assert.equal(s.ariaSortThs[0]?.key, 'estimate', 'aria-sort is active only on Estimate');
+
+    await page.press('Enter');
+    s = await state();
+    assert.deepEqual(s.estimates, ['$5,600', '$4,820', '$1,850', '$640'], 'currency estimates sort numerically descending');
+    assert.equal(s.estimateSort, 'descending');
+    assert.equal(s.referenceSort, null, 'Reference th still has no aria-sort');
+    assert.equal(s.ariaSortThs.length, 1);
+    assert.equal(s.ariaSortThs[0]?.key, 'estimate');
+    assert.equal(s.sortStatus, 'Sorted by Estimate (CAD), descending, 4 rows');
+    assert.equal(await activeSortKey(), 'estimate', 'focus stays on the Estimate sort button');
   });
 
   test('table selection', async (page) => {

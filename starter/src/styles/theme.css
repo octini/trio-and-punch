@@ -364,6 +364,8 @@
     gap: 0.375rem;
     max-width: var(--measure-prose);
   }
+  .ds-prose ul { list-style: disc; }
+  .ds-prose ol { list-style: decimal; }
   .ds-prose ul ul,
   .ds-prose ul ol,
   .ds-prose ol ul,

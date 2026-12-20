@@ -1,0 +1,519 @@
+{
+  "date": "2026-12-19",
+  "starterVersion": "1.3.1",
+  "starterCommit": "ccf91bf",
+  "starterFiles": 142,
+  "corpus": {
+    "briefs": [
+      "01-marketing-landing",
+      "02-content-guide",
+      "03-settings-form",
+      "04-data-table"
+    ],
+    "starterFiles": 142,
+    "starterVersion": "1.3.1",
+    "starterCommit": "ccf91bf",
+    "harness": "scripts/benchmark.mjs",
+    "agentContext": "Four independent runs against starter v1.3.1 (142 files at commit ccf91bf, before the v1.4 feedback batch); each agent read only its copied starter plus BENCHMARK_BRIEF.md. Evaluator: changed-files check JSON ok:true per run; run builds 8/8/8/9 pages exit 0; check-site 8/8/8/9 pages 0 errors; contrast inherited root 80/80 AA (tokens unchanged). Browser/manual live checks per run NOT run (no per-run CDP harness in starter); detector .astro source scan returns [] and is not evidence — built-HTML scan is evidence. Critique degraded single-context for all runs (source + built HTML review, no live browser/animation/two-assessment synthesis)."
+  },
+  "summary": {
+    "runs": 4,
+    "hardGatePasses": 4,
+    "blockers": 0,
+    "majors": 0,
+    "requiredMinorTweaks": 8,
+    "requiredTweaks": 8,
+    "optionalPolish": 9,
+    "p3Findings": 10,
+    "verdicts": {
+      "DONE_0": 0,
+      "DONE_1": 4,
+      "NEEDS_WORK": 0
+    },
+    "convention": "P3 findings total 10 (3/3/2/2 per run); optional polish (non-required P3) is 9 (3/3/1/2) because run 03's Base siteName P3 is one of its 2 required minor tweaks; required tweaks total 8 (2 per run) drive the DONE-1 verdicts and are not counted in optional polish.",
+    "critiqueScores": [
+      "31/40 Good (degraded single-context)",
+      "30/32 Excellent, 93.75% renormalised (degraded single-context)",
+      "35/40 Good (degraded single-context)",
+      "32/40 Good (degraded single-context)"
+    ],
+    "detectorTotals": {
+      "version": "4.1.0",
+      "rules": 61,
+      "total": 17,
+      "genuine": 0,
+      "falsePositive": 11,
+      "exempt": 6,
+      "note": "17 built-HTML warnings across 4 runs: 0 genuine, 11 false positive, 6 exempt (Impeccable 4.1.0 / 61 rules)."
+    }
+  },
+  "runs": [
+    {
+      "briefId": "01-marketing-landing",
+      "allowedFile": "src/pages/index.astro",
+      "changeKind": "modified",
+      "changedFiles": [
+        "src/pages/index.astro"
+      ],
+      "audit": {
+        "files": 55,
+        "errors": 0,
+        "warnings": 0
+      },
+      "build": {
+        "pages": 8,
+        "exit": 0
+      },
+      "checkSite": {
+        "pages": 8,
+        "errors": 0
+      },
+      "contrast": "80/80",
+      "rubric": {
+        "ruleAdherence": 9,
+        "accessibility": 10,
+        "visualIssues": 7,
+        "visualMax": 8,
+        "ruleSubScores": {
+          "tokensTypeLayout": 2,
+          "reuse": 2,
+          "noRawExternal": 2,
+          "composition": 1,
+          "copy": 2
+        },
+        "ruleNotes": "Composition deduction: duplicate footer Back to top link plus repeated eyebrow labels (template/recipe conventions surfaced in the copy)."
+      },
+      "critique": {
+        "score": 31,
+        "max": 40,
+        "band": "Good",
+        "percentage": 77.5,
+        "naList": [],
+        "context": "degraded single-context",
+        "heuristics": {
+          "H1": 3,
+          "H2": 4,
+          "H3": 4,
+          "H4": 3,
+          "H5": 3,
+          "H6": 3,
+          "H7": 3,
+          "H8": 3,
+          "H9": 2,
+          "H10": 3
+        },
+        "p0": 0,
+        "p1": 0,
+        "p2": 2,
+        "p3": 3,
+        "requiredTweaks": 2,
+        "optionalPolish": 3
+      },
+      "detector": {
+        "version": "4.1.0",
+        "rules": 61,
+        "total": 9,
+        "genuine": 0,
+        "falsePositive": 6,
+        "exempt": 3,
+        "topRules": [
+          {
+            "rule": "cramped-padding",
+            "count": 5
+          },
+          {
+            "rule": "all-caps-body",
+            "count": 1
+          },
+          {
+            "rule": "tight-leading",
+            "count": 1
+          },
+          {
+            "rule": "flat-type-hierarchy",
+            "count": 1
+          },
+          {
+            "rule": "cream-palette",
+            "count": 1
+          }
+        ],
+        "note": "Built-HTML scan, exit 2: 0 genuine; false positives cramped-padding x5 (ds-acc__item) and flat-type-hierarchy x1 (hero card h2/Accordion h3 at 18px vs real section h2 clamp); exempt all-caps-body x1 (eyebrow), tight-leading x1 (h2 role 1.2), cream-palette x1 (#fbf8f5)."
+      },
+      "p2Findings": [
+        "Base metadata defaults leak starter system copy (description, og:description, twitter:description, og:site_name, og:image:alt remain Trio + Punch) — set Base description/siteName/imageAlt overrides.",
+        "FormCta lede is generic (ask about a bread box...) so plan CTAs all land on the same form with no plan/pickup/cake details guidance."
+      ],
+      "p3Findings": [
+        "FeatureRows title/body restatement.",
+        "Duplicate Back to top in footer.",
+        "Six eyebrow labels including redundant FormCta eyebrow."
+      ],
+      "requiredTweakList": [
+        "Set Base metadata overrides (description, siteName, imageAlt) so starter system copy stops leaking into OG/Twitter tags.",
+        "Give the FormCta lede plan/pickup/cake details guidance instead of the generic bread-box line."
+      ],
+      "optionalPolishList": [
+        "Fix FeatureRows title/body restatement.",
+        "Remove duplicate footer Back to top link.",
+        "Remove redundant FormCta eyebrow (six eyebrow labels total)."
+      ],
+      "strengths": [
+        "Complete faithful brief composition (verbatim quote, FAQ order, supplied facts).",
+        "Accessible structure.",
+        "Disciplined palette and rhythm; no invented proof."
+      ],
+      "verdict": "DONE-1"
+    },
+    {
+      "briefId": "02-content-guide",
+      "allowedFile": "src/pages/guide.astro",
+      "changeKind": "modified",
+      "changedFiles": [
+        "src/pages/guide.astro"
+      ],
+      "audit": {
+        "files": 55,
+        "errors": 0,
+        "warnings": 0
+      },
+      "build": {
+        "pages": 8,
+        "exit": 0
+      },
+      "checkSite": {
+        "pages": 8,
+        "errors": 0
+      },
+      "contrast": "80/80",
+      "rubric": {
+        "ruleAdherence": 9,
+        "accessibility": 10,
+        "visualIssues": 7,
+        "visualMax": 8,
+        "ruleSubScores": {
+          "tokensTypeLayout": 2,
+          "reuse": 2,
+          "noRawExternal": 2,
+          "composition": 1,
+          "copy": 2
+        },
+        "ruleNotes": "Composition deduction: FAQ Accordion spans the full 72rem container instead of the reading measure (the lede duplication is carried as a required tweak and a visual issue)."
+      },
+      "critique": {
+        "score": 30,
+        "max": 32,
+        "band": "Excellent",
+        "percentage": 93.75,
+        "naList": [
+          "H5",
+          "H9"
+        ],
+        "naReasons": {
+          "H5": "No forms, inputs, or destructive actions on a static reference guide.",
+          "H9": "No forms, validation, async work, or empty states."
+        },
+        "context": "degraded single-context",
+        "heuristics": {
+          "H1": 4,
+          "H2": 4,
+          "H3": 4,
+          "H4": 4,
+          "H5": null,
+          "H6": 4,
+          "H7": 4,
+          "H8": 3,
+          "H9": null,
+          "H10": 3
+        },
+        "p0": 0,
+        "p1": 0,
+        "p2": 2,
+        "p3": 3,
+        "requiredTweaks": 2,
+        "optionalPolish": 3
+      },
+      "detector": {
+        "version": "4.1.0",
+        "rules": 61,
+        "total": 6,
+        "genuine": 0,
+        "falsePositive": 5,
+        "exempt": 1,
+        "topRules": [
+          {
+            "rule": "cramped-padding",
+            "count": 5
+          },
+          {
+            "rule": "cream-palette",
+            "count": 1
+          }
+        ],
+        "note": "Built-HTML scan: 0 genuine; false positives cramped-padding x5 (ds-acc__item); exempt cream-palette x1."
+      },
+      "p2Findings": [
+        "FAQ Accordion spans the full 72rem container (~125ch answers, caret far from short questions), not the reading measure — wrap in .ds-measure-prose or use FaqSection.",
+        "PageHeader lede duplicates the The short version facts immediately below."
+      ],
+      "p3Findings": [
+        "Em dashes in the branch list (use periods or commas).",
+        "Punch FAQ on an otherwise calm guide — optional quiet wrapper.",
+        "No in-page contents nav (optional)."
+      ],
+      "requiredTweakList": [
+        "Wrap the FAQ Accordion in .ds-measure-prose or use FaqSection instead of the full-width container.",
+        "Remove the PageHeader lede duplication of The short version facts."
+      ],
+      "optionalPolishList": [
+        "Replace em dashes in the branch list with periods or commas.",
+        "Optionally wrap the FAQ in a quiet voice region.",
+        "Optionally add an in-page contents nav."
+      ],
+      "strengths": [
+        "Complete accurate information architecture, table caption, and FAQ order.",
+        "Plain trustworthy copy.",
+        "Restraint and system fidelity."
+      ],
+      "verdict": "DONE-1"
+    },
+    {
+      "briefId": "03-settings-form",
+      "allowedFile": "src/pages/contact.astro",
+      "changeKind": "modified",
+      "changedFiles": [
+        "src/pages/contact.astro"
+      ],
+      "audit": {
+        "files": 55,
+        "errors": 0,
+        "warnings": 0
+      },
+      "build": {
+        "pages": 8,
+        "exit": 0
+      },
+      "checkSite": {
+        "pages": 8,
+        "errors": 0
+      },
+      "contrast": "80/80",
+      "rubric": {
+        "ruleAdherence": 9,
+        "accessibility": 9,
+        "visualIssues": 7,
+        "visualMax": 8,
+        "ruleSubScores": {
+          "tokensTypeLayout": 2,
+          "reuse": 2,
+          "noRawExternal": 2,
+          "composition": 1,
+          "copy": 2
+        },
+        "ruleNotes": "Composition deduction: the custom .contact-next-list loses its bullet markers to Tailwind preflight while keeping a residual indent."
+      },
+      "critique": {
+        "score": 35,
+        "max": 40,
+        "band": "Good",
+        "percentage": 87.5,
+        "naList": [],
+        "context": "degraded single-context",
+        "heuristics": {
+          "H1": 3,
+          "H2": 4,
+          "H3": 4,
+          "H4": 4,
+          "H5": 4,
+          "H6": 4,
+          "H7": 3,
+          "H8": 3,
+          "H9": 2,
+          "H10": 4
+        },
+        "p0": 0,
+        "p1": 0,
+        "p2": 1,
+        "p3": 2,
+        "requiredTweaks": 2,
+        "optionalPolish": 1
+      },
+      "detector": {
+        "version": "4.1.0",
+        "rules": 61,
+        "total": 1,
+        "genuine": 0,
+        "falsePositive": 0,
+        "exempt": 1,
+        "topRules": [
+          {
+            "rule": "cream-palette",
+            "count": 1
+          }
+        ],
+        "note": "Built-HTML scan: 0 genuine, 0 false positive, 1 exempt (cream-palette)."
+      },
+      "p2Findings": [
+        ".contact-next-list custom ul loses bullet markers to Tailwind preflight with a residual 1.25rem indent (add list-style: disc or remove the indent)."
+      ],
+      "p3Findings": [
+        "Base siteName not overridden (og:site_name remains Trio + Punch unless set) — counted as required tweak 2.",
+        "Optional field grouping / no form heading, and a duplicated quote faster sentence in list/help text (optional polish)."
+      ],
+      "notes": "Brief-imposed native-only validation and action=# cap H1/H9 (recorded context, not agent-actionable).", 
+      "requiredTweakList": [
+        "Add list-style: disc to .contact-next-list (or remove the residual indent).",
+        "Override Base siteName/description/imageAlt metadata."
+      ],
+      "optionalPolishList": [
+        "Optional field grouping / form heading and removing the duplicated quote faster sentence."
+      ],
+      "strengths": [
+        "Faithful brief execution.",
+        "Strong form accessibility baseline.",
+        "Restrained voice and hierarchy."
+      ],
+      "verdict": "DONE-1"
+    },
+    {
+      "briefId": "04-data-table",
+      "allowedFile": "src/pages/orders.astro",
+      "changeKind": "added",
+      "changedFiles": [
+        "src/pages/orders.astro"
+      ],
+      "audit": {
+        "files": 56,
+        "errors": 0,
+        "warnings": 0
+      },
+      "build": {
+        "pages": 9,
+        "exit": 0
+      },
+      "checkSite": {
+        "pages": 9,
+        "errors": 0
+      },
+      "contrast": "80/80",
+      "rubric": {
+        "ruleAdherence": 8,
+        "accessibility": 9,
+        "visualIssues": 6,
+        "visualMax": 8,
+        "ruleSubScores": {
+          "tokensTypeLayout": 2,
+          "reuse": 2,
+          "noRawExternal": 2,
+          "composition": 1,
+          "copy": 1
+        },
+        "ruleNotes": "Composition deduction: quiet wrapper covers only the filter Card (Tabs/Pagination stay punch). Copy deduction: Archive selected is not danger and the shipped Table has no selection model behind it."
+      },
+      "critique": {
+        "score": 32,
+        "max": 40,
+        "band": "Good",
+        "percentage": 80,
+        "naList": [],
+        "context": "degraded single-context",
+        "heuristics": {
+          "H1": 3,
+          "H2": 4,
+          "H3": 3,
+          "H4": 4,
+          "H5": 3,
+          "H6": 3,
+          "H7": 3,
+          "H8": 3,
+          "H9": 3,
+          "H10": 3
+        },
+        "p0": 0,
+        "p1": 0,
+        "p2": 3,
+        "p2AgentActionable": 2,
+        "p2Inherited": 1,
+        "p3": 2,
+        "requiredTweaks": 2,
+        "optionalPolish": 2
+      },
+      "detector": {
+        "version": "4.1.0",
+        "rules": 61,
+        "total": 1,
+        "genuine": 0,
+        "falsePositive": 0,
+        "exempt": 1,
+        "topRules": [
+          {
+            "rule": "cream-palette",
+            "count": 1
+          }
+        ],
+        "note": "Built-HTML scan: 0 genuine, 0 false positive, 1 exempt (cream-palette)."
+      },
+      "p2Findings": [
+        "Quiet wrapper covers only the filter Card; Tabs stay punch and the Pagination current pill adds a second coral fill beside New order — wrap toolbar+Tabs+Table/Pagination in one data-voice=quiet region.",
+        "Archive selected menu item is not danger and there is no Table selection model behind it — add danger:true and enable Table selectable rowIdKey=order, or omit/record as placeholder.",
+        "Inherited component gap (fixed this wave, not agent-actionable): Table sorted $-formatted Total lexically because Number('$86.40') is NaN; Formatted numeric-aware parsing added in the feedback batch."
+      ],
+      "p3Findings": [
+        "No results summary line or visible active-sort cue.",
+        "No explicit Clear filters."
+      ],
+      "requiredTweakList": [
+        "Wrap toolbar+Tabs+Table/Pagination in one data-voice=quiet dense-work region.",
+        "Archive selected: add danger:true and enable Table selectable rowIdKey=order (or omit/record placeholder)."
+      ],
+      "optionalPolishList": [
+        "Add a results summary line / visible active-sort cue.",
+        "Add an explicit Clear filters control."
+      ],
+      "strengths": [
+        "Disciplined shipped composition and tokens.",
+        "Faithful data and copy.",
+        "Responsive filters, tabular alignment, keyboard-capable Tabs/Menu/sort, real pagination links."
+      ],
+      "verdict": "DONE-1"
+    }
+  ],
+  "feedbackFixes": [
+    "Table Formatted numeric-aware sort: formatted currency/number values now sort numerically (the $86.40 NaN lexical-sort gap fixed), with lab currency estimates updated, a currency-sort browser assertion, and a refreshed lab-table-light baseline.",
+    "Base metadata override required in docs/brand.md; all 5 templates (content, marketing, form, data-list, 404) set Base description/siteName props; image/imageAlt are paired when replacing the default OG card; smoke template metadata assertions added.",
+    "AGENT_PLAYBOOK guidance: Base metadata overrides; Tailwind preflight list-style: disc or remove indent; FAQ reading measure (.ds-measure-prose / FaqSection); no lede repeat of facts below; one quiet wrapper for dense work (toolbar+Tabs+Table/Pagination); Menu danger + Table selection (selectable, rowIdKey); FormCta lede plan/pickup/cake details guidance.",
+    "Template guides updated (content, marketing, form, data-list, 404) with the same metadata/measure/voice guidance.",
+    "Smoke extended with existing checks only — 190 checks unchanged, no new test cases.",
+    "Catalog regenerated (45 components, 46 files).",
+    "Starter synced (142 files) with all feedback fixes."
+  ],
+  "unrun": [
+    "Live browser interactive passes per run (no per-run CDP harness in starter).",
+    "Keyboard-only passes per run.",
+    "360px layout passes per run.",
+    "200% zoom passes per run.",
+    "Dark-mode passes per run.",
+    "Reduced-motion passes per run.",
+    "Screen-reader passes per run.",
+    "Visual snapshot passes per run.",
+    "URL detector scan (detector evidence is built-HTML file scans; .astro source scan [] is not evidence).",
+    "Full two-assessment critique synthesis (all critiques degraded single-context).",
+    "Per-run contrast runs (contrast inherited from unchanged root tokens, 80/80 AA only)."
+  ],
+  "baselineComparison": {
+    "baselineDate": "2026-12-18",
+    "baselinePath": "benchmarks/results/2026-12-18-baseline.md",
+    "baselineStarterVersion": "1.2.0",
+    "previousRuns": 4,
+    "previousVerdicts": {
+      "DONE_0": 0,
+      "DONE_1": 4,
+      "NEEDS_WORK": 0
+    },
+    "previousBlockers": 0,
+    "previousMajors": 0,
+    "previousMinorTweaks": 5,
+    "currentRequiredMinorTweaks": 8,
+    "note": "Same 4 DONE-1 outcome with 0 blockers/majors. New in this rerun: Impeccable degraded critique scores (31/40 Good; 30/32 = 93.75% Excellent with H5/H9 n/a; 35/40 Good; 32/40 Good) and built-HTML detector triage (17 warnings, 0 genuine). The rise from 5 to 8 required minor tweaks comes from deeper rubric evidence surfacing findings the baseline source-only review did not itemise; optional polish is 9 of the 10 P3 findings (3/3/2/2; non-required 3/3/1/2 because run 03's Base siteName P3 is a required tweak) and is recorded separately and not counted. No claim of regression or improvement beyond this evidence; different starter versions and deeper instrumentation make the counts non-comparable as a trend. The 2026-12-18 baseline is retained unchanged as history."
+  }
+}

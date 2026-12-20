@@ -2053,7 +2053,7 @@
       "variants": [
         "native semantic table in a labelled focusable scroll region (role=region, tabindex=0, named by the caption id)",
         "wide tables with more than 4 visible columns get a 40rem min-width and scroll inside the region",
-        "sortable columns (real header buttons, aria-sort on the active header only)",
+        "sortable columns (real header buttons, aria-sort on the active header only; formatted numeric-aware sorting parses currency symbols, commas, spaces and a trailing % when every body cell parses)",
         "unsortable columns (plain header)",
         "Column align start/end plus tabular numerals",
         "selectable native checkbox column with select-all indeterminate state",
@@ -2088,7 +2088,7 @@
       ],
       "accessibility": [
         "Native table semantics: unique caption, th scope=col, and no role=grid; the wrapper is a labelled focusable scroll region (role=region, tabindex=0, aria-labelledby the caption id, fallback aria-label Scrollable table) with a 2px accent-strong focus-visible ring",
-        "Sort buttons are real buttons in header cells with visible labels; aria-sort only on the active header (ascending/descending, never on all headers); sorting moves body rows only, keeps focus, and announces through a hidden polite role=status line 'Sorted by <column>, <direction>, N rows'; never aria-live on the table",
+        "Sort buttons are real buttons in header cells with visible labels; aria-sort only on the active header (ascending/descending, never on all headers); formatted numeric-aware sorting parses currency, commas, spaces and trailing % (fixed decimals, finite values) when every body cell parses, else locale text; sorting moves body rows only, keeps focus, and announces through a hidden polite role=status line 'Sorted by <column>, <direction>, N rows'; never aria-live on the table",
         "Selection uses native checkboxes: header aria-label Select all rows, row aria-label Select row <id>, select-all indeterminate when partial, 2.75rem (44px) label hit areas, checked box plus accent-soft tint plus accent-strong text (never colour alone), and a hidden polite count status",
         "Row action triggers are quiet hairline icon-only Menus named '<rowActionsLabel> for <rowLabel>' (for example Request actions for AA-1042) with 2.75rem (44px) targets and the Menu APG keyboard model; ds:menu-select is proxied as ds:table-action with the row id",
         "No sticky header by default and no card reflow; the page reflows while the table scrolls in its region; no animations or transitions, so reduced-motion safe by construction; selected pair accent-strong on accent-soft passes AA in both modes (8.50 light / 7.33 dark, 48/48 unchanged)",
@@ -2099,7 +2099,7 @@
         "Wide admin tables that scroll inside their labelled region at narrow widths",
         "Tables needing native row selection with a select-all header and a selection count",
         "Tables with per-row actions behind one quiet Menu trigger per row",
-        "Numeric columns right-aligned (align end) with tabular numerals and units in the header"
+        "Numeric and formatted currency columns right-aligned (align end) with tabular numerals and units in the header; formatted currency values sort numerically"
       ],
       "avoid": [
         {
@@ -2127,7 +2127,7 @@
           "reason": "Selection needs the checked box plus tint plus strong text and the polite count, never colour alone."
         }
       ],
-      "example": "```astro\nimport Table from '../components/ui/Table.astro';\n<Table caption=\"Project requests\" columns={[{ key: 'reference', label: 'Reference', sortable: true }, { key: 'client', label: 'Client' }, { key: 'estimate', label: 'Estimate (CAD)', sortable: true, align: 'end', tabular: true }, { key: 'due', label: 'Due', sortable: true, tabular: true }]} rows={[{ reference: 'AA-1042', client: 'Maple & Main Café', estimate: '4820', due: '2026-12-18' }, { reference: 'AA-1041', client: 'Harbourview Dental', estimate: '640', due: '2026-12-17' }]} selectable rowIdKey=\"reference\" selected={['AA-1042']} rowActions={[{ id: 'view-request', label: 'View request' }, { id: 'edit-estimate', label: 'Edit estimate' }, { id: 'archive-request', label: 'Archive request', danger: true, separatorBefore: true }]} rowActionsLabel=\"Request actions\" />\n```",
+      "example": "```astro\nimport Table from '../components/ui/Table.astro';\n<Table caption=\"Project requests\" columns={[{ key: 'reference', label: 'Reference', sortable: true }, { key: 'client', label: 'Client' }, { key: 'estimate', label: 'Estimate (CAD)', sortable: true, align: 'end', tabular: true }, { key: 'due', label: 'Due', sortable: true, tabular: true }]} rows={[{ reference: 'AA-1042', client: 'Maple & Main Café', estimate: '$4,820', due: '2026-12-18' }, { reference: 'AA-1041', client: 'Harbourview Dental', estimate: '$640', due: '2026-12-17' }]} selectable rowIdKey=\"reference\" selected={['AA-1042']} rowActions={[{ id: 'view-request', label: 'View request' }, { id: 'edit-estimate', label: 'Edit estimate' }, { id: 'archive-request', label: 'Archive request', danger: true, separatorBefore: true }]} rowActionsLabel=\"Request actions\" />\n```",
       "agentCard": "docs/components/table.md"
     },
     {

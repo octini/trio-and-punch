@@ -121,7 +121,7 @@ Canonical sample body: `The page you asked for is not here. The address may have
 | ErrorState | `We couldn’t load requests`, body `Check your connection and try again.`, action `Try again` |
 | Table | Caption names the data: `Project requests`. Column headings use sentence case: `Estimate (CAD)`, `Due date` |
 | Tooltip | Ten words or fewer, sentence case, no period. Plain help for one control, never essential content |
-| Menu | Action labels in sentence case: `Export CSV`, `Print summary`, `Archive closed requests` |
+| Menu | Action labels in sentence case: `Export CSV`, `Print summary`, `Archive selected` |
 | Tabs and Accordion | Plain sentence-case labels that match the content they open |
 | Modal | Title asks the outcome, as in `Delete 3 drafts?` Body states the consequence |
 | Badge | Visible status word, never color alone: `New`, `Quoted`, `Won`, `Closed` |

@@ -44,7 +44,7 @@ const statusOptions = [
 const menuItems = [
   { id: 'export-csv', label: 'Export CSV' },
   { id: 'print-summary', label: 'Print summary' },
-  { id: 'archive-closed', label: 'Archive closed requests', separatorBefore: true },
+  { id: 'archive-selected', label: 'Archive selected', separatorBefore: true, danger: true },
 ];
 
 const columns = [
@@ -74,7 +74,7 @@ const stateTabs = [
 
 const skeletonRows = [0, 1, 2, 3];
 ---
-<Base title="Project requests — Alder & Ash Woodworking sample data-list template">
+<Base title="Project requests — Alder & Ash Woodworking sample data-list template" description="Alder & Ash Woodworking sample project requests list for reviewing enquiries, estimates, and jobs on the bench." siteName="Alder & Ash Woodworking">
   <Header brandLabel="Alder & Ash Woodworking" brandHref="#top" items={navItems} />
   <main id="main-content" tabindex="-1" data-template="data-list">
     <span id="top" aria-hidden="true"></span>
@@ -95,7 +95,7 @@ const skeletonRows = [0, 1, 2, 3];
         <div slot="all">
           <div class="dl-results ds-stack">
             <p class="ds-type-body-sm dl-summary">Showing 6 of 42 requests · Page 2 of 7</p>
-            <Table caption="Project requests" columns={columns} rows={rows} />
+            <Table caption="Project requests" columns={columns} rows={rows} selectable rowIdKey="reference" />
             <Pagination currentPage={2} totalPages={7} hrefForPage={(page) => `/templates/data-list?page=${page}`} ariaLabel="Request list pagination" />
           </div>
         </div>

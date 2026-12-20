@@ -88,6 +88,14 @@ Baseline recorded at `benchmarks/results/2026-12-18-baseline.md` (machine-readab
 
 Gaps fed back into the system: an audit `broken-anchor` warning for dead in-page fragment links, required `Select` placeholder-option guidance in the playbook and definition of done, a `Table` row-actions limitation note in the playbook, the brief 04 clarification (static placeholder button, aligned tab/caption wording), and this README's spacing typo fix.
 
+### v1.4 rerun — 2026-12-19
+
+Latest rerun recorded at `benchmarks/results/2026-12-19-v1.4.md` (machine-readable twin: `benchmarks/results/2026-12-19-v1.4.json`): 4 independent runs against starter v1.3.1 (142 files, commit `ccf91bf`, before the v1.4 feedback batch), all hard gates passed, 0 blockers/majors, 8 required minor tweaks (2 per run), 4×DONE-1; optional polish 9 (of 10 P3 findings 3/3/2/2; non-required 3/3/1/2) recorded separately and not counted. Section F: degraded single-context critique 31/40 Good, 30/32 Excellent (93.75%, H5/H9 n/a), 35/40 Good, 32/40 Good; built-HTML detector (Impeccable 4.1.0, 61 rules) 17 warnings, 0 genuine.
+
+Gaps fed back and fixed in the same wave: `Table` Formatted numeric-aware sort (plus lab currency estimates, currency-sort browser assertion, `lab-table-light` baseline); Base metadata overrides required in `docs/brand.md`, `description`/`siteName` set on all 5 templates (`image`/`imageAlt` paired when replacing the default OG card) with smoke assertions; playbook guidance (metadata, preflight list-style, FAQ measure, no lede repeat, quiet dense-work wrapper, Menu danger + Table selection, FormCta lede) and template guides (content/marketing/form/data-list/404); smoke extended (190 checks unchanged); catalog regenerated (45/46); starter synced (142 files).
+
+Unrun per run: live browser interactive/keyboard-only/360px/200% zoom/dark-mode/reduced-motion/screen-reader/visual snapshot passes (no per-run CDP harness in the starter), URL detector scan, and full two-assessment critique synthesis — every critique above is degraded single-context, and contrast is inherited root 80/80 only. The 2026-12-18 baseline above is retained unchanged as history.
+
 Future runs append new dated result files under `benchmarks/results/` without editing history.
 
 ## Gap feedback loop
