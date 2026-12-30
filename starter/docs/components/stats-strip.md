@@ -11,6 +11,7 @@
 | id | `string` | no |
 | label | `string` | no |
 | items | `StatItem[]` | yes |
+| surface | `'paper' \| 'support-1' \| 'support-2'` | no |
 
 ## Slots
 
@@ -20,6 +21,7 @@
 
 - 2–4 stats recommended (max 4)
 - optional label and per-stat note
+- surface paper (default) / support-1 / support-2
 
 ## States
 
@@ -36,6 +38,10 @@
 - `border-hairline`
 - `ink`
 - `muted`
+- `accent-ink`
+- `support-1-soft`
+- `support-2-soft`
+- `radius-card`
 - `layout-gutter`
 - `layout-section-compact`
 
@@ -44,6 +50,7 @@
 - Landmark section labelled "Key numbers"; values are plain paragraphs, not headings
 - Values use tabular numerals so digits align across the strip
 - Every number must be real and checkable; invented figures are a content defect, not decoration
+- surface support-1/support-2 renders tinted panels with accent-ink value/label/note text (AA in both modes); the label above the strip stays muted on paper
 
 ## Use for
 
@@ -59,5 +66,5 @@
 
 ```astro
 import StatsStrip from '../sections/StatsStrip.astro';
-<StatsStrip label="The shop in three numbers" items={[{ value: '10–6', label: 'Open Monday to Saturday', note: 'Closed Sundays' }, { value: '2 days', label: 'Typical special order', note: 'Most titles arrive in two days' }, { value: '12', label: 'Seats at the book club', note: 'Thursdays at 7 pm' }]} />
+<StatsStrip surface="support-1" label="The shop in three numbers" items={[{ value: '10–6', label: 'Open Monday to Saturday', note: 'Closed Sundays' }, { value: '2 days', label: 'Typical special order', note: 'Most titles arrive in two days' }, { value: '12', label: 'Seats at the book club', note: 'Thursdays at 7 pm' }]} />
 ```

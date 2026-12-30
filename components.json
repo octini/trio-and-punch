@@ -325,7 +325,9 @@
       "variants": [
         "accent",
         "neutral (default)",
-        "outline"
+        "outline",
+        "support-1",
+        "support-2"
       ],
       "states": [
         "resting"
@@ -333,19 +335,24 @@
       "tokens": [
         "accent-soft",
         "accent-strong",
+        "accent-ink",
         "ink",
         "muted",
+        "support-1-soft",
+        "support-2-soft",
         "radius-pill"
       ],
       "accessibility": [
         "Non-interactive span; do not put a button or link inside it",
         "Text remains readable without colour: the label or count carries the meaning",
-        "Punch by default; wrap in data-voice=\"quiet\" for hairlines and no shadow"
+        "Punch by default; wrap in data-voice=\"quiet\" for hairlines and no shadow",
+        "support-1/support-2 variants are ambient cool tags: accent-ink text on the light support tints passes AA in both modes"
       ],
       "useFor": [
         "Tags and categories",
         "Counts beside a label",
-        "Short status emphasis paired with text"
+        "Short status emphasis paired with text",
+        "Ambient cool tags (support-1/support-2) for secondary labelling"
       ],
       "avoid": [
         {
@@ -357,7 +364,7 @@
           "reason": "Use Toast for transient confirmations, Badge for persistent labels in place."
         }
       ],
-      "example": "```astro\nimport Badge from '../components/ui/Badge.astro';\n<Badge variant=\"accent\" icon=\"check\">In stock</Badge>\n```",
+      "example": "```astro\nimport Badge from '../components/ui/Badge.astro';\n<Badge variant=\"accent\" icon=\"check\">In stock</Badge>\n<Badge variant=\"support-1\" icon=\"tray\">Fiction</Badge>\n<Badge variant=\"support-2\">In stock</Badge>\n```",
       "agentCard": "docs/components/badge.md"
     },
     {
@@ -3742,32 +3749,47 @@
           "name": "org",
           "type": "string",
           "required": false
+        },
+        {
+          "name": "surface",
+          "type": "'paper' | 'support-1' | 'support-2'",
+          "required": false
         }
       ],
       "slots": [],
       "events": [],
       "variants": [
         "single quote only",
-        "optional label, role, and org"
+        "optional label, role, and org",
+        "surface paper (default) / support-1 / support-2"
       ],
       "states": [
         "resting"
       ],
       "tokens": [
         "paper",
+        "paper-raised",
         "ink",
         "muted",
+        "border",
+        "accent-ink",
+        "accent-strong",
+        "support-1-soft",
+        "support-2-soft",
+        "radius-card",
         "layout-section",
         "measure-prose"
       ],
       "accessibility": [
         "Landmark section labelled \"Quote\"; the quotation is a real blockquote and the attribution a figcaption",
         "The name renders strong in ink while role/org stay muted but full-contrast body text",
-        "Use only real, attributable quotes; a placeholder quote teaches readers to distrust the page"
+        "Use only real, attributable quotes; a placeholder quote teaches readers to distrust the page",
+        "surface support-1/support-2: light mode is a full-bleed support-soft band with accent-ink text (AA both modes); dark mode returns to paper with the figure as an inset paper-raised panel (accent-strong label, ink name, muted caption)"
       ],
       "useFor": [
         "One strong testimonial or press quote at the narrow reading measure",
-        "Breaking up a long page with a single human voice"
+        "Breaking up a long page with a single human voice",
+        "A cool ambient band under the quote (surface support-1/support-2)"
       ],
       "avoid": [
         {
@@ -3779,7 +3801,7 @@
           "reason": "Use StatsStrip for numbers; QuoteSection is for one attributed voice."
         }
       ],
-      "example": "```astro\nimport QuoteSection from '../sections/QuoteSection.astro';\n<QuoteSection label=\"From the shop\" quote=\"The staff picks shelf does the reading list for me — and every note says why.\" name=\"Marion L.\" role=\"Thursday fiction club member\" />\n```",
+      "example": "```astro\nimport QuoteSection from '../sections/QuoteSection.astro';\n<QuoteSection surface=\"support-2\" label=\"From the shop\" quote=\"The staff picks shelf does the reading list for me — and every note says why.\" name=\"Marion L.\" role=\"Thursday fiction club member\" />\n```",
       "agentCard": "docs/components/quote-section.md"
     },
     {
@@ -3804,13 +3826,19 @@
           "name": "items",
           "type": "StatItem[]",
           "required": true
+        },
+        {
+          "name": "surface",
+          "type": "'paper' | 'support-1' | 'support-2'",
+          "required": false
         }
       ],
       "slots": [],
       "events": [],
       "variants": [
         "2–4 stats recommended (max 4)",
-        "optional label and per-stat note"
+        "optional label and per-stat note",
+        "surface paper (default) / support-1 / support-2"
       ],
       "states": [
         "resting"
@@ -3821,13 +3849,18 @@
         "border-hairline",
         "ink",
         "muted",
+        "accent-ink",
+        "support-1-soft",
+        "support-2-soft",
+        "radius-card",
         "layout-gutter",
         "layout-section-compact"
       ],
       "accessibility": [
         "Landmark section labelled \"Key numbers\"; values are plain paragraphs, not headings",
         "Values use tabular numerals so digits align across the strip",
-        "Every number must be real and checkable; invented figures are a content defect, not decoration"
+        "Every number must be real and checkable; invented figures are a content defect, not decoration",
+        "surface support-1/support-2 renders tinted panels with accent-ink value/label/note text (AA in both modes); the label above the strip stays muted on paper"
       ],
       "useFor": [
         "A compact band of factual numbers (hours, counts, typical times)",
@@ -3843,7 +3876,7 @@
           "reason": "Cards inflate each number into a panel; the strip keeps them quiet and scannable."
         }
       ],
-      "example": "```astro\nimport StatsStrip from '../sections/StatsStrip.astro';\n<StatsStrip label=\"The shop in three numbers\" items={[{ value: '10–6', label: 'Open Monday to Saturday', note: 'Closed Sundays' }, { value: '2 days', label: 'Typical special order', note: 'Most titles arrive in two days' }, { value: '12', label: 'Seats at the book club', note: 'Thursdays at 7 pm' }]} />\n```",
+      "example": "```astro\nimport StatsStrip from '../sections/StatsStrip.astro';\n<StatsStrip surface=\"support-1\" label=\"The shop in three numbers\" items={[{ value: '10–6', label: 'Open Monday to Saturday', note: 'Closed Sundays' }, { value: '2 days', label: 'Typical special order', note: 'Most titles arrive in two days' }, { value: '12', label: 'Seats at the book club', note: 'Thursdays at 7 pm' }]} />\n```",
       "agentCard": "docs/components/stats-strip.md"
     }
   ]

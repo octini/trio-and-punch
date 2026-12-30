@@ -21,6 +21,8 @@
 - accent
 - neutral (default)
 - outline
+- support-1
+- support-2
 
 ## States
 
@@ -34,8 +36,11 @@
 
 - `accent-soft`
 - `accent-strong`
+- `accent-ink`
 - `ink`
 - `muted`
+- `support-1-soft`
+- `support-2-soft`
 - `radius-pill`
 
 ## Accessibility
@@ -43,12 +48,14 @@
 - Non-interactive span; do not put a button or link inside it
 - Text remains readable without colour: the label or count carries the meaning
 - Punch by default; wrap in data-voice="quiet" for hairlines and no shadow
+- support-1/support-2 variants are ambient cool tags: accent-ink text on the light support tints passes AA in both modes
 
 ## Use for
 
 - Tags and categories
 - Counts beside a label
 - Short status emphasis paired with text
+- Ambient cool tags (support-1/support-2) for secondary labelling
 
 ## Avoid — use instead
 
@@ -60,4 +67,6 @@
 ```astro
 import Badge from '../components/ui/Badge.astro';
 <Badge variant="accent" icon="check">In stock</Badge>
+<Badge variant="support-1" icon="tray">Fiction</Badge>
+<Badge variant="support-2">In stock</Badge>
 ```

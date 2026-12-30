@@ -62,22 +62,24 @@ Text on or beside a chart still meets 4.5:1 (WCAG 1.4.3 uses
 the same paper surfaces; the contrast script gates the text
 pairs at 4.5:1). Lowest gated data pair is 4.59:1.
 
-Categorical roles, in fixed order:
+Categorical roles, in cool-first order data-2 → data-3 → data-1:
 
 | Token | Light | On paper | On paper-raised | Dark | On paper | On paper-raised |
 |---|---|---|---|---|---|---|
-| data-1 | #7a0e35 | 10.22:1 | 10.82:1 | #ffb3c6 | 9.92:1 | 8.55:1 |
 | data-2 | #3f57b8 | 6.08:1 | 6.43:1 | #a9bbff | 8.90:1 | 7.67:1 |
 | data-3 | #0e6a55 | 6.18:1 | 6.54:1 | #7fe6cb | 11.16:1 | 9.62:1 |
+| data-1 | #7a0e35 | 10.22:1 | 10.82:1 | #ffb3c6 | 9.92:1 | 8.55:1 |
 | data-neutral | #6b5a78 | 5.91:1 | 6.25:1 | #c4b3cc | 8.45:1 | 7.28:1 |
 
 Rules for categorical color:
 
-- Use data-1, data-2, and data-3 in that fixed order for the
-  first three series. data-neutral is for Other, totals, and
-  unclassified remainder. Maximum 3 categorical series plus
-  Other; group anything beyond that into Other.
-- Never cycle back to data-1 for a fourth series, and never
+- Use data-2 (periwinkle, lead series), data-3 (mint), and
+  data-1 (berry, optional third and quiet) in that cool-first
+  order — data-2 → data-3 → data-1 — for the first three series.
+  data-neutral is for Other, totals, and unclassified remainder.
+  Maximum 3 categorical series plus Other; group anything beyond
+  that into Other.
+- Never cycle back to data-2 for a fourth series, and never
   invent a hue outside these roles. No rainbow sequences.
 - Status colors are reserved for meaning and never appear as
   data series. Keep a paper gap between adjacent fills (a
@@ -87,7 +89,8 @@ Rules for categorical color:
 ## Sequential scales
 
 Ordered values (low to high) use this coral sequence, not the
-categorical roles:
+categorical roles. Sequential stays coral; the cool-first change
+applies to categorical roles only:
 
 | Token | Light | On paper | On paper-raised | Dark | On paper | On paper-raised |
 |---|---|---|---|---|---|---|
@@ -134,9 +137,9 @@ Build charts as figures. The pattern:
   <svg role="img" aria-labelledby="chart-title" aria-describedby="chart-summary" viewBox="0 0 640 360">
     <title>Quoted, won, and closed requests by month</title>
     <desc>Bar chart. May: quoted 8, won 6, closed 4. June: quoted 12, won 9, closed 5. Data table follows.</desc>
-    <rect x="80" y="120" width="60" height="160" style="fill: var(--data-1)" />
-    <rect x="160" y="80" width="60" height="200" style="fill: var(--data-2)" />
-    <rect x="240" y="160" width="60" height="120" style="fill: var(--data-3)" />
+    <rect x="80" y="120" width="60" height="160" style="fill: var(--data-2)" />
+    <rect x="160" y="80" width="60" height="200" style="fill: var(--data-3)" />
+    <rect x="240" y="160" width="60" height="120" style="fill: var(--data-1)" />
   </svg>
   <table>
     <caption>Requests by month and outcome</caption>
@@ -153,8 +156,9 @@ Build charts as figures. The pattern:
 
 Mark rules:
 
-- Marks use `fill: var(--data-1)` (or `var(--data-2)` /
-  `var(--data-3)`) and `stroke: var(--data-*)` for lines. Text
+- Marks use `fill: var(--data-2)` (cool lead series), then
+  `var(--data-3)`, then `var(--data-1)`, and `stroke: var(--data-*)`
+  for lines. Text
   uses `var(--ink)` for values, muted for axis labels, and the
   border token for axis and grid hairlines.
 - The `role="img"` svg is labelled by the visible title and
@@ -176,8 +180,9 @@ Do:
 
 - State the takeaway as the title and prove it with direct
   labels, a zero baseline, and a data table.
-- Use data-1, data-2, data-3 in fixed order, data-neutral for
-  Other, and data-seq-1 to data-seq-4 for low to high values.
+- Use data-2, data-3, data-1 in cool-first order
+  (data-2 → data-3 → data-1), data-neutral for Other, and
+  data-seq-1 to data-seq-4 for low to high values.
 - Pair every color with labels or a secondary encoding, and
   keep a paper gap between adjacent fills.
 - Keep charts keyboard reachable with visible focus when they
@@ -204,9 +209,10 @@ Before a page ships with a chart, check:
 
 - Title states the takeaway, summary states the change, units
   are shown, and bar baselines sit at zero.
-- Colors come from the data tokens in fixed order, max 3
-  categorical series plus Other, sequential steps labeled low
-  and high, and status colors absent from series roles.
+- Colors come from the data tokens in cool-first order
+  data-2 → data-3 → data-1, max 3 categorical series plus Other,
+  sequential steps labeled low and high, and status colors absent
+  from series roles.
 - Direct labels or a secondary encoding (dash, markers,
   pattern, position) accompany every color, with a paper gap
   between adjacent fills and tabular numerals on values.

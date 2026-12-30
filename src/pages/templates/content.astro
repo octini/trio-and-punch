@@ -96,11 +96,11 @@ const columns = [
             <pre tabindex="0" role="region" aria-label="Publish command example"><code>npm run publish -- --draft field-guide</code></pre>
             <figure>
               <div class="ds-template-figure" role="img" aria-label="Three stages of a guide: Draft, then Review, then Publish.">
-                <span class="ds-type-body-sm ds-template-figure__step"><strong>Draft</strong><span>Write and structure</span></span>
+                <span class="ds-type-body-sm ds-template-figure__step ds-template-figure__step--s1"><strong>Draft</strong><span>Write and structure</span></span>
                 <span class="ds-template-figure__arrow" aria-hidden="true">→</span>
-                <span class="ds-type-body-sm ds-template-figure__step"><strong>Review</strong><span>Read and test links</span></span>
+                <span class="ds-type-body-sm ds-template-figure__step ds-template-figure__step--s2"><strong>Review</strong><span>Read and test links</span></span>
                 <span class="ds-template-figure__arrow" aria-hidden="true">→</span>
-                <span class="ds-type-body-sm ds-template-figure__step"><strong>Publish</strong><span>Build and share</span></span>
+                <span class="ds-type-body-sm ds-template-figure__step ds-template-figure__step--s1"><strong>Publish</strong><span>Build and share</span></span>
               </div>
               <figcaption>The three stages every guide moves through.</figcaption>
             </figure>
@@ -185,6 +185,8 @@ const columns = [
     border: var(--border-hairline) solid var(--border);
     border-radius: var(--radius-sm);
   }
+  .ds-template-figure__step--s1 { background-color: var(--support-1-soft); color: var(--accent-ink); }
+  .ds-template-figure__step--s2 { background-color: var(--support-2-soft); color: var(--accent-ink); }
   .ds-template-figure__step strong { display: block; }
   .ds-template-figure__arrow { color: var(--muted); }
   @media (min-width: 56rem) {

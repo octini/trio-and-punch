@@ -595,6 +595,7 @@
   [data-voice="quiet"] .ds-badge--accent { border-color: transparent; }
   [data-voice="quiet"] .ds-badge--neutral { border-color: var(--border); }
   [data-voice="quiet"] .ds-badge--outline { border-color: var(--accent-strong); }
+  [data-voice="quiet"] .ds-badge--support-1, [data-voice="quiet"] .ds-badge--support-2 { border-color: var(--border); }
   [data-voice="quiet"] .ds-tabs .ds-tabs__tab[aria-selected="true"] {
     border-width: var(--border-hairline);
     border-color: var(--border);

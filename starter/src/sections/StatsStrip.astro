@@ -5,6 +5,8 @@
 // docs/content-voice). Static recipe composed from existing tokens
 // and type-role classes only; no custom animation (reduced motion is
 // inherited; this file adds no motion of its own).
+// Optional support surface: tinted item panels (support softs with
+// accent-ink text) in both modes; the section ground stays paper.
 export interface StatItem {
   value: string;
   label: string;
@@ -15,11 +17,12 @@ export interface Props {
   id?: string;
   label?: string;
   items: StatItem[];
+  surface?: 'paper' | 'support-1' | 'support-2';
 }
 
-const { id, label, items } = Astro.props;
+const { id, label, items, surface = 'paper' } = Astro.props;
 ---
-<section id={id} class="ds-section ds-section--compact ds-stats" data-recipe="stats-strip" aria-label="Key numbers">
+<section id={id} class:list={['ds-section', 'ds-section--compact', 'ds-stats', surface !== 'paper' && `ds-stats--${surface}`]} data-recipe="stats-strip" aria-label="Key numbers">
   <div class="ds-container">
     {label && <p class="ds-type-eyebrow ds-stats__label">{label}</p>}
     <div class="ds-stats__grid">
@@ -60,5 +63,28 @@ const { id, label, items } = Astro.props;
   .ds-stats__note {
     margin: 0;
     color: var(--muted);
+  }
+  .ds-stats--support-1 .ds-stats__grid,
+  .ds-stats--support-2 .ds-stats__grid {
+    border-top: 0;
+    padding-top: 0;
+  }
+  .ds-stats--support-1 .ds-stats__item {
+    background-color: var(--support-1-soft);
+    color: var(--accent-ink);
+    padding: 1rem;
+    border-radius: var(--radius-card);
+  }
+  .ds-stats--support-2 .ds-stats__item {
+    background-color: var(--support-2-soft);
+    color: var(--accent-ink);
+    padding: 1rem;
+    border-radius: var(--radius-card);
+  }
+  .ds-stats--support-1 .ds-stats__item-label,
+  .ds-stats--support-1 .ds-stats__note,
+  .ds-stats--support-2 .ds-stats__item-label,
+  .ds-stats--support-2 .ds-stats__note {
+    color: var(--accent-ink);
   }
 </style>

@@ -134,6 +134,38 @@ Tailwind: `ds:bg-accent`, `ds:text-accent-strong`, `ds:bg-accent-soft`,
 `ds:border-border`, `ds:bg-paper(-raised)`, `ds:text-muted`; status handles
 `ds:bg/text-status-*` mirror the tokens above.
 
+## Colour balance
+
+Original palette unchanged: no token hue or value changes. Option D is a
+distribution rule, not a palette change. Periwinkle and mint supports
+carry ambient/secondary colour fields; coral stays scarce for signals —
+primary actions, links, focus, active/selected states, validation, and
+emphasis (roughly 10% of a view).
+
+- `QuoteSection surface="support-1|support-2"`: light mode is a full-bleed
+  support-soft band with `accent-ink` label, quote, caption and name. Dark
+  mode returns the section to `paper` and renders the figure as an inset
+  `paper-raised` hairline panel (`accent-strong` label, ink text, muted
+  caption).
+- `StatsStrip surface="support-1|support-2"`: tinted stat panels with
+  `accent-ink` text in both modes; the section ground stays paper.
+- `Badge variant="support-1|support-2"`: ambient cool tags (soft tint,
+  `accent-ink` text/border/shadow; quiet hairline under
+  `[data-voice="quiet"]`).
+- Templates and showcase use it: marketing and the sections showcase take
+  a support-2 quote band (the showcase also takes support-1 stats) and
+  support hero badges; the content template diagram steps use support
+  tints; the form template sits on a support-1 mat in light and a raised
+  panel with a support-1 hairline frame in dark. Categorical charts lead
+  cool-first: `data-2` → `data-3` → `data-1`.
+
+Rules: text on support tints is always `accent-ink` (never `ink`/`muted` —
+support softs stay light in both modes); never add coral to break warmth;
+supports stay fixed (the accent knob never moves them) and are not status
+meaning (success/info aliases stay semantic-only); the 80/80 contrast
+pairs are unchanged; dark-mode full-width support bands become inset
+panels, not bright edge-to-edge bands.
+
 ## Typography
 
 Two variable OFL families via Fontsource in `theme.css`
@@ -223,8 +255,8 @@ that earn their place.
 | HeroSplit | `src/sections/HeroSplit.astro` | 7/5 split at `md`; `visual` slot only if supplied (no placeholder); `headingLevel` 1/2 default 1; eyebrow/title/lede, primary+optional secondary, `facts` |
 | HeroStatement | `src/sections/HeroStatement.astro` | Typographic hero, no visual; same actions/`facts`, `headingLevel` default 1 |
 | FeatureRows | `src/sections/FeatureRows.astro` | `items` (label/title/body/detail) hairline rows, h3 headings; max 5 recommended; never 3 identical cards |
-| QuoteSection | `src/sections/QuoteSection.astro` | `figure`+`blockquote`+`figcaption`; quote + name/role; one per page, no carousel |
-| StatsStrip | `src/sections/StatsStrip.astro` | `items` (value/label/note), max 4, real numbers, tabular-nums |
+| QuoteSection | `src/sections/QuoteSection.astro` | `figure`+`blockquote`+`figcaption`; quote + name/role; one per page, no carousel; optional `surface` (`paper` default / `support-1` / `support-2` cool band, dark inset panel) |
+| StatsStrip | `src/sections/StatsStrip.astro` | `items` (value/label/note), max 4, real numbers, tabular-nums; optional `surface` (`paper` default / `support-1` / `support-2` tinted panels) |
 | PricingPlans | `src/sections/PricingPlans.astro` | `plans` 2–3, max 1 `recommended` (punch card, accent Badge, only primary Button); tabular prices |
 | FaqSection | `src/sections/FaqSection.astro` | Quiet heading above consumer `Accordion` slot; `voice` defaults quiet; 5–8 items |
 | FormCta | `src/sections/FormCta.astro` | Name/Email/Message in quiet Card; labels, `required`, autocomplete, unique ids, `action` POST; submit never disabled |
@@ -233,8 +265,9 @@ that earn their place.
 
 Composition: one job/section; default hero → features/proof →
 quote/stats (real only) → pricing → FAQ → form CTA or CTA band → footer.
-One primary action/section (same label hero + closing CTA); coral scarce
-(quiet default, punch only recommended card or ink band); one ink band/page;
+One primary action/section (same label hero + closing CTA); supports carry
+ambient colour; coral stays scarce for signal (quiet default, punch only
+recommended card or ink band); one ink band/page;
 mobile-first 360px-safe; heading semantics kept (one h1). Catalog category
 `section` (45 entries); synced in starter.
 
@@ -255,7 +288,7 @@ in `docs/templates/`:
 Marketing sample: fictional "Harborline Bicycle Works" repair shop, labelled
 (`data-template-note`, footer note, "Sample testimonial" attribution). No
 fake proof as real. Approved 7-band composition: Header → HeroSplit (single
-h1; quiet "Service menu" Card) → FeatureRows (3) → QuoteSection →
+h1; quiet "Service menu" Card with support-1/2 hero badges) → FeatureRows (3) → QuoteSection (`surface="support-2"` mint band) →
 PricingPlans (3; Season care recommended, only punch/primary) → FaqSection +
 Accordion (5, `headingLevel` 3) → FormCta → FooterColumns. One conversion
 point; StatsStrip/CtaBand/HeroStatement stay library variants. Adaptation:
@@ -290,7 +323,8 @@ At ≥56rem article is 44rem with sticky 14rem `aria-label="On this page"`
 rail (6rem offset); narrow stacks rail above. `article.ds-prose` carries
 ids `before-you-start`, `write-in-plain-structure`,
 `add-code-media-and-tables`, `check-and-publish` (+ h3s), lists, inline code,
-focusable `pre`, blockquote, CSS figure (`role=img`+`figcaption`), `Table`
+focusable `pre`, blockquote, CSS figure (`role=img`+`figcaption`; steps in
+support tints), `Table`
 (caption "Publishing steps"), `hr`, descriptive links. Copy file, replace
 copy/links/metadata, keep toc↔heading ids in sync, remove notice when real.
 
@@ -300,7 +334,8 @@ Copyable settings/contact page (`src/pages/templates/form.astro`,
 `/templates/form`, card `docs/templates/form-guide.md`): fictional Alder &
 Ash sample, visibly labelled. Base → Header (mailto `Email us`) → notice →
 PageHeader (eyebrow Contact, single h1 "Request a quote", meta line) → quiet
-Card in `.ds-container--narrow` holding error-summary/success slot + form
+Card on a support-1 mat in `.ds-container--narrow` (dark: raised panel with
+support-1 hairline frame) holding error-summary/success slot + form
 (`novalidate`, `id=form-template`, required note "Fields marked * are
 required. Optional fields are labelled (optional)."); fieldset `About you`
 (Name required `autocomplete=name`; Email required `type=email`
@@ -772,8 +807,9 @@ chart pairs at 3:1):
 
 (on paper; paper-raised pairs in `docs/data-viz.md`, all ≥3:1, text 4.5:1.)
 
-**Chart rules:** categorical `data-1/2/3` fixed order, max 3 + Other
-(`data-neutral`); never cycle/invent/rainbow; status colours never series.
+**Chart rules:** categorical cool-first order `data-2` → `data-3` → `data-1`,
+max 3 + Other (`data-neutral`); never cycle/invent/rainbow; status colours
+never series.
 Sequential = `data-seq-1..4` flat labelled steps, paper gap, never encoded
 gradient. Colour never alone (1.4.1): direct labels or position/dash/marker/
 pattern; marks 3:1 (1.4.11), adjacent text 4.5:1. Title = takeaway + one-

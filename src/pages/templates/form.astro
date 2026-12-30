@@ -68,7 +68,7 @@ const formId = 'form-template';
 
     <section id="request" class="ds-section ds-section--compact ds-template-form-section" aria-label="Request form">
       <div class="ds-container ds-container--narrow">
-        <div data-voice="quiet">
+        <div data-voice="quiet" class="ds-form-template__frame">
           <Card as="div">
             <div class="ds-form-template__summary" id={`${formId}-error-summary`} role="group" aria-labelledby={`${formId}-error-summary-title`} tabindex="-1" hidden data-form-summary>
               <h2 class="ds-type-h3 ds-form-template__summary-title" id={`${formId}-error-summary-title`}><Icon name="warning" size={20} /><span>There is a problem</span></h2>
@@ -293,6 +293,8 @@ const formId = 'form-template';
     outline-offset: 2px;
   }
   .ds-template-form-section { padding-top: 1rem; }
+  .ds-form-template__frame { background-color: var(--support-1-soft); border-radius: var(--radius-card); padding: 1.25rem; }
+  :global(.dark) .ds-form-template__frame { background-color: var(--paper-raised); border: var(--border-hairline) solid var(--support-1); }
   .ds-form-template__summary {
     margin: 0 0 1.25rem;
     padding: 1rem;

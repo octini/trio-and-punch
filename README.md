@@ -5,7 +5,12 @@ coral accent, fixed periwinkle and mint supports, Bricolage Grotesque +
 Inter, a punch voice by default with a quiet opt-in, and native-first
 accessible components. Everything is driven by one token source, so the
 whole kit — pages, components, docs, and agent playbook — copies into a
-new project without dragging a framework along.
+new project without dragging a framework along. Colour balance keeps the
+original palette: periwinkle and mint supports carry ambient colour
+(bands, panels, tags, charts — `QuoteSection`/`StatsStrip` `surface`,
+support Badge variants) while coral stays scarce for primary actions,
+links and focus; categorical charts run cool-first
+(`data-2` → `data-3` → `data-1`).
 
 Current release: v1.4.0 (minor release; v1.3.0 was the first public release).
 
@@ -283,7 +288,7 @@ Copy-in set (the portable core):
 - `docs/navigation.md` — Mobile navigation guide: responsive site header mobile navigation disclosure below the 56rem breakpoint — quiet hairline Menu/Close toggle (aria-expanded/aria-controls), in-flow panel with actions moving into it on narrow, no-JS fallback, Escape/outside/focusout/link/breakpoint close, no focus trap/scroll lock/role=menu/animations, site navigation vs action Menu
 - `docs/table.md` — Tables guide: labelled focusable scroll region, Column align/tabular, sorting announcements, selectable native selection + indeterminate + `ds:table-select`, row actions quiet Menu + `ds:table-action`, state composition with Skeleton/EmptyState/ErrorState, mobile/no card reflow/no sticky default, accessibility
 - `docs/imagery.md` — Imagery guide: evidence over decoration (type, color, and structure led), real photos/screenshots/flat diagrams only, quiet hairline frames (`radius-card`, no punch shadow), aspect ratios 16:9/2:1/3:2/4:3/1:1, alt text by purpose (`alt=""` decorative), captions/credit, performance (AVIF/WebP, srcset/sizes, lazy, under 500 KB) and dark mode
-- `docs/data-viz.md` — Data visualization guide: chart chooser and rules (zero baseline, direct labels, paper gap, no 3D/gradient/dual-axis/animation), trio-derived data roles (`data-1`, `data-2`, `data-3`, `data-neutral`, `data-seq-1` to `data-seq-4`) at 3:1 on paper/paper-raised (80 contrast checks: 48 text + 32 chart), max 3 series + Other in fixed order with status colors reserved, and the accessible data table alternative
+- `docs/data-viz.md` — Data visualization guide: chart chooser and rules (zero baseline, direct labels, paper gap, no 3D/gradient/dual-axis/animation), trio-derived data roles (`data-1`, `data-2`, `data-3`, `data-neutral`, `data-seq-1` to `data-seq-4`) at 3:1 on paper/paper-raised (80 contrast checks: 48 text + 32 chart), max 3 series + Other in cool-first order data-2 → data-3 → data-1 with status colors reserved, and the accessible data table alternative
 - `docs/content-primitives.md` — Content primitives guide: Avatar (quiet hairline circle/square, initials accent-soft/accent-strong, photo cover + is-fallback, decorative vs `role="img"`/`aria-label`), Divider (1px hairline horizontal `<hr>` / vertical `role="separator"` `aria-orientation="vertical"`, decorative), `.ds-link` (always underlined `accent-strong`, 2px hover/focus, descriptive labels), Figure/`.ds-media` (quiet frame `radius-card` no shadow, ratios 16x9/2x1/3x2/4x3/1x1, `fit` cover/contain, required `alt`/`width`/`height`, caption/`Photo:` credit, `loading="lazy"`/`decoding="async"` defaults)
 - `docs/brand.md` — Brand guide: punch dot mark tile/favicon set, 9 local public assets, 1200×630 editorial OG card (`og-card`), Base metadata defaults props/tags, absolute-only canonical/image via `Astro.site`, no-FOUC order, icons/manifest/theme-color
 - `docs/content-voice.md` — Content voice: the comprehensive voice and copy playbook (voice traits plain, direct, unhurried, quietly warm; tone-by-context matrix; mechanics for sentence case, punctuation, numbers, and dates; message formulas for errors, empty, loading, success, confirmations, warnings, and 404; component and page-template copy; AI-tell blocklist; copy bank; QA checklist)

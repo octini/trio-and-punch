@@ -123,7 +123,7 @@ const labTableActions: MenuItem[] = [
 
     <section class="ds-lab__section" id="lab-color" data-lab="color-trio">
       <h2>Color trio</h2>
-      <p class="ds-lab__note">Coral carries actions and emphasis; periwinkle and mint mark supporting fills. Every fill ships light + dark and passes AA with its ink (verified by <code>node scripts/contrast.mjs</code>). The trio is brand/action only; semantic status roles (error, warning, success, info) carry meaning separately — see Status colors below.</p>
+      <p class="ds-lab__note">Original palette kept unchanged. Distribution rule: periwinkle and mint supports (<code>support-1</code>, <code>support-2</code>) carry ambient and secondary colour — bands, panels, tags and charts — while coral stays scarce for primary actions, links, focus, active/selected states and validation; support-soft surfaces pair with accent-ink text; in dark mode full support bands become inset raised panels. Every fill ships light + dark and passes AA with its ink (verified by <code>node scripts/contrast.mjs</code>). The trio is brand/action only; semantic status roles (error, warning, success, info) carry meaning separately — see Status colors below.</p>
       <div class="ds-lab__row">
         <span class="ds-lab__chip ds-lab__chip--accent"><strong>Accent</strong> coral #ff708f</span>
         <span class="ds-lab__chip ds-lab__chip--s1"><strong>Support-1</strong> periwinkle #7894ed</span>
@@ -179,6 +179,8 @@ const labTableActions: MenuItem[] = [
         <Badge>Neutral</Badge>
         <Badge variant="outline">Outline</Badge>
         <Badge icon="tray">Tag with icon</Badge>
+        <Badge variant="support-1" icon="tray">Periwinkle tag</Badge>
+        <Badge variant="support-2" icon="check">Mint tag</Badge>
       </div>
       <div class="ds-lab__row">
         <Icon name="home" size={20} />
@@ -187,7 +189,7 @@ const labTableActions: MenuItem[] = [
         <Icon name="info" size={20} />
         <Icon name="warning" size={20} />
       </div>
-      <p class="ds-lab__note">Icons inherit currentColor (Phosphor, MIT). Tag usage is a Badge with a leading icon.</p>
+      <p class="ds-lab__note">Icons inherit currentColor (Phosphor, MIT). Tag usage is a Badge with a leading icon. Accent is brand emphasis; <code>support-1</code>/<code>support-2</code> badges are ambient cool tags for secondary labelling.</p>
     </section>
 
     <section id="lab-icons" class="ds-lab__section" data-lab="icons">
@@ -655,11 +657,11 @@ const labTableActions: MenuItem[] = [
 
     <section class="ds-lab__section" id="lab-data-viz" data-lab="data-viz">
       <h2>Data visualization</h2>
-      <p class="ds-lab__note">Trio-derived data roles in fixed order, direct labels plus a secondary encoding, 3:1 or better on paper and paper-raised in both modes, and a data table alternative for every chart. Status colors stay reserved for meaning and never appear as series colors.</p>
+      <p class="ds-lab__note">Trio-derived data roles in cool-first order — data-2 periwinkle, data-3 mint, then data-1 rose — direct labels plus a secondary encoding, 3:1 or better on paper and paper-raised in both modes, and a data table alternative for every chart. Status colors stay reserved for meaning and never appear as series colors.</p>
       <div class="ds-lab__dv-swatches">
-        <span class="ds-lab__dv-swatch ds-lab__dv-swatch--data-1"><span class="ds-lab__dv-swatch-label">data-1 · series 1</span></span>
-        <span class="ds-lab__dv-swatch ds-lab__dv-swatch--data-2"><span class="ds-lab__dv-swatch-label">data-2 · series 2</span></span>
-        <span class="ds-lab__dv-swatch ds-lab__dv-swatch--data-3"><span class="ds-lab__dv-swatch-label">data-3 · series 3</span></span>
+        <span class="ds-lab__dv-swatch ds-lab__dv-swatch--data-2"><span class="ds-lab__dv-swatch-label">data-2 · series 1</span></span>
+        <span class="ds-lab__dv-swatch ds-lab__dv-swatch--data-3"><span class="ds-lab__dv-swatch-label">data-3 · series 2</span></span>
+        <span class="ds-lab__dv-swatch ds-lab__dv-swatch--data-1"><span class="ds-lab__dv-swatch-label">data-1 · series 3</span></span>
         <span class="ds-lab__dv-swatch ds-lab__dv-swatch--neutral"><span class="ds-lab__dv-swatch-label">data-neutral · Other</span></span>
         <span class="ds-lab__dv-swatch ds-lab__dv-swatch--seq-1"><span class="ds-lab__dv-swatch-label">data-seq-1 · low</span></span>
         <span class="ds-lab__dv-swatch ds-lab__dv-swatch--seq-2"><span class="ds-lab__dv-swatch-label">data-seq-2</span></span>
@@ -667,9 +669,9 @@ const labTableActions: MenuItem[] = [
         <span class="ds-lab__dv-swatch ds-lab__dv-swatch--seq-4"><span class="ds-lab__dv-swatch-label">data-seq-4 · high</span></span>
       </div>
       <div class="ds-lab__dv-bars" role="img" aria-label="Sample bar chart: New 12, Quoted 8, Won 6, Closed 4">
-        <div class="ds-lab__dv-bar-row"><span class="ds-lab__dv-bar-label">New 12</span><span class="ds-lab__dv-bar-fill ds-lab__dv-bar-fill--1" style="width: 100%;"></span></div>
-        <div class="ds-lab__dv-bar-row"><span class="ds-lab__dv-bar-label">Quoted 8</span><span class="ds-lab__dv-bar-fill ds-lab__dv-bar-fill--2" style="width: 67%;"></span></div>
-        <div class="ds-lab__dv-bar-row"><span class="ds-lab__dv-bar-label">Won 6</span><span class="ds-lab__dv-bar-fill ds-lab__dv-bar-fill--3" style="width: 50%;"></span></div>
+        <div class="ds-lab__dv-bar-row"><span class="ds-lab__dv-bar-label">New 12</span><span class="ds-lab__dv-bar-fill ds-lab__dv-bar-fill--2" style="width: 100%;"></span></div>
+        <div class="ds-lab__dv-bar-row"><span class="ds-lab__dv-bar-label">Quoted 8</span><span class="ds-lab__dv-bar-fill ds-lab__dv-bar-fill--3" style="width: 67%;"></span></div>
+        <div class="ds-lab__dv-bar-row"><span class="ds-lab__dv-bar-label">Won 6</span><span class="ds-lab__dv-bar-fill ds-lab__dv-bar-fill--1" style="width: 50%;"></span></div>
         <div class="ds-lab__dv-bar-row"><span class="ds-lab__dv-bar-label">Closed 4</span><span class="ds-lab__dv-bar-fill ds-lab__dv-bar-fill--neutral" style="width: 33%;"></span></div>
       </div>
       <div class="ds-lab__dv-seq" role="img" aria-label="Sequential data color scale from low to high">
@@ -744,7 +746,7 @@ const labTableActions: MenuItem[] = [
         <div><dt>Button — ui/Button.astro</dt><dd>Anatomy: pill, label + optional icon, 2px ink border, hard offset shadow. States: hover swaps to the strong fill with paper text, active presses into the frame, focus-visible 2px strong ring, disabled 55%; <code>danger</code> (outline, <code>status-error-strong</code>/<code>status-error-soft</code>) is the destructive default and <code>danger-solid</code> (solid <code>status-error</code>) is final-confirm only. Do: use the link form for navigation. Don't: invent sizes or colors.</dd></div>
         <div><dt>Loading states — ui/Button.astro (loading prop), ui/Spinner.astro, ui/Skeleton.astro, ui/Progress.astro</dt><dd>Anatomy: Button loading keeps the visible label and accessible name, replaces the leading icon with a currentColor spinner, sets aria-busy=true and disables activation (a link-style Button coerces to a disabled button); Spinner is a 2px hairline ring (sm/md/lg), decorative (aria-hidden) by default or role=status with a visually hidden label; Skeleton is static text lines, a block, or a circle in raised paper with hairline borders and never animates; Progress is a labelled progressbar track (aria-labelledby the visible label), aria-valuemin/max/now only when determinate, indeterminate omits value attributes, and no live region avoids announcement spam. Motion: spin runs calc(var(--motion-duration-slow) * 4), the indeterminate slide * 8, both token-derived with no raw milliseconds; prefers-reduced-motion stops every loop leaving a static ring or parked fill. Do: match Skeleton shapes to final content, keep labels visible, use Progress only for real values. Don't: use a Toast for loading, stack spinners, fake progress, or shimmer the Skeleton. See <code>docs/loading.md</code>. <a href="#lab-loading">Loading lab</a>.</dd></div>
         <div><dt>Card — ui/Card.astro</dt><dd>Anatomy: raised paper, 2px ink border, 12px radius, hard offset shadow, optional eyebrow/title. States: optional lift on hover. Do: one idea per card. Don't: nest cards.</dd></div>
-        <div><dt>Badge / Tag — ui/Badge.astro</dt><dd>Anatomy: pill + label, 2px ink border, hard offset shadow, optional leading icon for tags. States: static (no hover). Do: accent (brand coral) for emphasis, neutral for counts. Don't: use badges as buttons.</dd></div>
+        <div><dt>Badge / Tag — ui/Badge.astro</dt><dd>Anatomy: pill + label, 2px ink border, hard offset shadow, optional leading icon for tags. States: static (no hover). Do: accent (brand coral) for emphasis, support-1/support-2 for ambient cool tags, neutral for counts. Don't: use badges as buttons.</dd></div>
         <div><dt>Icon — ui/Icon.astro</dt><dd>Anatomy: curated bounded set of 60 semantic names in six groups (Navigation 12; Actions &amp; controls 21; Content &amp; media 6; Connection &amp; account 10; Status &amp; feedback 7; Data &amp; commerce 4), single Regular weight, inherits currentColor through semantic tokens, size default 20 (ladder 14/16/18/20/24). States: none of its own. Decorative by default (aria-hidden); <code>label</code> makes a standalone icon role=img with aria-label; icon-only controls name the owning control (Button ariaLabel / Menu triggerLabel) with Tooltip and 44px targets. Do: pair with visible text, one consistent meaning per icon. Don't: add icon packs, mix weights, auto-label decorative icons, or carry status by icon or colour alone. See <code>docs/icons.md</code>. <a href="#lab-icons">Icons lab</a>.</dd></div>
         <div><dt>Input / Textarea / Select — ui/</dt><dd>Anatomy: label, control, help or error. States: hover border, focus-visible ring, error border + message in <code>status-error-strong</code> (semantic status role), disabled dim. Do: always render the label. Don't: use placeholder as the label. <code>Select</code> takes a <code>placeholder</code> prop for its leading empty-value option (required stays invalid until a real choice; never add a second manual empty option). Native date, time, and file fields use <code>Input</code> types <code>date</code> / <code>time</code> / <code>datetime-local</code> / <code>file</code> with visible label and help — no custom pickers or upload widgets. See <code>docs/forms.md</code>.</dd></div>
         <div><dt>Combobox — ui/Combobox.astro</dt><dd>Anatomy: label, type-to-filter text input (<code>role=combobox</code>, <code>aria-expanded</code>/<code>aria-controls</code>/<code>aria-autocomplete="list"</code>), quiet hairline popup listbox matching Menu, help or error. States: closed, open with virtual focus (<code>aria-activedescendant</code>, disabled options skipped), filtered with a visible “No matches” row and a polite result-count announcement, committed, error (<code>status-error-strong</code>, error replaces help), disabled. Do: use for one choice from a long known list (12 or more), committed values only, native <code>&lt;select&gt;</code> fallback with no JavaScript. Don't: accept free text, use for short lists (use <code>Select</code>), or use as a multi-select. See <code>docs/forms.md</code>. <a href="#lab-combobox">Combobox lab</a>.</dd></div>

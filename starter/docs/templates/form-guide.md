@@ -17,6 +17,8 @@ publishing, then remove the notice once real content is in place.
 
 - Shell: Base, Header, PageHeader, and Footer, plus one quiet Card inside a single
   narrow container (`ds-container--narrow`, 44rem). No Breadcrumbs, no sidebar.
+  The Card sits on a support-1 mat (`support-1-soft` in light mode; a raised
+  panel with a support-1 hairline frame in dark mode).
 - Base metadata: always override `description` and `siteName` for the page
   (and `canonical` when the URL is known); replace `image` and `imageAlt`
   together only when the site has its own OG card asset, otherwise keep the

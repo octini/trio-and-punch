@@ -5,6 +5,9 @@
 // avatars, or decorative quote glyphs. Static recipe composed from
 // existing tokens and type-role classes only; no custom animation
 // (reduced motion is inherited; this file adds no motion of its own).
+// Optional support surface: a cool tint band under the quote in light
+// mode; in dark mode the band returns to paper with the figure as an
+// inset raised panel (support softs stay light tints in both modes).
 export interface Props {
   id?: string;
   label?: string;
@@ -12,11 +15,12 @@ export interface Props {
   name: string;
   role?: string;
   org?: string;
+  surface?: 'paper' | 'support-1' | 'support-2';
 }
 
-const { id, label, quote, name, role, org } = Astro.props;
+const { id, label, quote, name, role, org, surface = 'paper' } = Astro.props;
 ---
-<section id={id} class="ds-section ds-quote" data-recipe="quote-section" aria-label="Quote">
+<section id={id} class:list={['ds-section', 'ds-quote', surface !== 'paper' && `ds-quote--${surface}`]} data-recipe="quote-section" aria-label="Quote">
   <div class="ds-container ds-container--narrow">
     <figure class="ds-quote__figure">
       {label && <p class="ds-type-eyebrow ds-quote__label">{label}</p>}
@@ -57,4 +61,26 @@ const { id, label, quote, name, role, org } = Astro.props;
   .ds-quote__name {
     color: var(--ink);
   }
+  .ds-quote--support-1 { background-color: var(--support-1-soft); color: var(--accent-ink); }
+  .ds-quote--support-2 { background-color: var(--support-2-soft); color: var(--accent-ink); }
+  .ds-quote--support-1 .ds-quote__label,
+  .ds-quote--support-1 .ds-quote__text,
+  .ds-quote--support-1 .ds-quote__caption,
+  .ds-quote--support-1 .ds-quote__name,
+  .ds-quote--support-2 .ds-quote__label,
+  .ds-quote--support-2 .ds-quote__text,
+  .ds-quote--support-2 .ds-quote__caption,
+  .ds-quote--support-2 .ds-quote__name { color: var(--accent-ink); }
+  :global(.dark) .ds-quote--support-1,
+  :global(.dark) .ds-quote--support-2 { background-color: var(--paper); color: var(--ink); }
+  :global(.dark) .ds-quote--support-1 .ds-quote__figure,
+  :global(.dark) .ds-quote--support-2 .ds-quote__figure { background-color: var(--paper-raised); border: var(--border-hairline) solid var(--border); border-radius: var(--radius-card); padding: 1.5rem; }
+  :global(.dark) .ds-quote--support-1 .ds-quote__label,
+  :global(.dark) .ds-quote--support-2 .ds-quote__label { color: var(--accent-strong); }
+  :global(.dark) .ds-quote--support-1 .ds-quote__text,
+  :global(.dark) .ds-quote--support-2 .ds-quote__text { color: var(--ink); }
+  :global(.dark) .ds-quote--support-1 .ds-quote__caption,
+  :global(.dark) .ds-quote--support-2 .ds-quote__caption { color: var(--muted); }
+  :global(.dark) .ds-quote--support-1 .ds-quote__name,
+  :global(.dark) .ds-quote--support-2 .ds-quote__name { color: var(--ink); }
 </style>

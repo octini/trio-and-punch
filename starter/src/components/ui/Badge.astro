@@ -1,12 +1,14 @@
 ---
 // Badge / Tag. One pill primitive with the punch default voice: 2px
-// borders and a small hard offset shadow. Accent reads the coral tint,
-// neutral the quiet hairline role, outline the strong line. Wrap in
-// [data-voice="quiet"] to restore hairlines and no shadow. Tag usage =
-// Badge with a leading icon or count.
+// borders and a small hard offset shadow. Accent is brand emphasis
+// (coral tint), neutral the quiet hairline role, outline the strong
+// line; support-1/support-2 are ambient cool tags (periwinkle/mint
+// tints) for secondary labelling. Wrap in [data-voice="quiet"] to
+// restore hairlines and no shadow. Tag usage = Badge with a leading
+// icon or count.
 import Icon, { type IconName } from './Icon.astro';
 
-export type BadgeVariant = 'accent' | 'neutral' | 'outline';
+export type BadgeVariant = 'accent' | 'neutral' | 'outline' | 'support-1' | 'support-2';
 
 export interface Props {
   variant?: BadgeVariant;
@@ -44,4 +46,6 @@ const { variant = 'neutral', icon, class: className, ...rest } = Astro.props;
     border-color: var(--ink);
   }
   .ds-badge--outline { background-color: transparent; color: var(--accent-strong); border-color: var(--ink); }
+  .ds-badge--support-1 { background-color: var(--support-1-soft); color: var(--accent-ink); border-color: var(--accent-ink); box-shadow: 2px 2px 0 var(--accent-ink); }
+  .ds-badge--support-2 { background-color: var(--support-2-soft); color: var(--accent-ink); border-color: var(--accent-ink); box-shadow: 2px 2px 0 var(--accent-ink); }
 </style>

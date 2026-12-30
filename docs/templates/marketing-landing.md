@@ -24,7 +24,7 @@ as real.
 
 `Base` → `Header` → `HeroSplit` (the single h1; a quiet Card service
 menu in the `visual` slot) → `FeatureRows` (3 editorial rows) →
-`QuoteSection` → `PricingPlans` (3 plans; Season care is
+`QuoteSection` (`surface="support-2"` mint band) → `PricingPlans` (3 plans; Season care is
 `recommended`) → `FaqSection` + `Accordion` (5 questions) → `FormCta`
 → `FooterColumns`.
 
@@ -38,6 +38,10 @@ keeps one conversion point (the form) and avoids duplicated asks.
   a heading, body, and detail line.
 - Quiet pricing with one punch recommended plan: coral stays scarce,
   and only the recommended plan carries the primary Button.
+- Support-forward colour balance: the testimonial `QuoteSection` takes
+  `surface="support-2"` (mint band) and the hero service card carries
+  `support-1`/`support-2` ambient badges, so the cool supports carry the
+  ambient colour while coral stays signal.
 - The form closes the page: one repeat action (“Request a time”)
   from header, hero, plans, and footer all lands on the same form
   (`#request` on `FormCta`). The testimonial `QuoteSection` keeps the

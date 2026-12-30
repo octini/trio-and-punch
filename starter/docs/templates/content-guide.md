@@ -63,8 +63,10 @@ h2 sections with ids `before-you-start`,
 `write-in-plain-structure`, `add-code-media-and-tables`, and
 `check-and-publish`, plus h3 subsections. It demonstrates
 paragraphs, unordered and ordered lists, inline code, a focusable
-`pre` region, a blockquote, a figure with `role="img"`, an
-accessible name and a `figcaption`, the `Table` component with a
+`pre` region, a blockquote, a figure with `role="img"` whose diagram
+steps use support tints (`support-1-soft`/`support-2-soft` with
+`accent-ink` text), an accessible name and a `figcaption`, the `Table`
+component with a
 caption, an `hr`, and descriptive links. All fragment links are
 self-contained anchors on the page; the only route link is the
 Breadcrumbs Home link to `/`.

@@ -83,8 +83,9 @@ performance in `docs/imagery.md`.
 | data-seq-3 | 10.22:1 | 10.82:1 | 9.92:1 | 8.55:1 |
 | data-seq-4 | 11.63:1 | 12.30:1 | 13.08:1 | 11.27:1 |
 
-- Categorical roles `data-1`, `data-2`, `data-3` are used in
-  fixed order, max 3 series plus Other (`data-neutral`).
+- Categorical roles are used in cool-first order — `data-2`,
+  `data-3`, `data-1` (data-2 → data-3 → data-1) — max 3 series
+  plus Other (`data-neutral`).
   Status colors are reserved for meaning and never used as
   data series.
 - Sequential roles `data-seq-1` to `data-seq-4` run low to
@@ -100,6 +101,29 @@ performance in `docs/imagery.md`.
 - No text is baked into images; essential words and chart
   values live in HTML and in the data table (see
   `docs/imagery.md`).
+
+## Colour balance and support surfaces
+
+Support-soft surfaces and tags reuse existing AA pairs — no new
+contrast pairs are introduced, and the 80/80 count is unchanged.
+`accent-ink` on `support-1-soft` measures 11.99:1 (light) /
+13.23:1 (dark) and on `support-2-soft` 12.92:1 / 14.26:1. Dark
+`QuoteSection` support surfaces render as inset `paper-raised`
+panels, where `accent-strong` on `paper-raised` (label), `ink` on
+`paper-raised` (quote and name) and `muted` on `paper-raised`
+(caption) are existing pairs. The dark form-template frame puts a
+`support-1` hairline on `paper-raised` at 4.96:1, a non-text
+boundary (WCAG 1.4.11).
+
+Support softs are light tints in both modes, so text on them is
+always `accent-ink` (the dark-mode plum ink) — never `ink` or
+`muted`, which would fail on the light tint in dark mode. Dark
+full-width support bands become inset `paper-raised` panels rather
+than bright edge-to-edge bands. Support colours are ambient
+colour only, never status meaning: status always pairs an icon
+with a visible word, and badges still pair their text with an
+icon or count. The palette and all 80 contrast pairs are
+unchanged.
 
 ## Focus order
 

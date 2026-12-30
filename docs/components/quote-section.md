@@ -14,6 +14,7 @@
 | name | `string` | yes |
 | role | `string` | no |
 | org | `string` | no |
+| surface | `'paper' \| 'support-1' \| 'support-2'` | no |
 
 ## Slots
 
@@ -23,6 +24,7 @@
 
 - single quote only
 - optional label, role, and org
+- surface paper (default) / support-1 / support-2
 
 ## States
 
@@ -35,8 +37,15 @@
 ## Tokens
 
 - `paper`
+- `paper-raised`
 - `ink`
 - `muted`
+- `border`
+- `accent-ink`
+- `accent-strong`
+- `support-1-soft`
+- `support-2-soft`
+- `radius-card`
 - `layout-section`
 - `measure-prose`
 
@@ -45,11 +54,13 @@
 - Landmark section labelled "Quote"; the quotation is a real blockquote and the attribution a figcaption
 - The name renders strong in ink while role/org stay muted but full-contrast body text
 - Use only real, attributable quotes; a placeholder quote teaches readers to distrust the page
+- surface support-1/support-2: light mode is a full-bleed support-soft band with accent-ink text (AA both modes); dark mode returns to paper with the figure as an inset paper-raised panel (accent-strong label, ink name, muted caption)
 
 ## Use for
 
 - One strong testimonial or press quote at the narrow reading measure
 - Breaking up a long page with a single human voice
+- A cool ambient band under the quote (surface support-1/support-2)
 
 ## Avoid — use instead
 
@@ -60,5 +71,5 @@
 
 ```astro
 import QuoteSection from '../sections/QuoteSection.astro';
-<QuoteSection label="From the shop" quote="The staff picks shelf does the reading list for me — and every note says why." name="Marion L." role="Thursday fiction club member" />
+<QuoteSection surface="support-2" label="From the shop" quote="The staff picks shelf does the reading list for me — and every note says why." name="Marion L." role="Thursday fiction club member" />
 ```

@@ -3,9 +3,10 @@
 Why the system looks the way it does. Each principle ties to a taste
 call visible in the gallery (`src/pages/design.astro`).
 
-1. **Cream paper, trio, punch frames.** Surfaces stay warm cream so
-   coral carries every action and periwinkle + mint mark supporting
-   fills; punch frames content in 2px ink with a small hard shadow
+1. **Cream paper, trio, punch frames.** Surfaces stay warm cream paper,
+   periwinkle + mint supports carry ambient/secondary fills (bands,
+   panels, tags, charts), and coral stays scarce for actions and
+   emphasis; punch frames content in 2px ink with a small hard shadow
    on Button, Card, Badge, Tabs, Accordion, Menu triggers, and the
    Pagination current page. Gallery proof: the lab's punch cards and trio
    swatches speak first, quiet sections second.
@@ -64,3 +65,13 @@ call visible in the gallery (`src/pages/design.astro`).
    not the viewport. Text measure stays typography. Gallery proof:
    the layout lab (token chips plus live container/grid/stack demos)
    and the migrated Header/Footer/homepage/lab frames.
+9. **Supports carry ambient colour; coral stays signal.** The palette is
+   unchanged; distribution does the work (Option D). Support-soft bands,
+   stat panels, tags and chart leads set the ambient temperature with
+   `accent-ink` text on the light tints in both modes (dark full-width
+   bands become inset raised panels), while coral appears only where it
+   must mean something — primary actions, links, focus, active/selected
+   states, validation (roughly 10% of a view). Supports stay fixed and
+   never borrow status meaning, and coral is never added just to break
+   warmth. Gallery proof: the support quote band and stats on the
+   sections showcase, the cool-first chart roles in the lab.
