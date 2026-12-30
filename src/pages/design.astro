@@ -123,16 +123,16 @@ const labTableActions: MenuItem[] = [
 
     <section class="ds-lab__section" id="lab-color" data-lab="color-trio">
       <h2>Color trio</h2>
-      <p class="ds-lab__note">Original palette kept unchanged. Distribution rule: periwinkle and mint supports (<code>support-1</code>, <code>support-2</code>) carry ambient and secondary colour — bands, panels, tags and charts — while coral stays scarce for primary actions, links, focus, active/selected states and validation; support-soft surfaces pair with accent-ink text; in dark mode full support bands become inset raised panels. Every fill ships light + dark and passes AA with its ink (verified by <code>node scripts/contrast.mjs</code>). The trio is brand/action only; semantic status roles (error, warning, success, info) carry meaning separately — see Status colors below.</p>
+      <p class="ds-lab__note">Original palette kept unchanged. Distribution rule: periwinkle and mint supports (<code>support-1</code>, <code>support-2</code>) carry ambient and secondary colour — bands, panels, tags and charts — while coral stays scarce for primary actions, links, focus, active/selected states and validation; support-soft surfaces pair with accent-ink text; in dark mode full support bands become inset raised panels. Support-soft tints (support-1-soft, support-2-soft) are the default for every support surface — bands, panels, tags, pips, markers, table headers, diagram steps and form mats; solid support-1/support-2 fills are reserved for small accent marks (a seal, a dot, a compact icon chip) and never large fills or bands. Every fill ships light + dark and passes AA with its ink (verified by <code>node scripts/contrast.mjs</code>). The trio is brand/action only; semantic status roles (error, warning, success, info) carry meaning separately — see Status colors below.</p>
       <div class="ds-lab__row">
         <span class="ds-lab__chip ds-lab__chip--accent"><strong>Accent</strong> coral #ff708f</span>
-        <span class="ds-lab__chip ds-lab__chip--s1"><strong>Support-1</strong> periwinkle #7894ed</span>
-        <span class="ds-lab__chip ds-lab__chip--s2"><strong>Support-2</strong> mint #66dfbf</span>
+        <span class="ds-lab__chip ds-lab__chip--s1"><strong>Support-1</strong> periwinkle #7894ed · small accents only</span>
+        <span class="ds-lab__chip ds-lab__chip--s2"><strong>Support-2</strong> mint #66dfbf · small accents only</span>
       </div>
       <div class="ds-lab__row">
         <span class="ds-lab__chip ds-lab__chip--accent-soft"><strong>Accent-soft</strong> #ffdbe4</span>
-        <span class="ds-lab__chip ds-lab__chip--s1-soft"><strong>Support-1-soft</strong> #dde5fd</span>
-        <span class="ds-lab__chip ds-lab__chip--s2-soft"><strong>Support-2-soft</strong> #d3f5e8</span>
+        <span class="ds-lab__chip ds-lab__chip--s1-soft"><strong>Support-1-soft</strong> #dde5fd · default support surface</span>
+        <span class="ds-lab__chip ds-lab__chip--s2-soft"><strong>Support-2-soft</strong> #d3f5e8 · default support surface</span>
       </div>
     </section>
 

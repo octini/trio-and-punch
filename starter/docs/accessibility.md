@@ -125,6 +125,12 @@ with a visible word, and badges still pair their text with an
 icon or count. The palette and all 80 contrast pairs are
 unchanged.
 
+Support-soft tints are the default support surface; solid
+support-1/support-2 fills are reserved for small accent marks (seals,
+dots, compact icon chips) and never large fills. Solid supports pair
+with accent-ink text at 5.21:1/5.75:1 (support-1) and 9.24:1/10.20:1
+(support-2) light/dark (already in the table above).
+
 ## Focus order
 
 The Base layout's skip link is the first focusable element on every

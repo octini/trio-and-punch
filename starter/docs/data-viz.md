@@ -71,6 +71,11 @@ Categorical roles, in cool-first order data-2 → data-3 → data-1:
 | data-1 | #7a0e35 | 10.22:1 | 10.82:1 | #ffb3c6 | 9.92:1 | 8.55:1 |
 | data-neutral | #6b5a78 | 5.91:1 | 6.25:1 | #c4b3cc | 8.45:1 | 7.28:1 |
 
+Support surfaces use support-soft tints; solid support-1/support-2
+fills are small accent marks only, not data series. Chart roles
+`data-2`/`data-3` are separate from support fills; use them for
+categorical chart marks in cool-first order.
+
 Rules for categorical color:
 
 - Use data-2 (periwinkle, lead series), data-3 (mint), and

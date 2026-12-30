@@ -9,7 +9,9 @@ new project without dragging a framework along. Colour balance keeps the
 original palette: periwinkle and mint supports carry ambient colour
 (bands, panels, tags, charts — `QuoteSection`/`StatsStrip` `surface`,
 support Badge variants) while coral stays scarce for primary actions,
-links and focus; categorical charts run cool-first
+links and focus; support-soft tints are the default support surfaces,
+with solid support fills reserved for small accent marks only;
+categorical charts run cool-first
 (`data-2` → `data-3` → `data-1`).
 
 Current release: v1.4.0 (minor release; v1.3.0 was the first public release).

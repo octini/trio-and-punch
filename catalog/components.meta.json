@@ -61,7 +61,7 @@
       "states": ["resting"],
       "events": [],
       "tokens": ["accent-soft", "accent-strong", "accent-ink", "ink", "muted", "support-1-soft", "support-2-soft", "radius-pill"],
-      "accessibility": ["Non-interactive span; do not put a button or link inside it", "Text remains readable without colour: the label or count carries the meaning", "Punch by default; wrap in data-voice=\"quiet\" for hairlines and no shadow", "support-1/support-2 variants are ambient cool tags: accent-ink text on the light support tints passes AA in both modes"],
+      "accessibility": ["Non-interactive span; do not put a button or link inside it", "Text remains readable without colour: the label or count carries the meaning", "Punch by default; wrap in data-voice=\"quiet\" for hairlines and no shadow", "support-1/support-2 variants are ambient cool tags: accent-ink text on the light support tints passes AA in both modes", "Solid support-1/support-2 fills are reserved for small accent marks (seals, dots, compact icon chips); soft tints are the default support surface"],
       "useFor": ["Tags and categories", "Counts beside a label", "Short status emphasis paired with text", "Ambient cool tags (support-1/support-2) for secondary labelling"],
       "avoid": [
         { "instead": "Button", "reason": "A Badge cannot be activated; use Button for any action." },
@@ -664,8 +664,8 @@
       "states": ["resting"],
       "events": [],
       "tokens": ["paper", "paper-raised", "ink", "muted", "border", "accent-ink", "accent-strong", "support-1-soft", "support-2-soft", "radius-card", "layout-section", "measure-prose"],
-      "accessibility": ["Landmark section labelled \"Quote\"; the quotation is a real blockquote and the attribution a figcaption", "The name renders strong in ink while role/org stay muted but full-contrast body text", "Use only real, attributable quotes; a placeholder quote teaches readers to distrust the page", "surface support-1/support-2: light mode is a full-bleed support-soft band with accent-ink text (AA both modes); dark mode returns to paper with the figure as an inset paper-raised panel (accent-strong label, ink name, muted caption)"],
-      "useFor": ["One strong testimonial or press quote at the narrow reading measure", "Breaking up a long page with a single human voice", "A cool ambient band under the quote (surface support-1/support-2)"],
+      "accessibility": ["Landmark section labelled \"Quote\"; the quotation is a real blockquote and the attribution a figcaption", "The name renders strong in ink while role/org stay muted but full-contrast body text", "Use only real, attributable quotes; a placeholder quote teaches readers to distrust the page", "surface support-1/support-2: light mode is a full-bleed support-soft band with accent-ink text (AA both modes); dark mode returns to paper with the figure as an inset paper-raised panel (accent-strong label, ink name, muted caption)", "Soft tints are the default support surface; solid support fills are small accent marks only, never bands or panels"],
+      "useFor": ["One strong testimonial or press quote at the narrow reading measure", "Breaking up a long page with a single human voice", "A cool ambient band under the quote (surface support-1/support-2; soft tint surface, solid fills only as small accents)"],
       "avoid": [
         { "instead": "Card", "reason": "A quoted Card with an avatar reads as a testimonial carousel; one figure here is the whole recipe." },
         { "instead": "StatsStrip", "reason": "Use StatsStrip for numbers; QuoteSection is for one attributed voice." }
@@ -681,7 +681,7 @@
       "states": ["resting"],
       "events": [],
       "tokens": ["paper", "border", "border-hairline", "ink", "muted", "accent-ink", "support-1-soft", "support-2-soft", "radius-card", "layout-gutter", "layout-section-compact"],
-      "accessibility": ["Landmark section labelled \"Key numbers\"; values are plain paragraphs, not headings", "Values use tabular numerals so digits align across the strip", "Every number must be real and checkable; invented figures are a content defect, not decoration", "surface support-1/support-2 renders tinted panels with accent-ink value/label/note text (AA in both modes); the label above the strip stays muted on paper"],
+      "accessibility": ["Landmark section labelled \"Key numbers\"; values are plain paragraphs, not headings", "Values use tabular numerals so digits align across the strip", "Every number must be real and checkable; invented figures are a content defect, not decoration", "surface support-1/support-2 renders tinted panels with accent-ink value/label/note text (AA in both modes); the label above the strip stays muted on paper", "Soft tints are the default support surface; solid support fills are small accent marks only"],
       "useFor": ["A compact band of factual numbers (hours, counts, typical times)", "Supporting a claim already made in prose with countable evidence"],
       "avoid": [
         { "instead": "FeatureRows", "reason": "Use FeatureRows when each item needs a heading and a sentence, not just a number." },

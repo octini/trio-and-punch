@@ -1493,3 +1493,43 @@ Approved Option D distribution from `.tgo/v2-accent-balance/mockup.html`, implem
 - Docs/catalog: `DESIGN.md` new `## Colour balance` section + recipe/template/data rule updates; `docs/principles.md` principle 1 + new principle 9; `AGENT_PLAYBOOK`; `docs/accessibility.md` new `## Colour balance and support surfaces`; template guides; `docs/changelog.md` Unreleased entries; README/starter README via starter sync; `catalog/components.meta.json` updated and `components.json` + 3 cards regenerated (45 components / 46 files).
 - Gates: root build 8 pages; starter build 8 pages; smoke 190/190 PASS (existing checks extended, count unchanged); contrast 80/80 AA; audit root 54 files 0/0 PASS; audit starter 55 files 0/0 PASS; catalog check in sync 45/46; starter check in sync 142 files; `check:site` root and starter PASS (8 pages, 0 errors each); browser tests 24/24 PASS (16 interactions + 8 snapshots, Chrome 159.0.8154.113); `impeccable detect src` no findings; `impeccable doctor` no drift.
 - Visual baselines: 8 captured/updated; 5 changed bytes — `form-template-light/dark` intentionally reflect the new support mat; `lab-tabs-light/dark` and `lab-table-light` refreshed after re-render (visual comparison shows no layout/content change; small raster differences). Home baselines unchanged. Manual screen-reader/touch/200% zoom checks not run in this pass.
+
+## Verification — soft-first support guidance (recorded 2026-12-29)
+
+Guidance refinement after the Origin Index A/B (`.tgo/origin-index-option-d/`):
+support-soft tints are the documented default for every support
+surface/secondary field; solid support-1/support-2 fills are reserved
+for small accent marks (seals, dots, compact icon chips) and never
+large fills or bands. No palette or token value changes.
+
+- Tokens: support primitive/semantic descriptions updated only
+  (`Default support surface` for tints, `Small accent marks only` for
+  fills, light + dark); `dist/tokens.css` rebuilt; no self-referential
+  variables remain. Verified solid-support pairs with accent-ink text:
+  support-1 5.21:1 light / 5.75:1 dark, support-2 9.24:1 / 10.20:1.
+- Docs/lab: DESIGN.md Colour balance gains "Soft first, solid as
+  accents."; principles 1 + 9; AGENT_PLAYBOOK colour/composition rules;
+  accessibility Colour balance section paragraph; data-viz support note;
+  README top paragraph; lab `#lab-color` note and support chip labels
+  (`small accents only` / `default support surface`); changelog
+  Unreleased bullet. Catalog Badge/QuoteSection/StatsStrip
+  accessibility/useFor notes updated; `components.json` + 3 cards
+  regenerated (45 components / 46 files).
+- Smoke: existing checks extended only (token descriptions, lowercase
+  `small accent marks` across DESIGN/lab/accessibility/playbook/
+  principles/data-viz/README); count unchanged at 190.
+- Gates: tokens build OK; contrast 80/80 AA; audit root 54 files 0/0
+  PASS; audit starter 55 files 0/0 PASS; root build 8 pages; starter
+  build 8 pages; smoke 190/190 PASS; catalog check in sync 45/46;
+  starter check in sync 142 files (synced before this archive append;
+  `docs/history/` is root-only and not in the starter manifest);
+  `check:site` root PASS (8 pages, 0 errors) and starter PASS
+  (`--root starter --dist build`, 8 pages, 0 errors); `impeccable
+  detect src` no findings; `impeccable doctor` no drift. Browser
+  tests were run twice afterwards (`npm run test:browser`): the first
+  run passed 21/24 with `lab-tabs-light`, `lab-tabs-dark`, and
+  `lab-table-light` snapshot mismatches from the lab-colour note text
+  reflow; those 3 baselines were refreshed with
+  `test:browser:update` (no visual change, tiny raster difference)
+  and the normal run then passed 24/24 (16 interactions + 8
+  snapshots, Chrome 159.0.8154.113). No commit yet.

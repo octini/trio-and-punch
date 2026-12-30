@@ -51,6 +51,7 @@
 - Values use tabular numerals so digits align across the strip
 - Every number must be real and checkable; invented figures are a content defect, not decoration
 - surface support-1/support-2 renders tinted panels with accent-ink value/label/note text (AA in both modes); the label above the strip stays muted on paper
+- Soft tints are the default support surface; solid support fills are small accent marks only
 
 ## Use for
 

@@ -4,7 +4,7 @@ Why the system looks the way it does. Each principle ties to a taste
 call visible in the gallery (`src/pages/design.astro`).
 
 1. **Cream paper, trio, punch frames.** Surfaces stay warm cream paper,
-   periwinkle + mint supports carry ambient/secondary fills (bands,
+   periwinkle + mint supports carry ambient/secondary fills as soft tints (bands,
    panels, tags, charts), and coral stays scarce for actions and
    emphasis; punch frames content in 2px ink with a small hard shadow
    on Button, Card, Badge, Tabs, Accordion, Menu triggers, and the
@@ -71,7 +71,10 @@ call visible in the gallery (`src/pages/design.astro`).
    `accent-ink` text on the light tints in both modes (dark full-width
    bands become inset raised panels), while coral appears only where it
    must mean something — primary actions, links, focus, active/selected
-   states, validation (roughly 10% of a view). Supports stay fixed and
+   states, validation (roughly 10% of a view). Support-soft tints are the
+   default for every support surface, tag, pip, marker and header; solid
+   support-1/support-2 fills are reserved for small accent marks (seals,
+   dots, compact icon chips) and never large fills. Supports stay fixed and
    never borrow status meaning, and coral is never added just to break
    warmth. Gallery proof: the support quote band and stats on the
    sections showcase, the cool-first chart roles in the lab.

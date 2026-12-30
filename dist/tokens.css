@@ -45,10 +45,10 @@
   --radius-slab: 16px; /** Large panels and feature slabs. */
   --radius-sm: 4px; /** Small controls, chips, focus details. */
   --shadow-soft: 0px 8px 24px -8px #1c140ccc; /** Lifted quiet surfaces, modal panels, popovers. */
-  --support-1-tint: #dde5fd; /** Periwinkle tint. Plum text on top passes AA both modes. */
-  --support-1-fill: #7894ed; /** Periwinkle fill. Plum text on top passes AA both modes. */
-  --support-2-tint: #d3f5e8; /** Mint tint. Plum text on top passes AA both modes. */
-  --support-2-fill: #66dfbf; /** Mint fill. Plum text on top passes AA both modes. */
+  --support-1-tint: #dde5fd; /** Periwinkle tint. Default support surface for bands, panels, tags, pips, markers and table headers. Plum text on top passes AA both modes. */
+  --support-1-fill: #7894ed; /** Periwinkle fill. Small accent marks only (seals, dots, compact icon chips); use tint for surfaces. Plum text on top passes AA both modes. */
+  --support-2-tint: #d3f5e8; /** Mint tint. Default support surface for bands, panels, tags, pips, markers and table headers. Plum text on top passes AA both modes. */
+  --support-2-fill: #66dfbf; /** Mint fill. Small accent marks only (seals, dots, compact icon chips); use tint for surfaces. Plum text on top passes AA both modes. */
   --status-error-soft-light: #fbe4e0; /** Light-mode error tint. status-error-strong text on top passes AA. */
   --status-error-strong-light: #9f2a24; /** Light-mode error text/border. Passes AA on paper, paper-raised, and status-error-soft. */
   --status-error-fill-light: #c0392b; /** Light-mode solid error fill. Reserved for the final confirmation step; paper text on top passes AA. */
@@ -121,10 +121,10 @@
   --muted: var(--ink-500); /** Secondary text. */
   --paper: var(--paper-50); /** Page background. */
   --paper-raised: var(--paper-100); /** Raised surfaces (cards, slabs). */
-  --support-1: var(--support-1-fill); /** Periwinkle fill. Pair with accent-ink text. */
-  --support-1-soft: var(--support-1-tint); /** Periwinkle tint. Pair with accent-ink text. */
-  --support-2: var(--support-2-fill); /** Mint fill. Pair with accent-ink text. */
-  --support-2-soft: var(--support-2-tint); /** Mint tint. Pair with accent-ink text. */
+  --support-1: var(--support-1-fill); /** Periwinkle fill. Small accent marks only (seals, dots, compact icon chips) — not bands, panels, tags, pips, markers or table headers; use support-1-soft. Pair with accent-ink text. */
+  --support-1-soft: var(--support-1-tint); /** Periwinkle tint. Default support surface for bands, panels, tags, pips, markers and table headers. Pair with accent-ink text. */
+  --support-2: var(--support-2-fill); /** Mint fill. Small accent marks only (seals, dots, compact icon chips) — not bands, panels, tags, pips, markers or table headers; use support-2-soft. Pair with accent-ink text. */
+  --support-2-soft: var(--support-2-tint); /** Mint tint. Default support surface for bands, panels, tags, pips, markers and table headers. Pair with accent-ink text. */
   --status-error-soft: var(--status-error-soft-light); /** Light-mode error tint background; pair with status-error-strong text/title. */
   --status-error-strong: var(--status-error-strong-light); /** Light-mode error text/border (fields, summaries, danger outline, menu danger). */
   --status-error: var(--status-error-fill-light); /** Light-mode solid error fill; final confirmation steps only, paper text on top. */
@@ -157,10 +157,10 @@
   --muted: var(--ink-300); /** Secondary text. */
   --paper: var(--paper-900); /** Page background. */
   --paper-raised: var(--paper-800); /** Raised surfaces (cards, slabs). */
-  --support-1: var(--support-1-fill); /** Periwinkle fill. Pair with accent-ink text. */
-  --support-1-soft: var(--support-1-tint); /** Periwinkle tint. Pair with accent-ink text. */
-  --support-2: var(--support-2-fill); /** Mint fill. Pair with accent-ink text. */
-  --support-2-soft: var(--support-2-tint); /** Mint tint. Pair with accent-ink text. */
+  --support-1: var(--support-1-fill); /** Periwinkle fill. Small accent marks only (seals, dots, compact icon chips) — not bands, panels, tags, pips, markers or table headers; use support-1-soft. Pair with accent-ink text. */
+  --support-1-soft: var(--support-1-tint); /** Periwinkle tint. Default support surface for bands, panels, tags, pips, markers and table headers. Pair with accent-ink text. */
+  --support-2: var(--support-2-fill); /** Mint fill. Small accent marks only (seals, dots, compact icon chips) — not bands, panels, tags, pips, markers or table headers; use support-2-soft. Pair with accent-ink text. */
+  --support-2-soft: var(--support-2-tint); /** Mint tint. Default support surface for bands, panels, tags, pips, markers and table headers. Pair with accent-ink text. */
   --status-error-soft: var(--status-error-soft-dark); /** Dark-mode error tint background; pair with status-error-strong text/title. */
   --status-error-strong: var(--status-error-strong-dark); /** Dark-mode error text/border (fields, summaries, danger outline, menu danger). */
   --status-error: var(--status-error-fill-dark); /** Dark-mode solid error fill; final confirmation steps only, paper text on top. */

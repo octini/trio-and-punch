@@ -159,6 +159,15 @@ emphasis (roughly 10% of a view).
   panel with a support-1 hairline frame in dark. Categorical charts lead
   cool-first: `data-2` → `data-3` → `data-1`.
 
+**Soft first, solid as accents.** Support-soft tints are the default for
+every support surface and secondary field — bands, panels, tags, pips,
+markers, table headers, diagram steps, and form mats. Solid
+support-1/support-2 fills are reserved for small accent marks (a seal, a
+dot, a compact icon chip) and never large fills, bands, panels, pips,
+markers, or table headers. Both pair with accent-ink text; the lighter
+soft tints are preferred at scale because solid mint/periwinkle become
+distracting beyond small accents.
+
 Rules: text on support tints is always `accent-ink` (never `ink`/`muted` —
 support softs stay light in both modes); never add coral to break warmth;
 supports stay fixed (the accent knob never moves them) and are not status

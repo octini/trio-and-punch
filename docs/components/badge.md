@@ -49,6 +49,7 @@
 - Text remains readable without colour: the label or count carries the meaning
 - Punch by default; wrap in data-voice="quiet" for hairlines and no shadow
 - support-1/support-2 variants are ambient cool tags: accent-ink text on the light support tints passes AA in both modes
+- Solid support-1/support-2 fills are reserved for small accent marks (seals, dots, compact icon chips); soft tints are the default support surface
 
 ## Use for
 

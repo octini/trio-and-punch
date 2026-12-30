@@ -55,12 +55,13 @@
 - The name renders strong in ink while role/org stay muted but full-contrast body text
 - Use only real, attributable quotes; a placeholder quote teaches readers to distrust the page
 - surface support-1/support-2: light mode is a full-bleed support-soft band with accent-ink text (AA both modes); dark mode returns to paper with the figure as an inset paper-raised panel (accent-strong label, ink name, muted caption)
+- Soft tints are the default support surface; solid support fills are small accent marks only, never bands or panels
 
 ## Use for
 
 - One strong testimonial or press quote at the narrow reading measure
 - Breaking up a long page with a single human voice
-- A cool ambient band under the quote (surface support-1/support-2)
+- A cool ambient band under the quote (surface support-1/support-2; soft tint surface, solid fills only as small accents)
 
 ## Avoid — use instead
 
